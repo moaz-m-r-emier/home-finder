@@ -1,1 +1,156 @@
-<p>login works!</p>
+
+<div class="grid min-h-dvh w-full grid-cols-1 md:grid-cols-2">
+
+  <!-- Left Side: Image -->
+  <div class="relative min-h-[260px] overflow-hidden md:min-h-dvh">
+    <app-auth-image-panel />
+  </div>
+
+  <!-- Right Side: Login -->
+  <div class="flex min-h-dvh items-center justify-center bg-white px-6 py-12 sm:px-12 lg:px-16">
+
+    <div class="w-full max-w-[440px]">
+
+      <!-- Brand -->
+      <a
+        href="/"
+        class="mb-12 inline-flex items-center gap-3 text-xl font-bold tracking-tight text-[#003D9B] transition-opacity hover:opacity-75"
+      >
+        <i class="fa-solid fa-house text-2xl"></i>
+        <span>Home Finder</span>
+      </a>
+
+      <!-- Heading -->
+      <div class="mb-9">
+
+        <h1 class="mb-3 text-3xl font-bold tracking-tight text-[#202124] sm:text-4xl">
+          Welcome Back
+        </h1>
+
+        <p class="text-sm leading-6 text-gray-500">
+          Please enter your details to sign in to your account.
+        </p>
+
+      </div>
+
+      <!-- Form -->
+      <form class="space-y-6">
+
+        <!-- Email -->
+        <app-app-input
+       
+          label="Email Address"
+          placeholder="Enter your email"
+          type="email"
+          icon="fa-regular fa-envelope"
+        />
+
+        <!-- Password -->
+        <app-app-input
+        
+          label="Password"
+          placeholder="Enter your password"
+          type="password"
+          icon="fa-solid fa-lock"
+          [showPasswordToggle]="true"
+        />
+
+        <!-- Remember & Forgot -->
+        <div class="flex items-center justify-between gap-3 text-sm">
+
+          <label class="flex cursor-pointer items-center gap-2.5 text-gray-500">
+
+            <input
+              type="checkbox"
+              class="size-4 cursor-pointer rounded border-gray-300 accent-[#003D9B] focus:ring-[#003D9B]/20"
+            />
+
+            <span>Remember me</span>
+
+          </label>
+
+          <a
+            routerLink="/forgot-password"
+            class="font-semibold text-[#003D9B] transition-colors hover:text-[#002F78] hover:underline"
+          >
+            Forgot Password?
+          </a>
+
+        </div>
+
+        <!-- Sign In -->
+        <app-app-button
+          type="submit"
+          variant="primary"
+          [fullWidth]="true"
+        >
+          Sign In
+          <i class="fa-solid fa-arrow-right text-xs"></i>
+        </app-app-button>
+
+      </form>
+
+      <!-- Divider -->
+      <div class="my-8 flex items-center gap-4">
+
+        <div class="h-px flex-1 bg-gray-200"></div>
+
+        <span class="whitespace-nowrap text-xs font-medium uppercase tracking-wider text-gray-400">
+          Or continue with
+        </span>
+
+        <div class="h-px flex-1 bg-gray-200"></div>
+
+      </div>
+
+      <!-- Social Login -->
+      <div class="grid grid-cols-2 gap-4">
+
+        <!-- Google -->
+        <app-app-button
+          variant="outline"
+          [fullWidth]="true"
+        >
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M18.8 10.2083C18.8 9.55831 18.7417 8.93331 18.6333 8.33331H10V11.8833H14.9333C14.7167 13.025 14.0667 13.9916 13.0917 14.6416V16.95H16.0667C17.8 15.35 18.8 13 18.8 10.2083V10.2083" fill="#4285F4"/>
+<path d="M9.99998 19.1667C12.475 19.1667 14.55 18.35 16.0667 16.95L13.0917 14.6417C12.275 15.1917 11.2333 15.525 9.99998 15.525C7.61665 15.525 5.59165 13.9167 4.86665 11.75H1.81665V14.1167C3.32498 17.1083 6.41665 19.1667 9.99998 19.1667V19.1667" fill="#34A853"/>
+<path d="M4.86671 11.7417C4.68337 11.1917 4.57504 10.6083 4.57504 10C4.57504 9.39166 4.68337 8.80833 4.86671 8.25833V5.89166H1.81671C1.19171 7.125 0.833374 8.51666 0.833374 10C0.833374 11.4833 1.19171 12.875 1.81671 14.1083L4.19171 12.2583L4.86671 11.7417V11.7417" fill="#FBBC05"/>
+<path d="M9.99998 4.48331C11.35 4.48331 12.55 4.94998 13.5083 5.84998L16.1333 3.22498C14.5417 1.74165 12.475 0.833313 9.99998 0.833313C6.41665 0.833313 3.32498 2.89165 1.81665 5.89165L4.86665 8.25831C5.59165 6.09165 7.61665 4.48331 9.99998 4.48331V4.48331" fill="#EA4335"/>
+</svg>
+
+          <span>Google</span>
+        </app-app-button>
+
+        <!-- Apple -->
+        <app-app-button
+          variant="outline"
+          [fullWidth]="true"
+        >
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M14.2083 11.3083C14.1917 9.17501 15.9417 8.15001 16.025 8.10835C15.0417 6.65835 13.5083 6.46668 12.95 6.45001C11.6417 6.31668 10.3917 7.21668 9.72499 7.21668C9.04999 7.21668 8.01666 6.46668 6.94166 6.48335C5.54166 6.50001 4.24999 7.29168 3.51666 8.56668C2.04166 11.1333 3.14166 14.9333 4.58333 17.025C5.29166 18.0417 6.13333 19.175 7.24166 19.1333C8.30833 19.0917 8.72499 18.4417 10.0083 18.4417C11.2917 18.4417 11.6833 19.1333 12.7917 19.1083C13.9333 19.0917 14.6583 18.075 15.3583 17.0583C16.1917 15.8417 16.525 14.6667 16.5417 14.6083C16.5167 14.6 14.3167 13.7583 14.2917 11.3083H14.2083M12.0833 3.62501C12.6667 2.91668 13.0667 1.92501 12.9583 0.950012C12.1083 0.983346 11.0833 1.51668 10.475 2.23335C9.99166 2.80001 9.52499 3.80835 9.64999 4.75835C10.6 4.83335 11.5 4.32501 12.0833 3.62501V3.62501" fill="#191C1D"/>
+</svg>
+
+          <span>Apple</span>
+        </app-app-button>
+
+      </div>
+
+      <!-- Footer -->
+      <p class="mt-9 text-center text-sm text-gray-500">
+
+        Don't have an account?
+
+        <a
+          routerLink="/register"
+          class="ml-1 font-semibold text-[#003D9B] transition-colors hover:text-[#002F78] hover:underline"
+        >
+          Sign Up
+        </a>
+
+      </p>
+
+    </div>
+
+  </div>
+
+</div>

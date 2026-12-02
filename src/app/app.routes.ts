@@ -1,145 +1,167 @@
 
 import { Routes } from '@angular/router';
+
 import { guestGuard } from './core/auth/guard/guest-guard';
 import { authGuard } from './core/auth/guard/auth-guard-guard';
+import { AuthLayoutComponent } from './layouts/layouts-components/auth-layout/auth-layout.component';
+import { MainLayoutComponent } from './layouts/layouts-components/main-layout/main-layout.component';
 
 
 export const routes: Routes = [
 
-
+  // ==========================================
+  // AUTH LAYOUT (Without Navbar & Footer)
+  // ==========================================
 
   {
     path: '',
-    title: 'Home',
-    loadComponent: () =>
-      import('./features/home/home.component')
-        .then(m => m.HomeComponent)
+    component: AuthLayoutComponent,
+    children: [
+
+      {
+        path: 'login',
+        title: 'Login',
+        canActivate: [guestGuard],
+        loadComponent: () =>
+          import('./features/auth-features/login/login.component')
+            .then(m => m.LoginComponent)
+      },
+
+      {
+        path: 'register',
+        title: 'Register',
+        canActivate: [guestGuard],
+        loadComponent: () =>
+          import('./features/auth-features/register/register.component')
+            .then(m => m.RegisterComponent)
+      },
+
+      {
+        path: 'forgot-password',
+        title: 'Forgot Password',
+        canActivate: [guestGuard],
+        loadComponent: () =>
+          import('./features/auth-features/forgot-password/forgot-password.component')
+            .then(m => m.ForgotPasswordComponent)
+      },
+
+    ]
   },
 
 
+  // ==========================================
+  // MAIN LAYOUT (With Navbar & Footer)
+  // ==========================================
 
   {
-    path: 'login',
-    title: 'Login',
-    canActivate: [guestGuard],
-    loadComponent: () =>
-      import('./features/auth-features/login/login.component')
-        .then(m => m.LoginComponent)
-  },
+    path: '',
+    component: MainLayoutComponent,
+    children: [
 
-  {
-    path: 'register',
-    title: 'Register',
-    canActivate: [guestGuard],
-    loadComponent: () =>
-      import('./features/auth-features/register/register.component')
-        .then(m => m.RegisterComponent)
-  },
+      // Home
+      {
+        path: '',
+        pathMatch: 'full',
+        title: 'Home',
+        loadComponent: () =>
+          import('./features/home/home.component')
+            .then(m => m.HomeComponent)
+      },
 
-  {
-    path: 'forgot-password',
-    title: 'Forgot Password',
-    canActivate: [guestGuard],
-    loadComponent: () =>
-      import('./features/auth-features/forgot-password/forgot-password.component')
-        .then(m => m.ForgotPasswordComponent)
-  },
+      // Search
+      {
+        path: 'search',
+        title: 'Search Properties',
+        loadComponent: () =>
+          import('./features/search/search.component')
+            .then(m => m.SearchComponent)
+      },
 
+      // Property Details
+      {
+        path: 'property/:id',
+        title: 'Property Details',
+        loadComponent: () =>
+          import('./features/property-details/property-details.component')
+            .then(m => m.PropertyDetailsComponent)
+      },
 
+      // Favorites
+      {
+        path: 'favorites',
+        title: 'My Favorites',
+        canActivate: [authGuard],
+        loadComponent: () =>
+          import('./features/favorites/favorites.component')
+            .then(m => m.FavoritesComponent)
+      },
 
-  {
-    path: 'search',
-    title: 'Search Properties',
-    loadComponent: () =>
-      import('./features/search/search.component')
-        .then(m => m.SearchComponent)
-  },
+      // Messages
+      {
+        path: 'messages',
+        title: 'Messages',
+        canActivate: [authGuard],
+        loadComponent: () =>
+          import('./features/messages/messages.component')
+            .then(m => m.MessagesComponent)
+      },
 
+      // Profile
+      {
+        path: 'profile',
+        title: 'My Profile',
+        canActivate: [authGuard],
+        loadComponent: () =>
+          import('./features/profile/profile.component')
+            .then(m => m.ProfileComponent)
+      },
 
+      // Settings
+      {
+        path: 'settings',
+        title: 'Settings',
+        canActivate: [authGuard],
+        loadComponent: () =>
+          import('./features/settings/settings.component')
+            .then(m => m.SettingsComponent)
+      },
 
-  {
-    path: 'property/:id',
-    title: 'Property Details',
-    loadComponent: () =>
-      import('./features/property-details/property-details.component')
-        .then(m => m.PropertyDetailsComponent)
-  },
+      // Create Property
+      {
+        path: 'create-property',
+        title: 'Create Property',
+        canActivate: [authGuard],
+        loadComponent: () =>
+          import('./features/create-property/create-property.component')
+            .then(m => m.CreatePropertyComponent)
+      },
 
+      // AI Assistant
+      {
+        path: 'ai-assistant',
+        title: 'AI Property Assistant',
+        canActivate: [authGuard],
+        loadComponent: () =>
+          import('./features/ai-assistant/ai-assistant.component')
+            .then(m => m.AiAssistantComponent)
+      },
 
+      // Not Found
+      {
+        path: 'not-found',
+        title: 'Page Not Found',
+        loadComponent: () =>
+          import('./features/not-found/not-found.component')
+            .then(m => m.NotFoundComponent)
+      },
 
-  {
-    path: 'favorites',
-    title: 'My Favorites',
-    canActivate: [authGuard],
-    loadComponent: () =>
-      import('./features/favorites/favorites.component')
-        .then(m => m.FavoritesComponent)
-  },
-
-
-
-  {
-    path: 'messages',
-    title: 'Messages',
-    canActivate: [authGuard],
-    loadComponent: () =>
-      import('./features/messages/messages.component')
-        .then(m => m.MessagesComponent)
-  },
-
-  
-
-  {
-    path: 'profile',
-    title: 'My Profile',
-    canActivate: [authGuard],
-    loadComponent: () =>
-      import('./features/profile/profile.component')
-        .then(m => m.ProfileComponent)
-  },
-
- 
-
-  {
-    path: 'settings',
-    title: 'Settings',
-    canActivate: [authGuard],
-    loadComponent: () =>
-      import('./features/settings/settings.component')
-        .then(m => m.SettingsComponent)
-  },
-
-
-  {
-    path: 'create-property',
-    title: 'Create Property',
-    canActivate: [authGuard],
-    loadComponent: () =>
-      import('./features/create-property/create-property.component')
-        .then(m => m.CreatePropertyComponent)
-  },
-
-
-
-  {
-    path: 'ai-assistant',
-    title: 'AI Property Assistant',
-    canActivate: [authGuard],
-    loadComponent: () =>
-      import('./features/ai-assistant/ai-assistant.component')
-        .then(m => m.AiAssistantComponent)
+    ]
   },
 
 
-
-  {
-    path: 'not-found',
-    title: 'Page Not Found',
-    loadComponent: () =>
-      import('./features/not-found/not-found.component')
-        .then(m => m.NotFoundComponent)
-  },
-
+  // ==========================================
+  // WILDCARD ROUTE
+  // ==========================================
 
   {
     path: '**',

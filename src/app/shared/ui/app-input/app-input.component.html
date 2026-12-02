@@ -1,0 +1,46 @@
+
+<div class="block w-full min-w-0 space-y-2">
+  <!-- Label -->
+  <label class="block text-sm font-semibold text-[#202124]">
+    {{ label }}
+  </label>
+
+  <!-- Input Wrapper -->
+  <div
+  class="flex h-12 w-full min-w-0 items-center gap-3 rounded-lg border border-[#D9DEE8] bg-white px-4 transition-all duration-200 hover:border-[#AEBBD0] focus-within:border-[#003D9B] focus-within:ring-4 focus-within:ring-[#003D9B]/10"
+>
+
+    <!-- Prefix Icon -->
+    @if (icon) {
+      <i
+        [class]="icon"
+        class="shrink-0 text-base text-gray-400 transition-colors duration-200 group-focus-within:text-[#003D9B]"
+      ></i>
+    }
+
+    <!-- Input -->
+<input
+  [type]="inputType"
+  [name]="name"
+  [placeholder]="placeholder"
+  class="h-full cursor-pointer min-w-0  flex-1 w-full border-0 bg-transparent text-sm font-medium text-[#202124] outline-none ring-0 placeholder:font-normal placeholder:text-gray-400 focus:border-0 focus:outline-none focus:ring-0"
+/>
+    <!-- Password Toggle -->
+    @if (showPasswordToggle && type === 'password') {
+      <button
+        type="button"
+        (click)="togglePassword()"
+        class="flex size-8 shrink-0 items-center justify-center rounded-md text-gray-400 transition-all duration-200 hover:bg-[#003D9B]/5 hover:text-[#003D9B] focus:outline-none focus:ring-2 focus:ring-[#003D9B]/20"
+        [attr.aria-label]="isPasswordVisible() ? 'Hide password' : 'Show password'"
+      >
+        @if (isPasswordVisible()) {
+          <i class="fa-regular fa-eye text-base"></i>
+        } @else {
+          <i class="fa-regular fa-eye-slash text-base"></i>
+        }
+      </button>
+    }
+
+  </div>
+
+</div>
