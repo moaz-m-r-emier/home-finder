@@ -2,12 +2,11 @@
 <div class="grid min-h-dvh w-full grid-cols-1 md:grid-cols-2">
 
   <!-- Left Side: Image -->
-  <div class="relative min-h-[260px] overflow-hidden md:min-h-dvh">
-    <app-auth-image-panel />
-  </div>
-
+  <div class="relative order-2 min-h-[260px] overflow-hidden md:order-1 md:min-h-dvh">
+  <app-auth-image-panel />
+</div>
   <!-- Right Side: Login -->
-  <div class="flex min-h-dvh items-center justify-center bg-white px-6 py-12 sm:px-12 lg:px-16">
+  <div class="order-1 flex min-h-dvh items-center justify-center bg-white px-6 py-12 sm:px-12 lg:px-16 md:order-2">
 
     <div class="w-full max-w-[440px]">
 
@@ -40,7 +39,7 @@
         <app-app-input
        
           label="Email Address"
-          placeholder="Enter your email"
+          placeholder="example@gmail.com"
           type="email"
           icon="fa-regular fa-envelope"
         />

@@ -6,7 +6,7 @@ import { Component, Input, signal } from '@angular/core';
   styleUrl: './app-input.component.css',
   templateUrl: './app-input.component.html',
   host: {
-    class: 'block w-full min-w-0 border-0 outline-none'
+    class: 'block px-0 w-full min-w-0 border-0 outline-none'
   }
 })
 export class AppInputComponent {
