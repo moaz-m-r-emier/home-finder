@@ -8,11 +8,12 @@
 @utility container {
   margin-inline: auto;
 }
+
 @theme {
   --color-main-color: #003d9b;
 }
 
 
-body{
+body {
   font-family: "Inter", sans-serif;
 }
