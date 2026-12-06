@@ -90,7 +90,7 @@ export const routes: Routes = [
       {
         path: 'favorites',
         title: 'My Favorites',
-        canActivate: [authGuard],
+        // canActivate: [authGuard],
         loadComponent: () =>
           import('./features/favorites/favorites.component')
             .then(m => m.FavoritesComponent)
@@ -105,26 +105,50 @@ export const routes: Routes = [
           import('./features/messages/messages.component')
             .then(m => m.MessagesComponent)
       },
+{
+  path: 'settings',
+  title: 'Settings',
+  loadComponent: () =>
+    import('./features/settings/settings.component')
+      .then(m => m.SettingsComponent),
 
-      // Profile
-      {
-        path: 'profile',
-        title: 'My Profile',
-        canActivate: [authGuard],
-        loadComponent: () =>
-          import('./features/profile/profile.component')
-            .then(m => m.ProfileComponent)
-      },
+  children: [
+    {
+      path: '',
+      redirectTo: 'profile',
+      pathMatch: 'full'
+    },
+    {
+      path: 'profile',
+      title: 'My Profile',
+      loadComponent: () =>
+        import('./features/profile/profile.component')
+          .then(m => m.ProfileComponent)
+    },
+    {
+      path: 'listings',
+      title: 'My Listings',
+      loadComponent: () =>
+        import('./features/listings/listings.component')
+          .then(m => m.ListingsComponent)
+    },
+    {
+      path: 'saved',
+      title: 'Saved Properties',
+      loadComponent: () =>
+        import('./features/saved/saved.component')
+          .then(m => m.SavedComponent)
+    },
 
-      // Settings
-      {
-        path: 'settings',
-        title: 'Settings',
-        canActivate: [authGuard],
-        loadComponent: () =>
-          import('./features/settings/settings.component')
-            .then(m => m.SettingsComponent)
-      },
+    {
+      path: 'payments',
+      title: 'Payments',
+      loadComponent: () =>
+        import('./features/payment/payment.component')
+          .then(m => m.PaymentComponent)
+    }
+  ]
+},
 
       // Create Property
       {
@@ -140,7 +164,7 @@ export const routes: Routes = [
       {
         path: 'ai-assistant',
         title: 'AI Property Assistant',
-        canActivate: [authGuard],
+        // canActivate: [authGuard],
         loadComponent: () =>
           import('./features/ai-assistant/ai-assistant.component')
             .then(m => m.AiAssistantComponent)
