@@ -1,4 +1,3 @@
-
 import { Routes } from '@angular/router';
 
 import { guestGuard } from './core/auth/guard/guest-guard';
@@ -6,9 +5,7 @@ import { authGuard } from './core/auth/guard/auth-guard-guard';
 import { AuthLayoutComponent } from './layouts/layouts-components/auth-layout/auth-layout.component';
 import { MainLayoutComponent } from './layouts/layouts-components/main-layout/main-layout.component';
 
-
 export const routes: Routes = [
-
   // ==========================================
   // AUTH LAYOUT (Without Navbar & Footer)
   // ==========================================
@@ -17,14 +14,12 @@ export const routes: Routes = [
     path: '',
     component: AuthLayoutComponent,
     children: [
-
       {
         path: 'login',
         title: 'Login',
         canActivate: [guestGuard],
         loadComponent: () =>
-          import('./features/auth-features/login/login.component')
-            .then(m => m.LoginComponent)
+          import('./features/auth-features/login/login.component').then((m) => m.LoginComponent),
       },
 
       {
@@ -32,8 +27,9 @@ export const routes: Routes = [
         title: 'Register',
         canActivate: [guestGuard],
         loadComponent: () =>
-          import('./features/auth-features/register/register.component')
-            .then(m => m.RegisterComponent)
+          import('./features/auth-features/register/register.component').then(
+            (m) => m.RegisterComponent,
+          ),
       },
 
       {
@@ -41,13 +37,12 @@ export const routes: Routes = [
         title: 'Forgot Password',
         canActivate: [guestGuard],
         loadComponent: () =>
-          import('./features/auth-features/forgot-password/forgot-password.component')
-            .then(m => m.ForgotPasswordComponent)
+          import('./features/auth-features/forgot-password/forgot-password.component').then(
+            (m) => m.ForgotPasswordComponent,
+          ),
       },
-
-    ]
+    ],
   },
-
 
   // ==========================================
   // MAIN LAYOUT (With Navbar & Footer)
@@ -57,15 +52,12 @@ export const routes: Routes = [
     path: '',
     component: MainLayoutComponent,
     children: [
-
       // Home
       {
         path: '',
         pathMatch: 'full',
         title: 'Home',
-        loadComponent: () =>
-          import('./features/home/home.component')
-            .then(m => m.HomeComponent)
+        loadComponent: () => import('./features/home/home.component').then((m) => m.HomeComponent),
       },
 
       // Search
@@ -73,8 +65,7 @@ export const routes: Routes = [
         path: 'search',
         title: 'Search Properties',
         loadComponent: () =>
-          import('./features/search/search.component')
-            .then(m => m.SearchComponent)
+          import('./features/search/search.component').then((m) => m.SearchComponent),
       },
 
       // Property Details
@@ -82,8 +73,9 @@ export const routes: Routes = [
         path: 'property/:id',
         title: 'Property Details',
         loadComponent: () =>
-          import('./features/property-details/property-details.component')
-            .then(m => m.PropertyDetailsComponent)
+          import('./features/property-details/property-details.component').then(
+            (m) => m.PropertyDetailsComponent,
+          ),
       },
 
       // Favorites
@@ -92,8 +84,7 @@ export const routes: Routes = [
         title: 'My Favorites',
         // canActivate: [authGuard],
         loadComponent: () =>
-          import('./features/favorites/favorites.component')
-            .then(m => m.FavoritesComponent)
+          import('./features/favorites/favorites.component').then((m) => m.FavoritesComponent),
       },
 
       // Messages
@@ -102,53 +93,47 @@ export const routes: Routes = [
         title: 'Messages',
         canActivate: [authGuard],
         loadComponent: () =>
-          import('./features/messages/messages.component')
-            .then(m => m.MessagesComponent)
+          import('./features/messages/messages.component').then((m) => m.MessagesComponent),
       },
-{
-  path: 'settings',
-  title: 'Settings',
-  loadComponent: () =>
-    import('./features/settings/settings.component')
-      .then(m => m.SettingsComponent),
+      {
+        path: 'settings',
+        title: 'Settings',
+        loadComponent: () =>
+          import('./features/settings/settings.component').then((m) => m.SettingsComponent),
 
-  children: [
-    {
-      path: '',
-      redirectTo: 'profile',
-      pathMatch: 'full'
-    },
-    {
-      path: 'profile',
-      title: 'My Profile',
-      loadComponent: () =>
-        import('./features/profile/profile.component')
-          .then(m => m.ProfileComponent)
-    },
-    {
-      path: 'listings',
-      title: 'My Listings',
-      loadComponent: () =>
-        import('./features/listings/listings.component')
-          .then(m => m.ListingsComponent)
-    },
-    {
-      path: 'saved',
-      title: 'Saved Properties',
-      loadComponent: () =>
-        import('./features/saved/saved.component')
-          .then(m => m.SavedComponent)
-    },
+        children: [
+          {
+            path: '',
+            redirectTo: 'profile',
+            pathMatch: 'full',
+          },
+          {
+            path: 'profile',
+            title: 'My Profile',
+            loadComponent: () =>
+              import('./features/profile/profile.component').then((m) => m.ProfileComponent),
+          },
+          {
+            path: 'listings',
+            title: 'My Listings',
+            loadComponent: () =>
+              import('./features/listings/listings.component').then((m) => m.ListingsComponent),
+          },
+          {
+            path: 'saved',
+            title: 'Saved Properties',
+            loadComponent: () =>
+              import('./features/saved/saved.component').then((m) => m.SavedComponent),
+          },
 
-    {
-      path: 'payments',
-      title: 'Payments',
-      loadComponent: () =>
-        import('./features/payment/payment.component')
-          .then(m => m.PaymentComponent)
-    }
-  ]
-},
+          {
+            path: 'payments',
+            title: 'Payments',
+            loadComponent: () =>
+              import('./features/payment/payment.component').then((m) => m.PaymentComponent),
+          },
+        ],
+      },
 
       // Create Property
       {
@@ -156,8 +141,9 @@ export const routes: Routes = [
         title: 'Create Property',
         canActivate: [authGuard],
         loadComponent: () =>
-          import('./features/create-property/create-property.component')
-            .then(m => m.CreatePropertyComponent)
+          import('./features/create-property/create-property.component').then(
+            (m) => m.CreatePropertyComponent,
+          ),
       },
 
       // AI Assistant
@@ -166,8 +152,9 @@ export const routes: Routes = [
         title: 'AI Property Assistant',
         // canActivate: [authGuard],
         loadComponent: () =>
-          import('./features/ai-assistant/ai-assistant.component')
-            .then(m => m.AiAssistantComponent)
+          import('./features/ai-assistant/ai-assistant.component').then(
+            (m) => m.AiAssistantComponent,
+          ),
       },
 
       // Not Found
@@ -175,13 +162,10 @@ export const routes: Routes = [
         path: 'not-found',
         title: 'Page Not Found',
         loadComponent: () =>
-          import('./features/not-found/not-found.component')
-            .then(m => m.NotFoundComponent)
+          import('./features/not-found/not-found.component').then((m) => m.NotFoundComponent),
       },
-
-    ]
+    ],
   },
-
 
   // ==========================================
   // WILDCARD ROUTE
@@ -189,7 +173,6 @@ export const routes: Routes = [
 
   {
     path: '**',
-    redirectTo: 'not-found'
-  }
-
+    redirectTo: 'not-found',
+  },
 ];

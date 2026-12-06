@@ -1,9 +1,15 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 
 @Component({
-  imports: [],
   selector: 'app-property-details',
-  styleUrl: './property-details.component.css',
   templateUrl: './property-details.component.html',
+  styleUrls: ['./property-details.component.css']
 })
-export class PropertyDetailsComponent {}
+export class PropertyDetailsComponent implements OnInit {
+
+  constructor() { }
+
+  ngOnInit() {
+  }
+
+}
