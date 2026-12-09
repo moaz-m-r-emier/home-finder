@@ -1,243 +1,176 @@
 <main class="container mx-auto pb-10 ">
   <div class="mx-auto w-full max-w-[860px]">
-  <header class="text-center">
-    <div
-      class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#e2e9f7] text-[#003d9b]"
-    >
-      <svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path
-          fill-rule="evenodd"
-          d="M8 3h8a4 4 0 0 1 0 9H8a4 4 0 0 1 0-9Zm.5 3a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Zm7 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z"
-        />
-        <path d="M6 13.5h12a2 2 0 0 1 2 2V21H4v-5.5a2 2 0 0 1 2-2Z" />
-      </svg>
-    </div>
-    <h1 class="mt-0.5 text-2xl font-semibold leading-8">Home Finder Assistant</h1>
-    <p class="mt-1 text-sm leading-5 text-[#5f6672]">
-      I can help you discover, filter, and compare properties instantly.
-    </p>
-  </header>
-
-  <section aria-label="Conversation">
-    <div class="mt-8 flex justify-end">
-      <p
-        class="max-w-[85%] rounded-2xl rounded-tr-[4px] border border-[#e2e4e7] bg-[#e7e8e9] p-4 text-base leading-6 shadow-sm"
-      >
-        Find a 2-bedroom apartment under $1,500 in New York.
+    <header class="text-center">
+      <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#e2e9f7] text-[#003d9b]">
+        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd"
+            d="M8 3h8a4 4 0 0 1 0 9H8a4 4 0 0 1 0-9Zm.5 3a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Zm7 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z" />
+          <path d="M6 13.5h12a2 2 0 0 1 2 2V21H4v-5.5a2 2 0 0 1 2-2Z" />
+        </svg>
+      </div>
+      <h1 class="mt-0.5 text-2xl font-semibold leading-8">Home Finder Assistant</h1>
+      <p class="mt-1 text-sm leading-5 text-[#5f6672]">
+        I can help you discover, filter, and compare properties instantly.
       </p>
-    </div>
+    </header>
 
-    <div class="mt-8 flex items-start gap-3 sm:gap-4">
-      <div
-        class="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#003d9b] to-[#5b00cf] text-white sm:h-10 sm:w-10"
-        aria-label="Assistant"
-      >
-        <span
-          class="material-symbols-outlined !text-[20px] [font-variation-settings:'FILL'_1]"
-          aria-hidden="true"
-          ><svg
-            width="19"
-            height="19"
-            viewBox="0 0 19 19"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path
-              d="M15 6.66667L13.9583 4.375L11.6667 3.33333L13.9583 2.29167L15 0L16.0417 2.29167L18.3333 3.33333L16.0417 4.375L15 6.66667V6.66667M15 18.3333L13.9583 16.0417L11.6667 15L13.9583 13.9583L15 11.6667L16.0417 13.9583L18.3333 15L16.0417 16.0417L15 18.3333V18.3333M6.66667 15.8333L4.58333 11.25L0 9.16667L4.58333 7.08333L6.66667 2.5L8.75 7.08333L13.3333 9.16667L8.75 11.25L6.66667 15.8333V15.8333"
-              fill="white"
-            />
-          </svg>
-        </span>
+    <section aria-label="Conversation">
+      <div class="mt-8 flex justify-end">
+        <p
+          class="max-w-[85%] rounded-2xl rounded-tr-[4px] border border-[#e2e4e7] bg-[#e7e8e9] p-4 text-base leading-6 shadow-sm">
+          Find a 2-bedroom apartment under $1,500 in New York.
+        </p>
       </div>
 
-      <div class="min-w-0 flex-1 md:max-w-[721px]">
-        <p
-          class="rounded-2xl rounded-tl-[4px] border border-[#e5e9ef] bg-gradient-to-br from-[#f5f6fc] to-white p-4 text-base leading-6 shadow-[0_4px_14px_rgba(20,30,60,0.05)]"
-        >
-          I've found 3 properties that match your exact criteria.
-        </p>
-
-        <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-3 md:gap-4">
-          <article
-            class="overflow-hidden rounded-xl border border-[#e5e9ef] bg-white shadow-[0_4px_14px_rgba(20,30,60,0.06)]"
-          >
-            <div class="relative h-48 sm:h-40">
-              <img
-                class="h-full w-full object-cover"
-                src="/assets/images/assistant-1.jpg"
-                alt="Loft living room with large windows and city view"
-              />
-              <span
-                class="absolute left-2.5 top-2.5 flex h-[25px] items-center gap-1.5 rounded-full bg-white/95 pl-2.5 pr-3 text-xs font-bold shadow-sm"
-              >
-                <span class="h-3 w-3 rounded-full bg-[#2c21be]" aria-hidden="true"></span>98% Match
-              </span>
-            </div>
-            <div class="p-4 sm:px-3 md:px-4">
-              <h3 class="text-sm font-semibold leading-5">Brooklyn Heights Loft</h3>
-              <p class="mt-2 flex items-baseline gap-1 leading-8">
-                <span class="text-2xl font-bold text-[#003d9b]">$1,450</span>
-                <span class="text-sm text-[#5f6672]">/mo</span>
-              </p>
-              <ul class="mt-2 flex gap-2 text-xs font-medium leading-5 text-[#434854]">
-                <li class="rounded bg-[#eeeff1] px-2">2 Bed</li>
-                <li class="rounded bg-[#eeeff1] px-2">1 Bath</li>
-              </ul>
-            </div>
-          </article>
-          <article
-            class="overflow-hidden rounded-xl border border-[#e5e9ef] bg-white shadow-[0_4px_14px_rgba(20,30,60,0.06)]"
-          >
-            <div class="relative h-48 sm:h-40">
-              <img
-                class="h-full w-full object-cover"
-                src="/assets/images/assistant - 2.jpg"
-                alt="Bright apartment with an open white kitchen"
-              />
-              <span
-                class="absolute left-2.5 top-2.5 flex h-[25px] items-center gap-1.5 rounded-full bg-white/95 pl-2.5 pr-3 text-xs font-bold shadow-sm"
-              >
-                <span class="h-3 w-3 rounded-full bg-[#5150c9]" aria-hidden="true"></span>92% Match
-              </span>
-            </div>
-            <div class="p-4 sm:px-3 md:px-4">
-              <h3 class="text-sm font-semibold leading-5">Astoria Sunny Corner</h3>
-              <p class="mt-2 flex items-baseline gap-1 leading-8">
-                <span class="text-2xl font-bold text-[#003d9b]">$1,390</span>
-                <span class="text-sm text-[#5f6672]">/mo</span>
-              </p>
-              <ul class="mt-2 flex gap-2 text-xs font-medium leading-5 text-[#434854]">
-                <li class="rounded bg-[#eeeff1] px-2">2 Bed</li>
-                <li class="rounded bg-[#eeeff1] px-2">1 Bath</li>
-              </ul>
-            </div>
-          </article>
-          <article
-            class="overflow-hidden rounded-xl border border-[#e5e9ef] bg-white shadow-[0_4px_14px_rgba(20,30,60,0.06)]"
-          >
-            <div class="relative h-48 sm:h-40">
-              <img
-                class="h-full w-full object-cover"
-                src="/assets/images/assistant-3.jpg"
-                alt="Minimalist bedroom with a large bed"
-              />
-              <span
-                class="absolute left-2.5 top-2.5 flex h-[25px] items-center gap-1.5 rounded-full bg-white/95 pl-2.5 pr-3 text-xs font-bold shadow-sm"
-              >
-                <span class="h-3 w-3 rounded-full bg-[#7d77d4]" aria-hidden="true"></span>88% Match
-              </span>
-            </div>
-            <div class="p-4 sm:px-3 md:px-4">
-              <h3 class="text-sm font-semibold leading-5">Harlem Renovated Unit</h3>
-              <p class="mt-2 flex items-baseline gap-1 leading-8">
-                <span class="text-2xl font-bold text-[#003d9b]">$1,500</span>
-                <span class="text-sm text-[#5f6672]">/mo</span>
-              </p>
-              <ul class="mt-2 flex gap-2 text-xs font-medium leading-5 text-[#434854]">
-                <li class="rounded bg-[#eeeff1] px-2">2 Bed</li>
-                <li class="rounded bg-[#eeeff1] px-2">1 Bath</li>
-              </ul>
-            </div>
-          </article>
+      <div class="mt-8 flex items-start gap-3 sm:gap-4">
+        <div
+          class="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#003d9b] to-[#5b00cf] text-white sm:h-10 sm:w-10"
+          aria-label="Assistant">
+          <span class="material-symbols-outlined !text-[20px] [font-variation-settings:'FILL'_1]"
+            aria-hidden="true"><svg width="19" height="19" viewBox="0 0 19 19" fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M15 6.66667L13.9583 4.375L11.6667 3.33333L13.9583 2.29167L15 0L16.0417 2.29167L18.3333 3.33333L16.0417 4.375L15 6.66667V6.66667M15 18.3333L13.9583 16.0417L11.6667 15L13.9583 13.9583L15 11.6667L16.0417 13.9583L18.3333 15L16.0417 16.0417L15 18.3333V18.3333M6.66667 15.8333L4.58333 11.25L0 9.16667L4.58333 7.08333L6.66667 2.5L8.75 7.08333L13.3333 9.16667L8.75 11.25L6.66667 15.8333V15.8333"
+                fill="white" />
+            </svg>
+          </span>
         </div>
 
-        <aside
-          class="mt-[26px] rounded-xl border border-dashed border-[#cdb8ee] bg-[#f0ecf7] p-[19px]"
-        >
-          <h2
-            class="flex items-center gap-1.5 text-[13px] font-bold uppercase leading-[18px] text-[#5b00cf]"
-          >
-            <span
-              class="material-symbols-outlined !text-[18px] [font-variation-settings:'FILL'_1]"
-              aria-hidden="true"
-              ><svg
-                width="13"
-                height="17"
-                viewBox="0 0 13 17"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  d="M6.25 16.6667C5.79167 16.6667 5.39931 16.5035 5.07292 16.1771C4.74653 15.8507 4.58333 15.4583 4.58333 15H7.91667C7.91667 15.4583 7.75347 15.8507 7.42708 16.1771C7.10069 16.5035 6.70833 16.6667 6.25 16.6667V16.6667M2.91667 14.1667V12.5H9.58333V14.1667H2.91667V14.1667M3.125 11.6667C2.16667 11.0972 1.40625 10.3333 0.84375 9.375C0.28125 8.41667 0 7.375 0 6.25C0 4.51389 0.607639 3.03819 1.82292 1.82292C3.03819 0.607639 4.51389 0 6.25 0C7.98611 0 9.46181 0.607639 10.6771 1.82292C11.8924 3.03819 12.5 4.51389 12.5 6.25C12.5 7.375 12.2188 8.41667 11.6562 9.375C11.0938 10.3333 10.3333 11.0972 9.375 11.6667H3.125V11.6667"
-                  fill="#5E00CD"
-                />
-              </svg> </span
-            >AI SMART SORT
-          </h2>
-          <p class="mt-2 text-base leading-6">
-            These listings are ranked based on your priority for
-            <span class="rounded bg-[#d8dbf1] px-1 py-px text-[15px] font-semibold text-[#003d9b]"
-              >natural light</span
-            >
-            and
-            <span class="rounded bg-[#d8dbf1] px-1 py-px text-[15px] font-semibold text-[#003d9b]"
-              >price</span
-            >.
+        <div class="min-w-0 flex-1 md:max-w-[721px]">
+          <p
+            class="rounded-2xl rounded-tl-[4px] border border-[#e5e9ef] bg-gradient-to-br from-[#f5f6fc] to-white p-4 text-base leading-6 shadow-[0_4px_14px_rgba(20,30,60,0.05)]">
+            I've found 3 properties that match your exact criteria.
           </p>
-        </aside>
+
+          <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-3 md:gap-4">
+            <article
+              class="overflow-hidden rounded-xl border border-[#e5e9ef] bg-white shadow-[0_4px_14px_rgba(20,30,60,0.06)]">
+              <div class="relative h-48 sm:h-40">
+                <img class="h-full w-full object-cover" src="/assets/images/assistant-1.jpg"
+                  alt="Loft living room with large windows and city view" />
+                <span
+                  class="absolute left-2.5 top-2.5 flex h-[25px] items-center gap-1.5 rounded-full bg-white/95 pl-2.5 pr-3 text-xs font-bold shadow-sm">
+                  <span class="h-3 w-3 rounded-full bg-[#2c21be]" aria-hidden="true"></span>98% Match
+                </span>
+              </div>
+              <div class="p-4 sm:px-3 md:px-4">
+                <h3 class="text-sm font-semibold leading-5">Brooklyn Heights Loft</h3>
+                <p class="mt-2 flex items-baseline gap-1 leading-8">
+                  <span class="text-2xl font-bold text-[#003d9b]">$1,450</span>
+                  <span class="text-sm text-[#5f6672]">/mo</span>
+                </p>
+                <ul class="mt-2 flex gap-2 text-xs font-medium leading-5 text-[#434854]">
+                  <li class="rounded bg-[#eeeff1] px-2">2 Bed</li>
+                  <li class="rounded bg-[#eeeff1] px-2">1 Bath</li>
+                </ul>
+              </div>
+            </article>
+            <article
+              class="overflow-hidden rounded-xl border border-[#e5e9ef] bg-white shadow-[0_4px_14px_rgba(20,30,60,0.06)]">
+              <div class="relative h-48 sm:h-40">
+                <img class="h-full w-full object-cover" src="/assets/images/assistant - 2.jpg"
+                  alt="Bright apartment with an open white kitchen" />
+                <span
+                  class="absolute left-2.5 top-2.5 flex h-[25px] items-center gap-1.5 rounded-full bg-white/95 pl-2.5 pr-3 text-xs font-bold shadow-sm">
+                  <span class="h-3 w-3 rounded-full bg-[#5150c9]" aria-hidden="true"></span>92% Match
+                </span>
+              </div>
+              <div class="p-4 sm:px-3 md:px-4">
+                <h3 class="text-sm font-semibold leading-5">Astoria Sunny Corner</h3>
+                <p class="mt-2 flex items-baseline gap-1 leading-8">
+                  <span class="text-2xl font-bold text-[#003d9b]">$1,390</span>
+                  <span class="text-sm text-[#5f6672]">/mo</span>
+                </p>
+                <ul class="mt-2 flex gap-2 text-xs font-medium leading-5 text-[#434854]">
+                  <li class="rounded bg-[#eeeff1] px-2">2 Bed</li>
+                  <li class="rounded bg-[#eeeff1] px-2">1 Bath</li>
+                </ul>
+              </div>
+            </article>
+            <article
+              class="overflow-hidden rounded-xl border border-[#e5e9ef] bg-white shadow-[0_4px_14px_rgba(20,30,60,0.06)]">
+              <div class="relative h-48 sm:h-40">
+                <img class="h-full w-full object-cover" src="/assets/images/assistant-3.jpg"
+                  alt="Minimalist bedroom with a large bed" />
+                <span
+                  class="absolute left-2.5 top-2.5 flex h-[25px] items-center gap-1.5 rounded-full bg-white/95 pl-2.5 pr-3 text-xs font-bold shadow-sm">
+                  <span class="h-3 w-3 rounded-full bg-[#7d77d4]" aria-hidden="true"></span>88% Match
+                </span>
+              </div>
+              <div class="p-4 sm:px-3 md:px-4">
+                <h3 class="text-sm font-semibold leading-5">Harlem Renovated Unit</h3>
+                <p class="mt-2 flex items-baseline gap-1 leading-8">
+                  <span class="text-2xl font-bold text-[#003d9b]">$1,500</span>
+                  <span class="text-sm text-[#5f6672]">/mo</span>
+                </p>
+                <ul class="mt-2 flex gap-2 text-xs font-medium leading-5 text-[#434854]">
+                  <li class="rounded bg-[#eeeff1] px-2">2 Bed</li>
+                  <li class="rounded bg-[#eeeff1] px-2">1 Bath</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+
+          <aside class="mt-[26px] rounded-xl border border-dashed border-[#cdb8ee] bg-[#f0ecf7] p-[19px]">
+            <h2 class="flex items-center gap-1.5 text-[13px] font-bold uppercase leading-[18px] text-[#5b00cf]">
+              <span class="material-symbols-outlined !text-[18px] [font-variation-settings:'FILL'_1]"
+                aria-hidden="true"><svg width="13" height="17" viewBox="0 0 13 17" fill="none"
+                  xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="M6.25 16.6667C5.79167 16.6667 5.39931 16.5035 5.07292 16.1771C4.74653 15.8507 4.58333 15.4583 4.58333 15H7.91667C7.91667 15.4583 7.75347 15.8507 7.42708 16.1771C7.10069 16.5035 6.70833 16.6667 6.25 16.6667V16.6667M2.91667 14.1667V12.5H9.58333V14.1667H2.91667V14.1667M3.125 11.6667C2.16667 11.0972 1.40625 10.3333 0.84375 9.375C0.28125 8.41667 0 7.375 0 6.25C0 4.51389 0.607639 3.03819 1.82292 1.82292C3.03819 0.607639 4.51389 0 6.25 0C7.98611 0 9.46181 0.607639 10.6771 1.82292C11.8924 3.03819 12.5 4.51389 12.5 6.25C12.5 7.375 12.2188 8.41667 11.6562 9.375C11.0938 10.3333 10.3333 11.0972 9.375 11.6667H3.125V11.6667"
+                    fill="#5E00CD" />
+                </svg> </span>AI SMART SORT
+            </h2>
+            <p class="mt-2 text-base leading-6">
+              These listings are ranked based on your priority for
+              <span class="rounded bg-[#d8dbf1] px-1 py-px text-[15px] font-semibold text-[#003d9b]">natural
+                light</span>
+              and
+              <span class="rounded bg-[#d8dbf1] px-1 py-px text-[15px] font-semibold text-[#003d9b]">price</span>.
+            </p>
+          </aside>
+        </div>
       </div>
+    </section>
+
+    <div class="mx-auto mt-[29px] max-w-[768px]">
+      <div class="flex flex-wrap gap-2" aria-label="Suggested follow-up questions">
+        <button type="button"
+          class="h-[34px] rounded-full border border-[#dfe2e8] bg-white px-4 text-xs font-medium text-[#343944] shadow-sm hover:border-[#003d9b] hover:text-[#003d9b]">
+          Show me options with gyms
+        </button>
+        <button type="button"
+          class="h-[34px] rounded-full border border-[#dfe2e8] bg-white px-4 text-xs font-medium text-[#343944] shadow-sm hover:border-[#003d9b] hover:text-[#003d9b]">
+          Increase budget to $1,800
+        </button>
+        <button type="button"
+          class="h-[34px] rounded-full border border-[#dfe2e8] bg-white px-4 text-xs font-medium text-[#343944] shadow-sm hover:border-[#003d9b] hover:text-[#003d9b]">
+          Are pets allowed?
+        </button>
+      </div>
+
+      <form
+        class="mt-4 flex h-[58px] items-center gap-3 rounded-2xl border border-[#dfe2e8] bg-white pl-4 pr-2 shadow-[0_6px_20px_rgba(20,30,60,0.08)] focus-within:border-[#003d9b] sm:pl-6">
+        <label for="message" class="sr-only">Message</label>
+        <input id="message" name="message" type="text" autocomplete="off"
+          placeholder="Ask a follow-up or refine your search..."
+          class="min-w-0 flex-1 text-ellipsis border-0 bg-transparent p-0 text-base outline-none placeholder:text-[#747b87] focus:ring-0" />
+        <button type="submit"
+          class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gradient-to-r from-[#003d9b] to-[#1653d5] text-white hover:brightness-110"
+          aria-label="Send message">
+          <span class="material-symbols-outlined !text-[20px]" aria-hidden="true"><svg width="14" height="14"
+              viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M5.83333 13.3333V3.1875L1.16667 7.85417L0 6.66667L6.66667 0L13.3333 6.66667L12.1667 7.85417L7.5 3.1875V13.3333H5.83333V13.3333"
+                fill="white" />
+            </svg>
+          </span>
+        </button>
+      </form>
+
+      <p class="mt-[19px] text-center text-[11px] leading-4 text-[#5f6672]">
+        AI Assistant can make mistakes. Verify important information.
+      </p>
     </div>
-  </section>
-
-  <div class="mx-auto mt-[29px] max-w-[768px]">
-    <div class="flex flex-wrap gap-2" aria-label="Suggested follow-up questions">
-      <button
-        type="button"
-        class="h-[34px] rounded-full border border-[#dfe2e8] bg-white px-4 text-xs font-medium text-[#343944] shadow-sm hover:border-[#003d9b] hover:text-[#003d9b]"
-      >
-        Show me options with gyms
-      </button>
-      <button
-        type="button"
-        class="h-[34px] rounded-full border border-[#dfe2e8] bg-white px-4 text-xs font-medium text-[#343944] shadow-sm hover:border-[#003d9b] hover:text-[#003d9b]"
-      >
-        Increase budget to $1,800
-      </button>
-      <button
-        type="button"
-        class="h-[34px] rounded-full border border-[#dfe2e8] bg-white px-4 text-xs font-medium text-[#343944] shadow-sm hover:border-[#003d9b] hover:text-[#003d9b]"
-      >
-        Are pets allowed?
-      </button>
-    </div>
-
-    <form
-      class="mt-4 flex h-[58px] items-center gap-3 rounded-2xl border border-[#dfe2e8] bg-white pl-4 pr-2 shadow-[0_6px_20px_rgba(20,30,60,0.08)] focus-within:border-[#003d9b] sm:pl-6"
-    >
-      <label for="message" class="sr-only">Message</label>
-      <input
-        id="message"
-        name="message"
-        type="text"
-        autocomplete="off"
-        placeholder="Ask a follow-up or refine your search..."
-        class="min-w-0 flex-1 text-ellipsis border-0 bg-transparent p-0 text-base outline-none placeholder:text-[#747b87] focus:ring-0"
-      />
-      <button
-        type="submit"
-        class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gradient-to-r from-[#003d9b] to-[#1653d5] text-white hover:brightness-110"
-        aria-label="Send message"
-      >
-        <span class="material-symbols-outlined !text-[20px]" aria-hidden="true"
-          ><svg
-            width="14"
-            height="14"
-            viewBox="0 0 14 14"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path
-              d="M5.83333 13.3333V3.1875L1.16667 7.85417L0 6.66667L6.66667 0L13.3333 6.66667L12.1667 7.85417L7.5 3.1875V13.3333H5.83333V13.3333"
-              fill="white"
-            />
-          </svg>
-        </span>
-      </button>
-    </form>
-
-    <p class="mt-[19px] text-center text-[11px] leading-4 text-[#5f6672]">
-      AI Assistant can make mistakes. Verify important information.
-    </p>
-  </div>
   </div>
 </main>
