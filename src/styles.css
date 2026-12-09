@@ -1,3 +1,4 @@
+
 /* You can add global styles to this file, and also import other style files */
 
 @import 'tailwindcss';
@@ -5,15 +6,24 @@
 @plugin "flowbite/plugin";
 @source "../node_modules/flowbite";
 
-@utility container {
-  margin-inline: auto;
+:root {
+  --container-max-width: 1280px;
+  --container-padding: clamp(16px, 3vw, 40px);
 }
+
+@utility container {
+  width: 100%;
+  max-width: var(--container-max-width);
+  margin-inline: auto;
+  padding-inline: var(--container-padding);
+}
+
 
 @theme {
   --color-main-color: #003d9b;
 }
 
-
 body {
   font-family: "Inter", sans-serif;
+  background-color: #F8F9FA;
 }

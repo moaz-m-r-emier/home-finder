@@ -1,0 +1,414 @@
+<main class="min-h-screen bg-[#F8F9FA]">
+    <div class="container">
+        <div class="grid grid-cols-1 lg:grid-cols-[46%_54%]">
+
+            <!-- ================= SEARCH RESULTS ================= -->
+            <section class="min-w-0 bg-white">
+
+                <!-- Search -->
+                <div class="border-b border-gray-100 p-4 sm:p-5">
+                    <div class="flex h-10 items-center gap-2 rounded-lg border border-gray-200 px-3">
+                        <svg class="h-4 w-4 shrink-0 text-gray-400" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <circle cx="11" cy="11" r="7" stroke-width="1.8" />
+                            <path d="m20 20-4-4" stroke-width="1.8" stroke-linecap="round" />
+                        </svg>
+
+                        <input type="text" placeholder="Search neighborhoods, ZIP codes, or schools..."
+                            class="min-w-0 flex-1 bg-transparent text-xs outline-none placeholder:text-gray-400" />
+
+                        <button
+                            class="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#1555C0] text-white">
+                            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path d="M4 5h16M7 12h10m-7 7h4" stroke-width="2" stroke-linecap="round" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Filters -->
+                    <div class="mt-3 flex flex-wrap items-center gap-2">
+                        <button class="rounded-md bg-[#1555C0] px-3 py-2 text-[10px] font-semibold text-white">
+                            San Francisco, CA
+                        </button>
+
+                        <button
+                            class="flex items-center gap-1 rounded-md bg-[#F3F4F6] px-3 py-2 text-[10px] text-gray-700">
+                            Price: Any
+                            <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path d="m7 10 5 5 5-5" stroke-width="1.8" stroke-linecap="round" />
+                            </svg>
+                        </button>
+
+                        <button
+                            class="flex items-center gap-1 rounded-md bg-[#F3F4F6] px-3 py-2 text-[10px] text-gray-700">
+                            3+ Beds
+                            <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path d="m7 10 5 5 5-5" stroke-width="1.8" stroke-linecap="round" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Results Heading -->
+                <div class="p-4 sm:p-5">
+                    <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <h2 class="text-base font-bold text-[#111827]">
+                                24 Properties Found
+                            </h2>
+                            <p class="mt-1 text-[10px] text-gray-500">
+                                Based on your unique preferences
+                            </p>
+                        </div>
+
+                        <button
+                            class="flex items-center gap-1.5 rounded-full border border-[#E9D5FF] bg-[#FAF5FF] px-3 py-2 text-[10px] font-semibold text-[#9333EA]">
+                            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"
+                                    stroke-width="1.6" stroke-linejoin="round" />
+                            </svg>
+                            Sorted by AI Rank
+                            <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path d="m7 10 5 5 5-5" stroke-width="1.8" stroke-linecap="round" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Property Grid -->
+                    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+
+                        <!-- Property 1 -->
+                        <article class="min-w-0 overflow-hidden rounded-lg border border-gray-100 bg-white">
+                            <div class="relative h-40 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=700&q=85"
+                                    alt="Modern house" class="h-full w-full object-cover" />
+
+                                <span
+                                    class="absolute left-2 top-2 rounded-full bg-[#F3E8FF] px-2.5 py-1 text-[9px] font-bold text-[#9333EA]">
+                                    98% Match
+                                </span>
+
+                                <button
+                                    class="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-white text-gray-600">
+                                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path
+                                            d="M20.8 8.8c0 5.2-8.8 10-8.8 10s-8.8-4.8-8.8-10a4.5 4.5 0 0 1 8.8-1.5 4.5 4.5 0 0 1 8.8 1.5Z"
+                                            stroke-width="1.7" />
+                                    </svg>
+                                </button>
+                            </div>
+
+                            <div class="p-3">
+                                <h3 class="text-base font-extrabold text-[#111827]">$1,250,000</h3>
+                                <div class="mt-1 flex flex-wrap gap-2 text-[10px] text-gray-500">
+                                    <span>4 bds</span><span>·</span>
+                                    <span>3 ba</span><span>·</span>
+                                    <span>2,650 sqft</span>
+                                </div>
+                                <p class="mt-2 text-[10px] leading-relaxed text-gray-500">
+                                    1418 Elm Street, San Francisco, CA
+                                </p>
+                                <div class="-mx-3 -mb-3 mt-2 flex items-center gap-1.5 bg-[#F5F0FF] px-3 py-2">
+                                    <svg class="h-3 w-3 shrink-0 text-[#9333EA]" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path d="M12 21s7-4.4 7-11a7 7 0 1 0-14 0c0 6.6 7 11 7 11Z"
+                                            stroke-width="1.7" />
+                                        <circle cx="12" cy="10" r="2" stroke-width="1.7" />
+                                    </svg>
+                                    <span class="text-[9px] text-[#7E22CE]">Matches your commute and preferences</span>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Property 2 -->
+                        <article class="min-w-0 overflow-hidden rounded-lg border border-gray-100 bg-white">
+                            <div class="relative h-40 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=700&q=85"
+                                    alt="Modern interior" class="h-full w-full object-cover" />
+
+                                <span
+                                    class="absolute left-2 top-2 rounded-full bg-[#F3E8FF] px-2.5 py-1 text-[9px] font-bold text-[#9333EA]">
+                                    95% Match
+                                </span>
+
+                                <button
+                                    class="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-white text-gray-600">
+                                    ♡
+                                </button>
+                            </div>
+
+                            <div class="p-3">
+                                <h3 class="text-base font-extrabold text-[#111827]">$985,000</h3>
+                                <div class="mt-1 flex flex-wrap gap-2 text-[10px] text-gray-500">
+                                    <span>3 bds</span><span>·</span>
+                                    <span>2 ba</span><span>·</span>
+                                    <span>1,850 sqft</span>
+                                </div>
+                                <p class="mt-2 text-[10px] leading-relaxed text-gray-500">
+                                    742 Evergreen Terrace, San Francisco, CA
+                                </p>
+                            </div>
+                        </article>
+
+                        <!-- Property 3 -->
+                        <article class="min-w-0 overflow-hidden rounded-lg border border-gray-100 bg-white">
+                            <div class="relative h-40 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=700&q=85"
+                                    alt="Modern kitchen" class="h-full w-full object-cover" />
+
+                                <span
+                                    class="absolute left-2 top-2 rounded-full bg-[#F3E8FF] px-2.5 py-1 text-[9px] font-bold text-[#9333EA]">
+                                    91% Match
+                                </span>
+
+                                <button
+                                    class="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-white text-gray-600">
+                                    ♡
+                                </button>
+                            </div>
+
+                            <div class="p-3">
+                                <h3 class="text-base font-extrabold text-[#111827]">$1,100,000</h3>
+                                <div class="mt-1 flex flex-wrap gap-2 text-[10px] text-gray-500">
+                                    <span>4 bds</span><span>·</span>
+                                    <span>3 ba</span><span>·</span>
+                                    <span>2,100 sqft</span>
+                                </div>
+                                <p class="mt-2 text-[10px] leading-relaxed text-gray-500">
+                                    San Francisco, CA
+                                </p>
+                            </div>
+                        </article>
+
+                        <!-- Property 4 -->
+                        <article class="min-w-0 overflow-hidden rounded-lg border border-gray-100 bg-white">
+                            <div class="relative h-40 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=700&q=85"
+                                    alt="Luxury property" class="h-full w-full object-cover" />
+
+                                <span
+                                    class="absolute left-2 top-2 rounded-full bg-[#F3E8FF] px-2.5 py-1 text-[9px] font-bold text-[#9333EA]">
+                                    89% Match
+                                </span>
+
+                                <button
+                                    class="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-white text-gray-600">
+                                    ♡
+                                </button>
+                            </div>
+
+                            <div class="p-3">
+                                <h3 class="text-base font-extrabold text-[#111827]">$1,450,000</h3>
+                                <div class="mt-1 flex flex-wrap gap-2 text-[10px] text-gray-500">
+                                    <span>5 bds</span><span>·</span>
+                                    <span>4 ba</span><span>·</span>
+                                    <span>3,200 sqft</span>
+                                </div>
+                                <p class="mt-2 text-[10px] leading-relaxed text-gray-500">
+                                    San Francisco, CA
+                                </p>
+                            </div>
+                        </article>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= DETAILED MAP ================= -->
+            <section
+                class="relative min-h-[450px] overflow-hidden bg-[#A9DCE8] sm:min-h-[550px] lg:min-h-[calc(100vh-80px)]">
+
+                <!-- Map SVG -->
+                <svg viewBox="0 0 800 1100" preserveAspectRatio="xMidYMid slice" class="absolute inset-0 h-full w-full"
+                    xmlns="http://www.w3.org/2000/svg">
+
+                    <defs>
+                        <pattern id="minorRoads" width="48" height="48" patternUnits="userSpaceOnUse">
+                            <path d="M0 0H48 M0 0V48" fill="none" stroke="#FFFFFF" stroke-width="2.2" />
+                        </pattern>
+
+                        <pattern id="blockLines" width="95" height="85" patternUnits="userSpaceOnUse">
+                            <path d="M0 0H95V85H0Z" fill="none" stroke="#D9D8C9" stroke-width="1" />
+                        </pattern>
+                    </defs>
+
+                    <!-- Water -->
+                    <rect width="800" height="1100" fill="#A9DCE8" />
+
+                    <!-- Main Land -->
+                    <path d="M0 0
+            H490
+            C470 90 530 140 480 205
+            C450 260 510 315 465 380
+            C420 450 470 515 425 570
+            C390 635 450 700 390 760
+            C350 820 390 895 335 950
+            C300 1010 330 1060 285 1100
+            H0Z" fill="#EBEBDD" />
+
+                    <!-- Secondary Land / Bay Shore -->
+                    <path d="M800 0H490
+            C470 90 530 140 480 205
+            C450 260 510 315 465 380
+            C420 450 470 515 425 570
+            C390 635 450 700 390 760
+            C350 820 390 895 335 950
+            C300 1010 330 1060 285 1100
+            H800Z" fill="#A9DCE8" />
+
+                    <!-- Parks -->
+                    <path d="M30 120L180 90L220 205L90 245Z" fill="#C9DDBB" />
+                    <path d="M180 330L335 300L370 420L230 455Z" fill="#C9DDBB" />
+                    <path d="M15 590L170 555L200 710L45 730Z" fill="#C9DDBB" />
+                    <path d="M170 830L310 800L325 940L180 970Z" fill="#C9DDBB" />
+                    <path d="M390 80L455 100L430 185L365 170Z" fill="#C9DDBB" />
+
+                    <!-- Urban Blocks -->
+                    <path d="M0 0H470V1100H0Z" fill="url(#blockLines)" opacity=".8" />
+
+                    <!-- Minor Roads -->
+                    <g fill="none" stroke="#FFFFFF" stroke-width="5" opacity=".95">
+                        <path d="M0 140L440 190" />
+                        <path d="M0 220L450 260" />
+                        <path d="M0 300L460 330" />
+                        <path d="M0 390L440 420" />
+                        <path d="M0 480L420 500" />
+                        <path d="M0 565L410 590" />
+                        <path d="M0 655L390 670" />
+                        <path d="M0 750L370 770" />
+                        <path d="M0 845L340 860" />
+                        <path d="M0 940L315 950" />
+                        <path d="M80 0L100 1100" />
+                        <path d="M170 0L185 1100" />
+                        <path d="M260 0L275 1100" />
+                        <path d="M350 0L360 1100" />
+                    </g>
+
+                    <!-- Main Roads -->
+                    <g fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round">
+                        <path d="M-40 350C100 330 210 370 340 420S440 475 510 510" />
+                        <path d="M-30 720C100 680 230 710 330 755S420 800 470 840" />
+                        <path d="M210 -30C230 170 260 330 285 490S330 820 340 1130" />
+                    </g>
+
+                    <g fill="none" stroke="#D5D5C9" stroke-width="2">
+                        <path d="M-40 350C100 330 210 370 340 420S440 475 510 510" />
+                        <path d="M-30 720C100 680 230 710 330 755S420 800 470 840" />
+                        <path d="M210 -30C230 170 260 330 285 490S330 820 340 1130" />
+                    </g>
+
+                    <!-- Highway -->
+                    <path d="M-30 510C100 480 200 500 310 545S440 605 510 640" fill="none" stroke="#F3CE79"
+                        stroke-width="9" />
+
+                    <path d="M-30 510C100 480 200 500 310 545S440 605 510 640" fill="none" stroke="#FFFFFF"
+                        stroke-width="2" />
+
+                    <!-- Golden Gate Bridge -->
+                    <g transform="translate(400 300) rotate(18)">
+                        <path d="M-130 0H130" stroke="#FFFFFF" stroke-width="13" />
+                        <path d="M-130 0H130" stroke="#C8C7BB" stroke-width="2" />
+                        <path d="M-70 -25V25 M70 -25V25" stroke="#FFFFFF" stroke-width="7" />
+                        <path d="M-70 -25L-130 0 M-70 -25L0 0 M70 -25L0 0 M70 -25L130 0" fill="none" stroke="#FFFFFF"
+                            stroke-width="2" />
+                    </g>
+
+                    <!-- Place Labels -->
+                    <g fill="#737B7D" font-family="Arial, sans-serif" font-size="19">
+                        <text x="55" y="80">Sausalito</text>
+                        <text x="85" y="270" font-size="15">Golden Gate Bridge</text>
+                        <text x="65" y="560" font-size="16">Richmond District</text>
+                        <text x="60" y="800" font-size="15">Sunset District</text>
+                        <text x="355" y="910" font-size="15">Marina District</text>
+                    </g>
+
+                    <text x="200" y="675" fill="#454C4E" font-family="Arial, sans-serif" font-size="38"
+                        font-weight="600">
+                        San Francisco
+                    </text>
+
+                    <g fill="#FFFFFF" font-family="Arial, sans-serif" font-size="12" opacity=".8">
+                        <text x="540" y="220">San Francisco Bay</text>
+                    </g>
+
+                    <!-- Small Location Dots -->
+                    <g fill="#77B4C2">
+                        <circle cx="480" cy="160" r="5" />
+                        <circle cx="500" cy="470" r="5" />
+                        <circle cx="440" cy="720" r="5" />
+                    </g>
+
+                </svg>
+
+                <!-- ================= PROPERTY PRICE MARKERS ================= -->
+
+                <!-- Marker 1 -->
+                <div class="absolute left-[55%] top-[35%] -translate-x-1/2 -translate-y-1/2">
+                    <div
+                        class="rounded-full border-2 border-white bg-[#1555C0] px-3 py-1.5 text-[10px] font-bold text-white shadow-lg">
+                        $1.25M
+                    </div>
+                </div>
+
+                <!-- Marker 2 -->
+                <div class="absolute left-[75%] top-[23%] -translate-x-1/2 -translate-y-1/2">
+                    <div
+                        class="rounded-full border border-gray-200 bg-white px-3 py-1.5 text-[10px] font-bold text-gray-800 shadow-md">
+                        $985K
+                    </div>
+                </div>
+
+                <!-- Marker 3 -->
+                <div class="absolute left-[34%] top-[57%] -translate-x-1/2 -translate-y-1/2">
+                    <div
+                        class="rounded-full border border-gray-200 bg-white px-3 py-1.5 text-[10px] font-bold text-gray-800 shadow-md">
+                        $1.1M
+                    </div>
+                </div>
+
+                <!-- Marker 4 -->
+                <div class="absolute left-[68%] top-[69%] -translate-x-1/2 -translate-y-1/2">
+                    <div
+                        class="rounded-full border-2 border-white bg-[#1555C0] px-3 py-1.5 text-[10px] font-bold text-white shadow-lg">
+                        $1.45M
+                    </div>
+                </div>
+
+                <!-- ================= MAP CONTROLS ================= -->
+                <div
+                    class="absolute  right-3 top-3 flex flex-col overflow-hidden rounded-md border border-gray-200 bg-white shadow-md">
+
+                    <button class="flex h-9 w-9 items-center justify-center text-xl text-gray-600">
+                        +
+                    </button>
+
+                    <div class="h-px bg-gray-200"></div>
+
+                    <button class="flex h-9 w-9 items-center justify-center text-xl text-gray-600">
+                        −
+                    </button>
+
+                    <!-- My Location -->
+                    <button
+                        class="right-3  flex h-9 w-9 items-center justify-center rounded-md border border-gray-200 bg-white shadow-md">
+
+                        <svg class="h-4 w-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="7" stroke-width="1.7" />
+                            <circle cx="12" cy="12" r="2" stroke-width="1.7" />
+                            <path d="M12 2v3m0 14v3M2 12h3m14 0h3" stroke-width="1.7" />
+                        </svg>
+
+                    </button>
+                </div>
+
+
+                <!-- Map Attribution -->
+                <span class="absolute bottom-1 left-2 text-[8px] text-gray-500">
+                    Map View
+                </span>
+
+            </section>
+
+        </div>
+    </div>
+</main>

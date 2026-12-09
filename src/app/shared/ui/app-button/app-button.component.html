@@ -1,0 +1,18 @@
+
+<button
+  [type]="type"
+  [disabled]="disabled"
+  class="flex h-11 items-center cursor-pointer justify-center gap-2 rounded-md px-5 text-sm font-medium transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-50"
+  [class.w-full]="fullWidth"
+  [class.bg-[#003D9B]]="variant === 'primary'"
+  [class.text-white]="variant === 'primary'"
+  [class.shadow-sm]="variant === 'primary'"
+  [class.hover:bg-[#002F78]]="variant === 'primary'"
+  [class.border]="variant === 'outline'"
+  [class.border-[#D9DEE8]]="variant === 'outline'"
+  [class.bg-white]="variant === 'outline'"
+  [class.text-gray-800]="variant === 'outline'"
+  [class.hover:bg-gray-50]="variant === 'outline'"
+>
+  <ng-content></ng-content>
+</button>
