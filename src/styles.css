@@ -18,6 +18,7 @@
   padding-inline: var(--container-padding);
 }
 
+
 @theme {
   --color-main-color: #003d9b;
 }
