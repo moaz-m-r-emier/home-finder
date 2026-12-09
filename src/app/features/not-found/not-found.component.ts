@@ -1,9 +1,29 @@
-import { Component } from '@angular/core';
+
+import { Component, inject } from '@angular/core';
+import { Router } from '@angular/router';
+import { Location } from '@angular/common';
 
 @Component({
-  imports: [],
   selector: 'app-not-found',
-  styleUrl: './not-found.component.css',
-  templateUrl: './not-found.component.html',
+  standalone: true,
+  imports: [],
+  templateUrl: './not-found.component.html'
 })
-export class NotFoundComponent {}
+export class NotFoundComponent {
+
+  private readonly router = inject(Router);
+  private readonly location = inject(Location);
+
+  goHome(): void {
+    this.router.navigate(['/']);
+  }
+
+  goBack(): void {
+    if (window.history.length > 1) {
+      this.location.back();
+    } else {
+      this.goHome();
+    }
+  }
+
+}

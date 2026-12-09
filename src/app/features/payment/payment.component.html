@@ -1,0 +1,597 @@
+
+<div class="min-h-screen bg-[#F8F9FA] py-8 md:py-12">
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Page Header -->
+    <div class="mb-8">
+
+      <div class="flex items-center gap-2 text-sm text-[#667085] mb-4">
+        <span>Home</span>
+        <i class="fa-solid fa-chevron-right text-[10px]"></i>
+        <span>Properties</span>
+        <i class="fa-solid fa-chevron-right text-[10px]"></i>
+        <span class="text-[#003D9B] font-medium">Payment</span>
+      </div>
+
+      <h1 class="text-2xl md:text-3xl font-bold text-[#202124]">
+        Complete Your Booking
+      </h1>
+
+      <p class="text-sm text-[#667085] mt-2">
+        Review your reservation details and complete your payment securely.
+      </p>
+
+    </div>
+
+    <!-- Main Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+
+      <!-- LEFT: Payment Form -->
+      <div class="lg:col-span-7 space-y-6">
+
+        <form
+          [formGroup]="paymentForm"
+          (ngSubmit)="submitPayment()"
+          class="space-y-6"
+        >
+
+          <!-- Payment Method -->
+          <section class="bg-white border border-[#D9DEE8] rounded-xl p-5 md:p-7">
+
+            <div class="mb-6">
+
+              <div class="flex items-center gap-2 mb-2">
+                <div class="w-9 h-9 rounded-lg bg-blue-50 flex items-center justify-center text-[#003D9B]">
+                  <i class="fa-solid fa-credit-card"></i>
+                </div>
+
+                <h2 class="text-lg font-bold text-[#202124]">
+                  Payment Method
+                </h2>
+              </div>
+
+              <p class="text-sm text-[#667085]">
+                Select your preferred payment method.
+              </p>
+
+            </div>
+
+            <!-- Payment Options -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+              <!-- Card -->
+              <button
+                type="button"
+                (click)="selectPaymentMethod('card')"
+                class="border rounded-xl p-4 text-left transition-all"
+                [ngClass]="paymentMethod === 'card'
+                  ? 'border-[#003D9B] bg-blue-50/50 ring-1 ring-[#003D9B]'
+                  : 'border-[#D9DEE8] hover:border-gray-400'"
+              >
+
+                <div class="flex items-center justify-between mb-4">
+
+                  <div class="w-10 h-10 rounded-lg bg-white border border-[#D9DEE8] flex items-center justify-center text-[#003D9B]">
+                    <i class="fa-regular fa-credit-card text-lg"></i>
+                  </div>
+
+                  <i
+                    class="fa-solid fa-circle-check text-[#003D9B]"
+                    *ngIf="paymentMethod === 'card'"
+                  ></i>
+
+                  <span
+                    *ngIf="paymentMethod !== 'card'"
+                    class="w-4 h-4 rounded-full border border-gray-300"
+                  ></span>
+
+                </div>
+
+                <h3 class="font-semibold text-sm text-[#202124]">
+                  Credit / Debit Card
+                </h3>
+
+                <p class="text-xs text-[#667085] mt-1">
+                  Pay securely using your card.
+                </p>
+
+                <div class="flex gap-2 mt-4 text-xl text-gray-500">
+                  <i class="fa-brands fa-cc-visa"></i>
+                  <i class="fa-brands fa-cc-mastercard"></i>
+                </div>
+
+              </button>
+
+              <!-- Bank Transfer -->
+              <button
+                type="button"
+                (click)="selectPaymentMethod('bank')"
+                class="border rounded-xl p-4 text-left transition-all"
+                [ngClass]="paymentMethod === 'bank'
+                  ? 'border-[#003D9B] bg-blue-50/50 ring-1 ring-[#003D9B]'
+                  : 'border-[#D9DEE8] hover:border-gray-400'"
+              >
+
+                <div class="flex items-center justify-between mb-4">
+
+                  <div class="w-10 h-10 rounded-lg bg-white border border-[#D9DEE8] flex items-center justify-center text-[#003D9B]">
+                    <i class="fa-solid fa-building-columns text-lg"></i>
+                  </div>
+
+                  <i
+                    class="fa-solid fa-circle-check text-[#003D9B]"
+                    *ngIf="paymentMethod === 'bank'"
+                  ></i>
+
+                  <span
+                    *ngIf="paymentMethod !== 'bank'"
+                    class="w-4 h-4 rounded-full border border-gray-300"
+                  ></span>
+
+                </div>
+
+                <h3 class="font-semibold text-sm text-[#202124]">
+                  Bank Transfer
+                </h3>
+
+                <p class="text-xs text-[#667085] mt-1">
+                  Pay directly through your bank.
+                </p>
+
+                <div class="mt-4 text-[#003D9B]">
+                  <i class="fa-solid fa-building-columns text-xl"></i>
+                </div>
+
+              </button>
+
+            </div>
+
+            <!-- Card Form -->
+            <div *ngIf="paymentMethod === 'card'" class="mt-7 pt-6 border-t border-[#D9DEE8]">
+
+              <h3 class="font-semibold text-[#202124] mb-5">
+                Card Information
+              </h3>
+
+              <div class="space-y-5">
+
+                <!-- Cardholder -->
+                <div>
+
+                  <label class="block text-sm font-medium text-[#202124] mb-2">
+                    Cardholder Name
+                  </label>
+
+                  <input
+                    type="text"
+                    formControlName="cardholderName"
+                    autocomplete="cc-name"
+                    placeholder="Name on card"
+                    class="w-full h-11 px-4 rounded-lg border border-[#D9DEE8] bg-[#F8F9FA] text-sm outline-none focus:border-[#003D9B] focus:ring-2 focus:ring-blue-100"
+                  >
+
+                  <p
+                    *ngIf="f.cardholderName.touched && f.cardholderName.invalid"
+                    class="text-red-500 text-xs mt-1"
+                  >
+                    Please enter the cardholder name.
+                  </p>
+
+                </div>
+
+                <!-- Card Number -->
+                <div>
+
+                  <label class="block text-sm font-medium text-[#202124] mb-2">
+                    Card Number
+                  </label>
+
+                  <div class="relative">
+
+                    <input
+                      type="text"
+                      inputmode="numeric"
+                      maxlength="19"
+                      formControlName="cardNumber"
+                      autocomplete="cc-number"
+                      placeholder="1234 5678 9012 3456"
+                      class="w-full h-11 px-4 pr-12 rounded-lg border border-[#D9DEE8] bg-[#F8F9FA] text-sm outline-none focus:border-[#003D9B] focus:ring-2 focus:ring-blue-100"
+                    >
+
+                    <i class="fa-regular fa-credit-card absolute right-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+
+                  </div>
+
+                  <p
+                    *ngIf="f.cardNumber.touched && f.cardNumber.invalid"
+                    class="text-red-500 text-xs mt-1"
+                  >
+                    Please enter a valid card number format.
+                  </p>
+
+                </div>
+
+                <!-- Expiry + CVV -->
+                <div class="grid grid-cols-2 gap-4">
+
+                  <div>
+
+                    <label class="block text-sm font-medium text-[#202124] mb-2">
+                      Expiry Date
+                    </label>
+
+                    <input
+                      type="text"
+                      maxlength="5"
+                      formControlName="expiryDate"
+                      autocomplete="cc-exp"
+                      placeholder="MM/YY"
+                      class="w-full h-11 px-4 rounded-lg border border-[#D9DEE8] bg-[#F8F9FA] text-sm outline-none focus:border-[#003D9B] focus:ring-2 focus:ring-blue-100"
+                    >
+
+                    <p
+                      *ngIf="f.expiryDate.touched && f.expiryDate.invalid"
+                      class="text-red-500 text-xs mt-1"
+                    >
+                      Enter MM/YY.
+                    </p>
+
+                  </div>
+
+                  <div>
+
+                    <label class="block text-sm font-medium text-[#202124] mb-2">
+                      CVV
+                    </label>
+
+                    <input
+                      type="password"
+                      maxlength="4"
+                      inputmode="numeric"
+                      formControlName="cvv"
+                      autocomplete="cc-csc"
+                      placeholder="•••"
+                      class="w-full h-11 px-4 rounded-lg border border-[#D9DEE8] bg-[#F8F9FA] text-sm outline-none focus:border-[#003D9B] focus:ring-2 focus:ring-blue-100"
+                    >
+
+                    <p
+                      *ngIf="f.cvv.touched && f.cvv.invalid"
+                      class="text-red-500 text-xs mt-1"
+                    >
+                      Enter a valid CVV.
+                    </p>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+            <!-- Bank Information -->
+            <div
+              *ngIf="paymentMethod === 'bank'"
+              class="mt-6 p-5 rounded-xl bg-blue-50 border border-blue-100"
+            >
+
+              <div class="flex gap-3 items-start">
+
+                <i class="fa-solid fa-circle-info text-[#003D9B] mt-1"></i>
+
+                <div>
+                  <h3 class="font-semibold text-sm text-[#003D9B]">
+                    Bank Transfer
+                  </h3>
+
+                  <p class="text-sm text-[#667085] mt-1">
+                    Bank transfer instructions will be provided once this payment method is connected to the payment service.
+                  </p>
+                </div>
+
+              </div>
+
+            </div>
+
+          </section>
+
+          <!-- Billing Information -->
+          <section class="bg-white border border-[#D9DEE8] rounded-xl p-5 md:p-7">
+
+            <div class="flex items-center gap-3 mb-6">
+
+              <div class="w-9 h-9 rounded-lg bg-blue-50 flex items-center justify-center text-[#003D9B]">
+                <i class="fa-regular fa-user"></i>
+              </div>
+
+              <div>
+                <h2 class="text-lg font-bold text-[#202124]">
+                  Billing Information
+                </h2>
+
+                <p class="text-sm text-[#667085]">
+                  Enter your contact information.
+                </p>
+              </div>
+
+            </div>
+
+            <div>
+
+              <label class="block text-sm font-medium text-[#202124] mb-2">
+                Email Address
+              </label>
+
+              <input
+                type="email"
+                formControlName="email"
+                autocomplete="email"
+                placeholder="example@email.com"
+                class="w-full h-11 px-4 rounded-lg border border-[#D9DEE8] bg-[#F8F9FA] text-sm outline-none focus:border-[#003D9B] focus:ring-2 focus:ring-blue-100"
+              >
+
+              <p
+                *ngIf="f.email.touched && f.email.invalid"
+                class="text-red-500 text-xs mt-1"
+              >
+                Please enter a valid email address.
+              </p>
+
+            </div>
+
+            <div class="mt-5 flex items-start gap-3">
+
+              <input
+                id="terms"
+                type="checkbox"
+                formControlName="agreeToTerms"
+                class="mt-1 w-4 h-4 accent-[#003D9B] cursor-pointer"
+              >
+
+              <label for="terms" class="text-xs text-[#667085] leading-5 cursor-pointer">
+                I agree to the
+                <a href="#" class="text-[#003D9B] font-semibold hover:underline">
+                  Terms and Conditions
+                </a>
+                and
+                <a href="#" class="text-[#003D9B] font-semibold hover:underline">
+                  Privacy Policy
+                </a>.
+              </label>
+
+            </div>
+
+            <p
+              *ngIf="f.agreeToTerms.touched && f.agreeToTerms.invalid"
+              class="text-red-500 text-xs mt-2"
+            >
+              You must accept the terms before continuing.
+            </p>
+
+          </section>
+
+          <!-- Payment Notice -->
+          <div
+            *ngIf="paymentNotice"
+            class="p-4 rounded-lg bg-blue-50 border border-blue-100 text-sm text-[#003D9B]"
+            role="status"
+          >
+            <i class="fa-solid fa-circle-info mr-2"></i>
+            {{ paymentNotice }}
+          </div>
+
+          <!-- Submit -->
+          <button
+            type="submit"
+            class="w-full h-13 py-4 bg-[#003D9B] hover:bg-[#002F78] text-white font-semibold rounded-xl transition-all duration-200 flex items-center justify-center gap-3 shadow-sm"
+          >
+
+            <i class="fa-solid fa-lock text-sm"></i>
+
+            Continue to Secure Payment
+
+            <i class="fa-solid fa-arrow-right text-sm"></i>
+
+          </button>
+
+          <div class="flex justify-center items-center gap-2 text-xs text-[#667085]">
+
+            <i class="fa-solid fa-shield-halved text-green-600"></i>
+
+            Your payment information is handled securely.
+
+          </div>
+
+        </form>
+
+      </div>
+
+      <!-- RIGHT: Order Summary -->
+      <div class="lg:col-span-5">
+
+        <div class="bg-white border border-[#D9DEE8] rounded-xl overflow-hidden lg:sticky lg:top-6">
+
+          <!-- Summary Header -->
+          <div class="p-6 border-b border-[#D9DEE8]">
+
+            <h2 class="text-lg font-bold text-[#202124]">
+              Booking Summary
+            </h2>
+
+            <p class="text-sm text-[#667085] mt-1">
+              Review your reservation details.
+            </p>
+
+          </div>
+
+          <div class="p-6">
+
+            <!-- Property Image -->
+            <div class="relative w-full h-52 rounded-xl overflow-hidden bg-[#F3F4F6] mb-5">
+
+              <img
+                *ngIf="bookingData.propertyImage"
+                [src]="bookingData.propertyImage"
+                [alt]="bookingData.propertyTitle"
+                class="w-full h-full object-cover"
+              >
+
+              <div
+                *ngIf="!bookingData.propertyImage"
+                class="w-full h-full flex flex-col items-center justify-center text-[#667085]"
+              >
+                <i class="fa-solid fa-house text-4xl mb-3"></i>
+                <span class="text-sm">Property Image</span>
+              </div>
+
+              <span class="absolute top-3 left-3 bg-white px-3 py-1 rounded-full text-xs font-semibold text-[#003D9B] shadow-sm">
+                {{ bookingData.propertyType }}
+              </span>
+
+            </div>
+
+            <!-- Property Details -->
+            <div class="mb-6">
+
+              <h3 class="font-bold text-lg text-[#202124]">
+                {{ bookingData.propertyTitle }}
+              </h3>
+
+              <p class="text-sm text-[#667085] mt-2 flex items-center gap-2">
+                <i class="fa-solid fa-location-dot text-[#003D9B]"></i>
+                {{ bookingData.propertyLocation }}
+              </p>
+
+              <div class="flex flex-wrap items-center gap-4 mt-4 text-xs text-[#667085]">
+
+                <span class="flex items-center gap-2">
+                  <i class="fa-solid fa-bed text-[#003D9B]"></i>
+                  {{ bookingData.bedrooms }} Beds
+                </span>
+
+                <span class="flex items-center gap-2">
+                  <i class="fa-solid fa-bath text-[#003D9B]"></i>
+                  {{ bookingData.bathrooms }} Baths
+                </span>
+
+                <span class="flex items-center gap-2">
+                  <i class="fa-solid fa-ruler-combined text-[#003D9B]"></i>
+                  {{ bookingData.area }} m²
+                </span>
+
+              </div>
+
+            </div>
+
+            <div class="border-t border-[#D9DEE8] my-5"></div>
+
+            <!-- Price Breakdown -->
+            <div class="space-y-4">
+
+              <div class="flex justify-between items-center">
+
+                <span class="text-sm text-[#667085]">
+                  Property Price
+                </span>
+
+                <span class="text-sm font-semibold text-[#202124]">
+                  {{ bookingData.propertyPrice | currency:bookingData.currency:'symbol':'1.2-2' }}
+                </span>
+
+              </div>
+
+              <div class="flex justify-between items-center">
+
+                <span class="text-sm text-[#667085]">
+                  Reservation Deposit
+                </span>
+
+                <span class="text-sm font-semibold text-[#202124]">
+                  {{ bookingData.reservationAmount | currency:bookingData.currency:'symbol':'1.2-2' }}
+                </span>
+
+              </div>
+
+              <div class="flex justify-between items-center">
+
+                <span class="text-sm text-[#667085]">
+                  Service Fee
+                </span>
+
+                <span class="text-sm font-semibold text-[#202124]">
+                  {{ bookingData.serviceFee | currency:bookingData.currency:'symbol':'1.2-2' }}
+                </span>
+
+              </div>
+
+            </div>
+
+            <div class="border-t border-dashed border-[#D9DEE8] my-6"></div>
+
+            <!-- Total -->
+            <div class="flex justify-between items-center">
+
+              <div>
+                <h3 class="font-bold text-[#202124]">
+                  Total Amount
+                </h3>
+
+                <p class="text-xs text-[#667085] mt-1">
+                  Amount due now
+                </p>
+              </div>
+
+              <span class="text-2xl font-bold text-[#003D9B]">
+                {{ totalAmount | currency:bookingData.currency:'symbol':'1.2-2' }}
+              </span>
+
+            </div>
+
+            <!-- Booking Info -->
+            <div class="mt-6 p-4 bg-blue-50 rounded-xl border border-blue-100">
+
+              <div class="flex items-start gap-3">
+
+                <i class="fa-solid fa-circle-info text-[#003D9B] mt-1"></i>
+
+                <div>
+
+                  <h4 class="text-sm font-semibold text-[#003D9B]">
+                    Reservation Information
+                  </h4>
+
+                  <p class="text-xs text-[#667085] leading-5 mt-1">
+                    The reservation deposit is the amount due now. Any remaining property balance must be handled according to the actual booking agreement.
+                  </p>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- Footer -->
+          <div class="px-6 py-4 bg-[#F8F9FA] border-t border-[#D9DEE8]">
+
+            <div class="flex items-center justify-center gap-2 text-xs text-[#667085]">
+
+              <i class="fa-solid fa-shield-halved text-[#003D9B]"></i>
+
+              Secure Checkout · Home Finder
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
