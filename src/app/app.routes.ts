@@ -91,7 +91,7 @@ export const routes: Routes = [
       {
         path: 'messages',
         title: 'Messages',
-        canActivate: [authGuard],
+        // canActivate: [authGuard],
         loadComponent: () =>
           import('./features/messages/messages.component').then((m) => m.MessagesComponent),
       },
