@@ -9,6 +9,67 @@ import { MainLayoutComponent } from './layouts/layouts-components/main-layout/ma
 
 export const routes: Routes = [
 
+  {
+    path: 'admin',
+
+    // Add your existing admin authorization guard here.
+    // canActivate: [adminGuard],
+
+    loadComponent: () =>
+      import('./features/admin-layout/admin-layout.component')
+        .then(m => m.AdminLayoutComponent),
+
+    children: [
+
+      {
+        path: '',
+        pathMatch: 'full',
+        redirectTo: 'dashboard'
+      },
+
+      {
+        path: 'dashboard',
+        title: 'Admin Dashboard',
+        loadComponent: () =>
+          import('./features/dashboard/dashboard.component')
+            .then(m => m.DashboardComponent)
+      },
+
+      {
+        path: 'listings',
+        title: 'Manage Listings',
+        loadComponent: () =>
+          import('./features/listings/listings.component')
+            .then(m => m.ListingsComponent)
+      },
+
+      {
+        path: 'users',
+        title: 'Manage Users',
+        loadComponent: () =>
+          import('./features/users/users.component')
+            .then(m => m.UsersComponent)
+      },
+
+      {
+        path: 'system-health',
+        title: 'System Health',
+        loadComponent: () =>
+          import('./features/system-health/system-health.component')
+            .then(m => m.SystemHealthComponent)
+      },
+
+      {
+        path: 'ai-insights',
+        title: 'AI Insights',
+        loadComponent: () =>
+          import('./features/ai-assistant/ai-assistant.component')
+            .then(m => m.AiAssistantComponent)
+      }
+
+    ]
+  },
+
   // ==========================================
   // AUTH LAYOUT (Without Navbar & Footer)
   // ==========================================
