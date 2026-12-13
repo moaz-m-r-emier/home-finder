@@ -47,18 +47,21 @@
               icon="fa-regular fa-user"
               formControlName="fullName"
             />
-
-            @if (fullName.touched && fullName.hasError('required')) {
-              <p class="mt-1 text-xs text-red-500">
-                Full name is required.
-              </p>
-            }
-
-            @if (fullName.touched && fullName.hasError('minlength')) {
-              <p class="mt-1 text-xs text-red-500">
-                Full name must be at least 3 characters.
-              </p>
-            }
+@if (registerForm.get('fullName')?.touched || registerForm.get('fullName')?.dirty) {
+  @if (registerForm.get('fullName')?.hasError('required')) {
+    <small class="text-danger">Full name is required.</small>
+  }
+  @else if (registerForm.get('fullName')?.hasError('minlength')) {
+    <small class="text-danger">Name must be at least 3 characters.</small>
+  }
+  @else if (registerForm.get('fullName')?.hasError('pattern')) {
+    <small class="text-danger">Please enter a valid full name using letters only.</small>
+  }
+  @else if (registerForm.get('fullName')?.hasError('maxlength')) {
+    <small class="text-danger">Name cannot exceed 100 characters.</small>
+  }
+}
+        
           </div>
 
           <!-- Email -->

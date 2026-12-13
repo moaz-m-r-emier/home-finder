@@ -48,31 +48,58 @@ export class RegisterComponent {
 
   isLoading= false;
   // Register Form
-  registerForm = this.fb.nonNullable.group(
-    {
-      fullName: ['', [Validators.required, Validators.minLength(3)]],
+ registerForm = this.fb.nonNullable.group(
+  {
+    fullName: [
+      '',
+      [
+        Validators.required,
+        Validators.minLength(3),
+        Validators.maxLength(100),
+        Validators.pattern(/^[a-zA-Z]+(?:\s+[a-zA-Z]+)+$/)
+      ]
+    ],
 
-      email: ['', [Validators.required, Validators.email]],
+    email: [
+      '',
+      [
+        Validators.required,
+        Validators.email,
+        Validators.maxLength(254)
+      ]
+    ],
 
-      phoneNumber: ['', [Validators.required, Validators.pattern(/^01[0125][0-9]{8}$/)]],
+    phoneNumber: [
+      '',
+      [
+        Validators.required,
+        Validators.pattern(/^01[0125][0-9]{8}$/)
+      ]
+    ],
 
-      password: [
-        '',
-        [
-          Validators.required,
-          Validators.minLength(8),
-          Validators.pattern(
-            /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/,
-          ),
-        ],
-      ],
+    password: [
+      '',
+      [
+        Validators.required,
+        Validators.minLength(8),
+        Validators.maxLength(64),
+        Validators.pattern(
+          /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/
+        )
+      ]
+    ],
 
-      confirmPassword: ['', [Validators.required]],
-    },
-    {
-      validators: passwordMatchValidator,
-    },
-  );
+    confirmPassword: [
+      '',
+      [
+        Validators.required
+      ]
+    ]
+  },
+  {
+    validators: passwordMatchValidator
+  }
+);
 
 // Submit Register
 onRegister(): void {
@@ -138,25 +165,43 @@ const registerData: RegisterRequest = {
     this.router.navigate(['/login']);
   },
 
-  error: (err) => {
-    console.error('Registration Error:', err);
-    console.error('Validation Errors:', err.error?.errors);
+ error: (err) => {
+  console.error('Full Error:', err);
+  console.error('Backend Error Response:', err.error);
 
-    const errors = err.error?.errors;
+  const errorBody = err.error;
 
-    if (errors) {
-      Object.entries(errors).forEach(([field, messages]: [string, any]) => {
-        messages.forEach((message: string) => {
-          this.toastrService.error(message, field);
-        });
+  // 1. Handle Validation Errors
+  if (errorBody?.errors && typeof errorBody.errors === 'object') {
+    Object.entries(errorBody.errors).forEach(([field, messages]) => {
+      const fieldMessages = Array.isArray(messages)
+        ? messages
+        : [messages];
+
+      fieldMessages.forEach((message) => {
+        this.toastrService.error(
+          String(message),
+          field
+        );
       });
-    } else {
-      this.toastrService.error(
-        err.error?.title || 'Registration failed',
-        'Home Finder',
-      );
-    }
-  },
+    });
+
+    return;
+  }
+
+  // 2. Handle Other Backend Errors
+  const errorMessage =
+    errorBody?.detail ||
+    errorBody?.message ||
+    errorBody?.title ||
+    errorBody?.error ||
+    'Registration failed. Please try again.';
+
+  this.toastrService.error(
+    errorMessage,
+    'Home Finder'
+  );
+},
 });
 }
   // Form Controls Getters
