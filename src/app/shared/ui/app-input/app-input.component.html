@@ -18,13 +18,15 @@
       ></i>
     }
 
-    <!-- Input -->
 <input
   [type]="inputType"
   [name]="name"
   [placeholder]="placeholder"
-  
-  class="h-full cursor-pointer min-w-0  flex-1 w-full border-0 bg-transparent text-sm font-medium text-[#202124] outline-none ring-0 placeholder:font-normal placeholder:text-gray-400 focus:border-0 focus:outline-none focus:ring-0"
+  [value]="value"
+  [disabled]="disabled"
+  (input)="updateValue($event)"
+  (blur)="markAsTouched()"
+  class="h-full min-w-0 w-full flex-1 border-0 bg-transparent text-sm font-medium text-[#202124] outline-none ring-0 placeholder:font-normal placeholder:text-gray-400 focus:border-0 focus:outline-none focus:ring-0"
 />
     <!-- Password Toggle -->
     @if (showPasswordToggle && type === 'password') {
