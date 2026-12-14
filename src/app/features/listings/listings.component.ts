@@ -1,8 +1,9 @@
 import { Component, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { forkJoin, switchMap } from 'rxjs';
+import { catchError, forkJoin, switchMap, tap, throwError } from 'rxjs';
 import { PropertyService } from '../services/property-service.service';
 import { CreatePropertyRequest } from '../../core/model/property.interface';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-listings',
@@ -14,6 +15,7 @@ import { CreatePropertyRequest } from '../../core/model/property.interface';
 export class ListingsComponent {
   private fb = inject(FormBuilder);
   private propertyService = inject(PropertyService);
+  private toastrService = inject(ToastrService);
 
   selectedImages: File[] = [];
   isLoading = false;
@@ -59,6 +61,8 @@ export class ListingsComponent {
       return;
     }
 
+    if (this.isLoading) return;
+
     const propertyData = this.propertyForm.getRawValue() as CreatePropertyRequest;
 
     this.isLoading = true;
@@ -66,6 +70,20 @@ export class ListingsComponent {
     this.propertyService
       .createProperty(propertyData)
       .pipe(
+        tap(() => {
+          this.toastrService.success('Property created successfully', 'Home Finder');
+        }),
+
+        // Create Error Message
+        catchError((err) => {
+          const errorMessage =
+            err.error?.message || err.error?.title || 'Failed to create property';
+
+          this.toastrService.error(errorMessage, 'Home Finder');
+
+          return throwError(() => err);
+        }),
+
         switchMap((response) => {
           if (!this.selectedImages.length) {
             return [response];
@@ -80,8 +98,6 @@ export class ListingsComponent {
       )
       .subscribe({
         next: () => {
-          alert('Property published successfully!');
-
           this.propertyForm.reset({
             bedrooms: 0,
             bathrooms: 0,
@@ -92,8 +108,9 @@ export class ListingsComponent {
           this.selectedImages = [];
           this.isLoading = false;
         },
-        error: (error) => {
-          console.error('Error publishing property:', error);
+
+        error: (err) => {
+          console.error('Error publishing property:', err);
           this.isLoading = false;
         },
       });
