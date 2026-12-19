@@ -44,13 +44,20 @@ export const routes: Routes = [
           import('./features/auth-features/register/register.component').then(
             (m) => m.RegisterComponent,
           ),
+          import('./features/auth-features/register/register.component').then(
+            (m) => m.RegisterComponent,
+          ),
       },
+
 
       {
         path: 'forgot-password',
         title: 'Forgot Password',
         canActivate: [guestGuard],
         loadComponent: () =>
+          import('./features/auth-features/forgot-password/forgot-password.component').then(
+            (m) => m.ForgotPasswordComponent,
+          ),
           import('./features/auth-features/forgot-password/forgot-password.component').then(
             (m) => m.ForgotPasswordComponent,
           ),
@@ -78,26 +85,33 @@ export const routes: Routes = [
         redirectTo: 'dashboard',
       },
 
+
       {
         path: 'dashboard',
         title: 'Admin Dashboard',
         loadComponent: () =>
           import('./features/dashboard/dashboard.component').then((m) => m.DashboardComponent),
+          import('./features/dashboard/dashboard.component').then((m) => m.DashboardComponent),
       },
+
 
       {
         path: 'listings',
         title: 'Manage Listings',
         loadComponent: () =>
           import('./features/listings/listings.component').then((m) => m.ListingsComponent),
+          import('./features/listings/listings.component').then((m) => m.ListingsComponent),
       },
+
 
       {
         path: 'users',
         title: 'Manage Users',
         loadComponent: () =>
           import('./features/users/users.component').then((m) => m.UsersComponent),
+          import('./features/users/users.component').then((m) => m.UsersComponent),
       },
+
 
       {
         path: 'system-health',
@@ -106,7 +120,11 @@ export const routes: Routes = [
           import('./features/system-health/system-health.component').then(
             (m) => m.SystemHealthComponent,
           ),
+          import('./features/system-health/system-health.component').then(
+            (m) => m.SystemHealthComponent,
+          ),
       },
+
 
       {
         path: 'ai-insights',
@@ -115,7 +133,11 @@ export const routes: Routes = [
           import('./features/ai-assistant/ai-assistant.component').then(
             (m) => m.AiAssistantComponent,
           ),
+          import('./features/ai-assistant/ai-assistant.component').then(
+            (m) => m.AiAssistantComponent,
+          ),
       },
+
 
       {
         path: '**',
@@ -141,6 +163,7 @@ export const routes: Routes = [
         path: 'home',
         title: 'Home',
         loadComponent: () => import('./features/home/home.component').then((m) => m.HomeComponent),
+        loadComponent: () => import('./features/home/home.component').then((m) => m.HomeComponent),
       },
 
       {
@@ -148,12 +171,16 @@ export const routes: Routes = [
         title: 'Search Properties',
         loadComponent: () =>
           import('./features/search/search.component').then((m) => m.SearchComponent),
+          import('./features/search/search.component').then((m) => m.SearchComponent),
       },
 
       {
         path: 'property/:id',
         title: 'Property Details',
         loadComponent: () =>
+          import('./features/property-details/property-details.component').then(
+            (m) => m.PropertyDetailsComponent,
+          ),
           import('./features/property-details/property-details.component').then(
             (m) => m.PropertyDetailsComponent,
           ),
