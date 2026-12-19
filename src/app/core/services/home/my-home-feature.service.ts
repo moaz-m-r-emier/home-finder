@@ -1,7 +1,9 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { Property, PropertySearchParams } from '../../../features/home/property';
 import { Observable } from 'rxjs';
+
+import { Property, PropertySearchParams } from '../../../features/home/property';
+import { environment } from '../../../../environments/environment';
 
 @Injectable({
   providedIn: 'root',
@@ -9,7 +11,7 @@ import { Observable } from 'rxjs';
 export class MyHomeFeatureService {
   private readonly http = inject(HttpClient);
 
-  private readonly apiUrl = 'http://homefinder-api.runasp.net/api/Properties/search';
+  private readonly apiUrl = `${environment.base_url}/api/Properties/search`;
 
   searchProperties(filters: PropertySearchParams = {}): Observable<Property[]> {
     let params = new HttpParams();
