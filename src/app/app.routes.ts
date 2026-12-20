@@ -149,10 +149,8 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./features/search/search.component').then((m) => m.SearchComponent),
       },
-
       {
-        path: 'property/:id',
-        title: 'Property Details',
+        path: 'properties/:id',
         loadComponent: () =>
           import('./features/property-details/property-details.component').then(
             (m) => m.PropertyDetailsComponent,

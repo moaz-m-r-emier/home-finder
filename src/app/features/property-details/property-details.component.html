@@ -1,3 +1,482 @@
-<p>
-  property-details works!
-</p>
+@if (isLoading()) {
+<div class="container flex min-h-[70vh] items-center justify-center">
+  <div class="flex flex-col items-center gap-3">
+    <div class="h-10 w-10 animate-spin rounded-full border-4 border-gray-200 border-t-[#003D9B]"></div>
+    <p class="text-sm text-gray-500">Loading property details...</p>
+  </div>
+</div>
+}
+
+@else if (errorMessage()) {
+<main class="container flex min-h-[70vh] items-center justify-center">
+  <div class="w-full max-w-md rounded-xl border border-gray-100 bg-white p-8 text-center">
+    <h2 class="text-xl font-bold text-gray-900">Unable to load property</h2>
+    <p class="mt-2 text-sm text-gray-500">{{ errorMessage() }}</p>
+
+    <button (click)="retry()"
+      class="mt-6 rounded-lg bg-[#003D9B] px-6 py-3 text-sm font-semibold text-white hover:bg-blue-800">
+      Try Again
+    </button>
+  </div>
+</main>
+}
+
+@else if (property(); as home) {
+
+<main class="container py-8 sm:py-10">
+
+  <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_320px] xl:grid-cols-[minmax(0,1fr)_340px]">
+
+    <!-- LEFT CONTENT -->
+    <div class="min-w-0">
+
+      <!-- IMAGE GALLERY -->
+      <section class="grid grid-cols-1 gap-2.5 sm:grid-cols-[1.8fr_0.8fr]">
+
+        <!-- MAIN IMAGE -->
+        <div
+          class="group relative flex h-[280px] items-center justify-center overflow-hidden rounded-xl bg-[#E5E7EB] sm:h-[350px]">
+
+          <div class="flex flex-col items-center text-gray-400">
+            <svg class="h-12 w-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <rect x="3" y="3" width="18" height="18" rx="2" stroke-width="1.5" />
+              <circle cx="8.5" cy="8.5" r="1.5" stroke-width="1.5" />
+              <path d="M21 15l-5-5L5 21" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span class="mt-2 text-xs font-medium">Property Image</span>
+          </div>
+
+          <span class="absolute left-4 top-4 rounded-md bg-[#003D9B] px-3 py-1.5 text-[11px] font-semibold text-white">
+            {{ home.listingType }}
+          </span>
+
+        </div>
+
+        <!-- SECONDARY IMAGES -->
+        <div class="hidden grid-rows-2 gap-2.5 sm:grid">
+
+          <div class="flex items-center justify-center rounded-xl bg-[#E5E7EB]">
+            <svg class="h-9 w-9 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <rect x="3" y="3" width="18" height="18" rx="2" stroke-width="1.5" />
+              <circle cx="8.5" cy="8.5" r="1.5" stroke-width="1.5" />
+              <path d="M21 15l-5-5L5 21" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+
+          <div class="flex items-center justify-center rounded-xl bg-[#E5E7EB]">
+            <svg class="h-9 w-9 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <rect x="3" y="3" width="18" height="18" rx="2" stroke-width="1.5" />
+              <circle cx="8.5" cy="8.5" r="1.5" stroke-width="1.5" />
+              <path d="M21 15l-5-5L5 21" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- PROPERTY TITLE -->
+      <section class="mt-5">
+
+        <h1 class="text-xl font-bold tracking-tight text-[#101828] sm:text-2xl">
+          {{ home.title }}
+        </h1>
+
+        <!-- LOCATION -->
+        <div class="mt-2 flex items-center gap-1.5 text-xs text-[#667085]">
+
+          <svg width="16" height="20" viewBox="0 0 16 20" fill="none" xmlns="http://www.w3.org/2000/svg"
+            class="h-4 w-4 shrink-0">
+            <path
+              d="M8 10C8.55 10 9.02083 9.80417 9.4125 9.4125C9.80417 9.02083 10 8.55 10 8C10 7.45 9.80417 6.97917 9.4125 6.5875C9.02083 6.19583 8.55 6 8 6C7.45 6 6.97917 6.19583 6.5875 6.5875C6.19583 6.97917 6 7.45 6 8C6 8.55 6.19583 9.02083 6.5875 9.4125C6.97917 9.80417 7.45 10 8 10V10M8 17.35C10.0333 15.4833 11.5417 13.7875 12.525 12.2625C13.5083 10.7375 14 9.38333 14 8.2C14 6.38333 13.4208 4.89583 12.2625 3.7375C11.1042 2.57917 9.68333 2 8 2C6.31667 2 4.89583 2.57917 3.7375 3.7375C2.57917 4.89583 2 6.38333 2 8.2C2 9.38333 2.49167 10.7375 3.475 12.2625C4.45833 13.7875 5.96667 15.4833 8 17.35V17.35M8 20C5.31667 17.7167 3.3125 15.5958 1.9875 13.6375C0.6625 11.6792 0 9.86667 0 8.2C0 5.7 0.804167 3.70833 2.4125 2.225C4.02083 0.741667 5.88333 0 8 0C10.1167 0 11.9792 0.741667 13.5875 2.225C15.1958 3.70833 16 5.7 16 8.2C16 9.86667 15.3375 11.6792 14.0125 13.6375C12.6875 15.5958 10.6833 17.7167 8 20V20"
+              fill="#53606C" />
+          </svg>
+
+          <span>{{ home.address }}, {{ home.city }}</span>
+
+        </div>
+
+        <!-- PROPERTY SPECS -->
+        <div class="mt-3 flex flex-wrap items-center gap-2">
+
+          <span class="rounded-md bg-[#F2F4F7] px-2.5 py-1 text-[10px] font-medium text-[#475467]">
+            {{ home.bedrooms }} Bed
+          </span>
+
+          <span class="rounded-md bg-[#F2F4F7] px-2.5 py-1 text-[10px] font-medium text-[#475467]">
+            {{ home.bathrooms }} Bath
+          </span>
+
+          <span class="rounded-md bg-[#F2F4F7] px-2.5 py-1 text-[10px] font-medium text-[#475467]">
+            {{ home.area }} sqft
+          </span>
+
+          <span class="rounded-md bg-[#F2F4F7] px-2.5 py-1 text-[10px] font-medium text-[#475467]">
+            Built 2023
+          </span>
+
+        </div>
+
+      </section>
+
+
+      <!-- COMPATIBILITY -->
+      <section class="mt-6 w-full min-w-0 overflow-hidden rounded-xl border border-[#EAECF0] bg-white p-4 sm:p-5">
+
+        <div class="flex min-w-0 flex-col gap-4 sm:flex-row sm:items-center">
+
+          <!-- SCORE -->
+          <div class="flex min-w-0 items-center gap-3">
+            <!-- 98% MATCH CIRCLE -->
+            <div class="relative flex h-[58px] w-[58px] shrink-0 items-center justify-center rounded-full"
+              style="background: conic-gradient(#7730EB 98%, #E9D5FF 98%);">
+
+              <div class="flex h-[48px] w-[48px] shrink-0 flex-col items-center justify-center rounded-full bg-white">
+
+                <span class="text-[13px] font-bold leading-none text-[#7730EB]">
+                  98%
+                </span>
+
+                <span class="mt-1 text-[8px] font-medium leading-none text-[#7730EB]">
+                  Match
+                </span>
+
+              </div>
+
+            </div>
+
+            <!-- COMPATIBILITY TEXT -->
+            <div class="min-w-0 flex-1">
+
+              <h3 class="flex flex-wrap items-center gap-1.5 text-sm font-bold text-[#101828]">
+
+                <span>Highly Compatible</span>
+
+                <!-- FIGMA AI SPARKLE -->
+                <svg width="16" height="16" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg"
+                  class="shrink-0">
+
+                  <path
+                    d="M18 8L16.75 5.25L14 4L16.75 2.75L18 0L19.25 2.75L22 4L19.25 5.25L18 8V8M18 22L16.75 19.25L14 18L16.75 16.75L18 14L19.25 16.75L22 18L19.25 19.25L18 22V22M8 19L5.5 13.5L0 11L5.5 8.5L8 3L10.5 8.5L16 11L10.5 13.5L8 19V19"
+                    fill="#7730EB" />
+
+                </svg>
+
+              </h3>
+
+              <p class="mt-1 break-words text-[11px] leading-5 text-[#667085]">
+                Fits your specified budget, is within a 15-minute commute to your workplace, and features the high
+                ceilings you prioritized.
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- AI HIGHLIGHTS -->
+      <section class="mt-4 rounded-xl border border-[#E9D5FF] bg-[#FAF5FF] p-4 sm:p-5">
+
+        <div class="mb-3 flex items-center gap-2">
+
+          <div class="flex h-7 w-7 items-center justify-center rounded-md bg-[#9333EA]">
+
+            <!-- FIGMA AI BULB -->
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M1.75 11.6667V9.15833C1.19583 8.65278 0.765625 8.06215 0.459375 7.38646C0.153125 6.71076 0 5.99861 0 5.25C0 3.79167 0.510417 2.55208 1.53125 1.53125C2.55208 0.510417 3.79167 0 5.25 0C6.46528 0 7.54201 0.357292 8.48021 1.07187C9.4184 1.78646 10.0285 2.71736 10.3104 3.86458L11.0688 6.85417C11.1174 7.03889 11.0833 7.2066 10.9667 7.35729C10.85 7.50799 10.6944 7.58333 10.5 7.58333H9.33333V9.33333C9.33333 9.65417 9.2191 9.92882 8.99063 10.1573C8.76215 10.3858 8.4875 10.5 8.16667 10.5H7V11.6667H5.83333V9.33333H8.16667V6.41667H9.74167L9.1875 4.15625C8.96389 3.27153 8.4875 2.55208 7.75833 1.99792C7.02917 1.44375 6.19306 1.16667 5.25 1.16667C4.12222 1.16667 3.15972 1.56042 2.3625 2.34792C1.56528 3.13542 1.16667 4.09306 1.16667 5.22083C1.16667 5.80417 1.28576 6.35833 1.52396 6.88333C1.76215 7.40833 2.1 7.875 2.5375 8.28333L2.91667 8.63333V11.6667H1.75"
+                fill="white" />
+            </svg>
+
+          </div>
+
+          <h3 class="text-xs font-bold text-[#581C87]">
+            AI HIGHLIGHTS
+          </h3>
+
+        </div>
+
+        <p class="text-xs leading-6 text-[#6B21A8]">
+          {{ home.description }}
+        </p>
+
+      </section>
+
+
+      <!-- ABOUT THIS HOME -->
+      <section class="mt-7">
+
+        <h2 class="mb-3 text-base font-bold text-[#101828]">
+          About this Home
+        </h2>
+
+        <p class="text-xs leading-6 text-[#667085]">
+          {{ home.description || 'No description available.' }}
+        </p>
+
+      </section>
+
+
+      <!-- FEATURES & AMENITIES -->
+      <section class="mt-7">
+
+        <h2 class="mb-4 text-base font-bold text-[#101828]">
+          Features & Amenities
+        </h2>
+
+        <div class="grid grid-cols-2 gap-x-4 gap-y-4 sm:grid-cols-3">
+
+          <!-- CENTRAL AIR -->
+          <div class="flex items-center gap-2 text-xs text-[#475467]">
+
+            <!-- FIGMA SNOWFLAKE -->
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"
+              class="shrink-0">
+              <path
+                d="M9 20V15.85L5.75 19.05L4.35 17.65L9 13V11H7L2.35 15.65L0.95 14.25L4.15 11H0V9H4.15L0.95 5.75L2.35 4.35L7 9H9V7L4.35 2.35L5.75 0.95L9 4.15V0H11V4.15L14.25 0.95L15.65 2.35L11 7V9H13L17.65 4.35L19.05 5.75L15.85 9H20V11H15.85L19.05 14.25L17.65 15.65L13 11H11V13L15.65 17.65L14.25 19.05L11 15.85V20H9V20"
+                fill="#53606C" />
+            </svg>
+
+            <span>Central Air</span>
+
+          </div>
+
+
+          <!-- GARAGE -->
+          <div class="flex items-center gap-2 text-xs text-[#475467]">
+
+            <!-- FIGMA CAR -->
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"
+              class="shrink-0">
+              <path
+                d="M2 20C1.45 20 0.979167 19.8042 0.5875 19.4125C0.195833 19.0208 0 18.55 0 18V2C0 1.45 0.195833 0.979167 0.5875 0.5875C0.979167 0.195833 1.45 0 2 0H18C18.55 0 19.0208 0.195833 19.4125 0.5875C19.8042 0.979167 20 1.45 20 2V18C20 18.55 19.8042 19.0208 19.4125 19.4125C19.0208 19.8042 18.55 20 18 20H2M2 18H18V2H2V18M7 12C6.71667 12 6.47917 11.9042 6.2875 11.7125C6.09583 11.5208 6 11.2833 6 11C6 10.7167 6.09583 10.4792 6.2875 10.2875C6.47917 10.0958 6.71667 10 7 10C7.28333 10 7.52083 10.0958 7.7125 10.2875C7.90417 10.4792 8 10.7167 8 11C8 11.2833 7.90417 11.5208 7.7125 11.7125C7.52083 11.9042 7.28333 12 7 12M13 12C12.7167 12 12.4792 11.9042 12.2875 11.7125C12.0958 11.5208 12 11.2833 12 11C12 10.7167 12.0958 10.4792 12.2875 10.2875C12.4792 10.0958 12.7167 10 13 10C13.2833 10 13.5208 10.0958 13.7125 10.2875C13.9042 10.4792 14 10.7167 14 11C14 11.2833 13.9042 11.5208 13.7125 11.7125C13.5208 11.9042 13.2833 12 13 12M3 9.1V15.7H5V14.5H15V15.7H17V9.1L15.35 4.3H4.65L3 9.1M5.65 7.5L6.35 5.5H13.65L14.35 7.5H5.65M5 12.5V9.5H15V12.5H5"
+                fill="#53606C" />
+            </svg>
+
+            <span>2 Car Garage</span>
+
+          </div>
+
+
+          <!-- POOL -->
+          <div class="flex items-center gap-2 text-xs text-[#475467]">
+
+            <!-- FIGMA WATER / POOL -->
+            <svg width="20" height="18" viewBox="0 0 20 18" fill="none" xmlns="http://www.w3.org/2000/svg"
+              class="shrink-0">
+              <path
+                d="M0 18V16C0.633333 16 1.10833 15.8333 1.425 15.5C1.74167 15.1667 2.36667 15 3.3 15C4.23333 15 4.875 15.1667 5.225 15.5C5.575 15.8333 6.05 16 6.65 16C7.25 16 7.725 15.8333 8.075 15.5C8.425 15.1667 9.06667 15 10 15C10.9333 15 11.575 15.1667 11.925 15.5C12.275 15.8333 12.75 16 13.35 16C13.95 16 14.425 15.8333 14.775 15.5C15.125 15.1667 15.7667 15 16.7 15C17.6333 15 18.2583 15.1667 18.575 15.5C18.8917 15.8333 19.3667 16 20 16V18C19.0167 18 18.3708 17.8333 18.0625 17.5C17.7542 17.1667 17.3 17 16.7 17C16.1 17 15.625 17.1667 15.275 17.5C14.925 17.8333 14.2833 18 13.35 18C12.4167 18 11.775 17.8333 11.425 17.5C11.075 17.1667 10.6 17 10 17C9.4 17 8.925 17.1667 8.575 17.5C8.225 17.8333 7.58333 18 6.65 18C5.71667 18 5.075 17.8333 4.725 17.5C4.375 17.1667 3.9 17 3.3 17C2.7 17 2.24583 17.1667 1.9375 17.5C1.62917 17.8333 0.983333 18 0 18M0 13.5V11.5C0.633333 11.5 1.10833 11.3333 1.425 11C1.74167 10.6667 2.36667 10.5 3.3 10.5C4.23333 10.5 4.87917 10.6667 5.2375 11C5.59583 11.3333 6.06667 11.5 6.65 11.5C7.25 11.5 7.725 11.3333 8.075 11C8.425 10.6667 9.06667 10.5 10 10.5C10.9333 10.5 11.575 10.6667 11.925 11C12.275 11.3333 12.75 11.5 13.35 11.5C13.95 11.5 14.425 11.3333 14.775 11C15.125 10.6667 15.7667 10.5 16.7 10.5C17.6333 10.5 18.2583 10.6667 18.575 11C18.8917 11.3333 19.3667 11.5 20 11.5V13.5"
+                fill="#53606C" />
+            </svg>
+
+            <span>Private Pool</span>
+
+          </div>
+
+
+          <!-- OUTDOOR DECK -->
+          <div class="flex items-center gap-2 text-xs text-[#475467]">
+
+            <!-- FIGMA HOUSE -->
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"
+              class="shrink-0">
+              <path
+                d="M9 20V7H0L10 0L20 7H11V20H9M1 20V14.75L0.2 10.35L2.15 10L2.9 14H7V20H5V16H3V20H1M13 20V14H17.1L17.85 10L19.8 10.35L19 14.75V20H17V16H15V20H13M6.35 5H13.65L10 2.45L6.35 5"
+                fill="#53606C" />
+            </svg>
+
+            <span>Outdoor Deck</span>
+
+          </div>
+
+
+          <!-- SMART HOME -->
+          <div class="flex items-center gap-2 text-xs text-[#475467]">
+
+            <svg width="22" height="19" viewBox="0 0 22 19" fill="none" xmlns="http://www.w3.org/2000/svg"
+              class="h-5 w-5 shrink-0">
+              <path
+                d="M3 13C2.16667 13 1.45833 12.7083 0.875 12.125C0.291667 11.5417 0 10.8333 0 10C0 9.16667 0.291667 8.45833 0.875 7.875C1.45833 7.29167 2.16667 7 3 7V5C3 4.45 3.19583 3.97917 3.5875 3.5875C3.97917 3.19583 4.45 3 5 3H8C8 2.16667 8.29167 1.45833 8.875 0.875C9.45833 0.291667 10.1667 0 11 0C11.8333 0 12.5417 0.291667 13.125 0.875C13.7083 1.45833 14 2.16667 14 3H17C17.55 3 18.0208 3.19583 18.4125 3.5875C18.8042 3.97917 19 4.45 19 5V7C19.8333 7 20.5417 7.29167 21.125 7.875C21.7083 8.45833 22 9.16667 22 10C22 10.8333 21.7083 11.5417 21.125 12.125C20.5417 12.7083 19.8333 13 19 13V17C19 17.55 18.8042 18.0208 18.4125 18.4125C18.0208 18.8042 17.55 19 17 19H5C4.45 19 3.97917 18.8042 3.5875 18.4125C3.19583 18.0208 3 17.55 3 17V13M8 11C8.41667 11 8.77083 10.8542 9.0625 10.5625C9.35417 10.2708 9.5 9.91667 9.5 9.5C9.5 9.08333 9.35417 8.72917 9.0625 8.4375C8.77083 8.14583 8.41667 8 8 8C7.58333 8 7.22917 8.14583 6.9375 8.4375C6.64583 8.72917 6.5 9.08333 6.5 9.5C6.5 9.91667 6.64583 10.2708 6.9375 10.5625C7.22917 10.8542 7.58333 11 8 11M14 11C14.4167 11 14.7708 10.8542 15.0625 10.5625C15.3542 10.2708 15.5 9.91667 15.5 9.5C15.5 9.08333 15.3542 8.72917 15.0625 8.4375C14.7708 8.14583 14.4167 8 14 8C13.5833 8 13.2292 8.14583 12.9375 8.4375C12.6458 8.72917 12.5 9.08333 12.5 9.5C12.5 9.91667 12.6458 10.2708 12.9375 10.5625C13.2292 10.8542 13.5833 11 14 11M7 15H15V13H7V15M5 17H17V5H5V17"
+                fill="#53606C" />
+            </svg>
+
+            <span>Smart Home Tech</span>
+
+          </div>
+
+
+          <!-- SOLAR PANELS -->
+          <div class="flex items-center gap-2 text-xs text-[#475467]">
+
+            <svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4" stroke-width="1.5" />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"
+                stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+
+            <span>Solar Panels</span>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+
+
+
+      <!-- WALK SCORE -->
+      <!-- <section class="mt-5 flex items-center gap-4 rounded-lg border border-[#EAECF0] bg-white p-4">
+
+        <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#F2F4F7]">
+
+          <svg class="h-6 w-6 text-[#667085]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" stroke-width="1.5" />
+            <path d="M12 7v5l3 2" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+
+        </div>
+
+        <div>
+          <p class="text-xs font-bold text-[#101828]">
+            Walk Score
+          </p>
+
+          <p class="mt-1 text-[10px] text-[#667085]">
+            Walkability information is not available.
+          </p>
+        </div>
+
+        <span class="ml-auto text-xl font-bold text-[#003D9B]">—</span>
+
+      </section> -->
+
+    </div>
+
+
+    <!-- RIGHT SIDEBAR -->
+    <aside class="space-y-4 lg:sticky lg:top-6">
+
+      <!-- PRICE CARD -->
+      <section class="rounded-xl border border-[#EAECF0] bg-white p-5">
+
+        <div class="flex items-center justify-between gap-2">
+
+          <h2 class="text-2xl font-bold tracking-tight text-[#101828]">
+            {{ formattedPrice() }}
+          </h2>
+
+          <!-- FIGMA HEART ICON -->
+          <button type="button" aria-label="Add to favorites"
+            class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition hover:bg-red-50">
+
+            <svg width="20" height="19" viewBox="0 0 20 19" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M10 18.35L8.55 17.05C6.86667 15.5333 5.475 14.225 4.375 13.125C3.275 12.025 2.4 11.0375 1.75 10.1625C1.1 9.2875 0.645833 8.48333 0.3875 7.75C0.129167 7.01667 0 6.26667 0 5.5C0 3.93333 0.525 2.625 1.575 1.575C2.625 0.525 3.93333 0 5.5 0C6.36667 0 7.19167 0.183333 7.975 0.55C8.75833 0.916667 9.43333 1.43333 10 2.1C10.5667 1.43333 11.2417 0.916667 12.025 0.55C12.8083 0.183333 13.6333 0 14.5 0C16.0667 0 17.375 0.525 18.425 1.575C19.475 2.625 20 3.93333 20 5.5C20 6.26667 19.8708 7.01667 19.6125 7.75C19.3542 8.48333 18.9 9.2875 18.25 10.1625C17.6 11.0375 16.725 12.025 15.625 13.125C14.525 14.225 13.1333 15.5333 11.45 17.05L10 18.35V18.35M10 15.65C11.6 14.2167 12.9167 12.9875 13.95 11.9625C14.9833 10.9375 15.8 10.0458 16.4 9.2875C17 8.52917 17.4167 7.85417 17.65 7.2625C17.8833 6.67083 18 6.08333 18 5.5C18 4.5 17.6667 3.66667 17 3C16.3333 2.33333 15.5 2 14.5 2C13.7167 2 12.9917 2.22083 12.325 2.6625C11.6583 3.10417 11.2 3.66667 10.95 4.35H9.05C8.8 3.66667 8.34167 3.10417 7.675 2.6625C7.00833 2.22083 6.28333 2 5.5 2C4.5 2 3.66667 2.33333 3 3C2.33333 3.66667 2 4.5 2 5.5C2 6.08333 2.11667 6.67083 2.35 7.2625C2.58333 7.85417 3 8.52917 3.6 9.2875C4.2 10.0458 5.01667 10.9375 6.05 11.9625C7.08333 12.9875 8.4 14.2167 10 15.65"
+                fill="#53606C" />
+            </svg>
+
+          </button>
+
+        </div>
+
+        <p class="mt-0.5 text-[10px] text-[#98A2B3]">
+          Est. {{ formattedPrice() }}
+        </p>
+
+
+        <!-- SCHEDULE TOUR -->
+        <button type="button"
+          class="mt-4 flex w-full items-center justify-center gap-2 rounded-md bg-[#003D9B] px-3 py-3 text-[11px] font-semibold text-white transition hover:bg-[#002F78]">
+
+          <!-- FIGMA CALENDAR ICON -->
+          <svg width="14" height="15" viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M1.5 15C1.0875 15 0.734375 14.8531 0.440625 14.5594C0.146875 14.2656 0 13.9125 0 13.5V3C0 2.5875 0.146875 2.23438 0.440625 1.94062C0.734375 1.64687 1.0875 1.5 1.5 1.5H2.25V0H3.75V1.5H9.75V0H11.25V1.5H12C12.4125 1.5 12.7656 1.64687 13.0594 1.94062C13.3531 2.23438 13.5 2.5875 13.5 3V13.5C13.5 13.9125 13.3531 14.2656 13.0594 14.5594C12.7656 14.8531 12.4125 15 12 15H1.5M1.5 13.5H12V6H1.5V13.5M1.5 4.5H12V3H1.5V4.5"
+              fill="white" />
+          </svg>
+
+          Schedule a Tour
+
+        </button>
+
+
+        <!-- CONTACT AGENT -->
+        <a [href]="'mailto:' + home.owner.email"
+          class="mt-2 flex w-full items-center justify-center gap-2 rounded-md border border-[#D0D5DD] bg-[#F2F4F7] px-3 py-3 text-[11px] font-semibold text-[#344054] transition hover:bg-gray-200">
+
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path d="M3 8l9 6 9-6M5 5h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z" stroke-width="1.5"
+              stroke-linejoin="round" />
+          </svg>
+
+          Contact Agent
+
+        </a>
+
+
+        <button type="button" class="mt-3 w-full text-center text-[10px] font-medium text-[#003D9B] hover:underline">
+          Get Pre-Approved Today
+        </button>
+
+      </section>
+
+
+      <!-- LISTED BY -->
+      <section class="rounded-xl border border-[#EAECF0] bg-white p-5">
+
+        <h3 class="mb-4 text-xs font-bold text-[#101828]">
+          Listed By
+        </h3>
+
+        <div class="flex items-center gap-3">
+
+          <div
+            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#E8EEF9] text-sm font-bold text-[#003D9B]">
+            {{ home.owner.fullName.charAt(0) }}
+          </div>
+
+          <div class="min-w-0">
+
+            <p class="truncate text-xs font-bold text-[#101828]">
+              {{ home.owner.fullName }}
+            </p>
+
+            <p class="mt-1 text-[10px] text-[#667085]">
+              {{ home.owner.role }}
+            </p>
+
+          </div>
+
+        </div>
+
+        <div class="mt-4 flex gap-2">
+
+          <a [href]="'mailto:' + home.owner.email"
+            class="flex flex-1 items-center justify-center rounded-md border border-[#D0D5DD] py-2 text-[10px] font-semibold text-[#344054] transition hover:bg-[#F2F4F7]">
+            Email
+          </a>
+
+          <a [href]="'tel:' + home.owner.phoneNumber"
+            class="flex flex-1 items-center justify-center rounded-md border border-[#D0D5DD] py-2 text-[10px] font-semibold text-[#344054] transition hover:bg-[#F2F4F7]">
+            Call
+          </a>
+
+        </div>
+
+      </section>
+
+    </aside>
+
+  </div>
+
+</main>
+
+}
