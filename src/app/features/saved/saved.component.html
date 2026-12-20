@@ -1,846 +1,329 @@
 <div class="bg-[#F8F9FA] text-[#202124]">
   <div class="mx-auto w-full container px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
-    <!-- Page header -->
+
+    <!-- Page Header -->
     <header class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
       <div class="flex items-start gap-4">
-        <span
-          class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#003D9B]/10 text-[#003D9B]"
-        >
-          <svg
-            class="h-6 w-6 fill-current"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
+        <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#003D9B]/10 text-[#003D9B]">
+          <svg class="h-6 w-6 fill-current" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path
-              d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"
-            />
+              d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
           </svg>
         </span>
+
         <div>
           <h1 class="text-2xl font-bold leading-8 tracking-tight sm:text-3xl sm:leading-9">
             My Saved Properties
           </h1>
+
           <p class="mt-1 text-sm leading-5 text-[#667085] sm:text-base sm:leading-6">
             Keep track of the properties you love and find your next home.
           </p>
         </div>
       </div>
+
       <p
-        class="inline-flex w-fit items-center gap-1.5 rounded-full border border-[#D9DEE8] bg-white px-3.5 py-1.5 text-sm font-semibold text-[#003D9B]"
-      >
-        <svg
-          class="h-4 w-4 fill-current"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
+        class="inline-flex w-fit items-center gap-1.5 rounded-full border border-[#D9DEE8] bg-white px-3.5 py-1.5 text-sm font-semibold text-[#003D9B]">
+        <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path
-            d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"
-          />
+            d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
         </svg>
-        6 saved properties
+
+        {{ savedProperties().length }} saved properties
       </p>
     </header>
 
     <!-- Toolbar -->
-    <div
-      class="mt-8 flex flex-col gap-3 rounded-xl border border-[#D9DEE8] bg-white p-3 sm:flex-row sm:items-center"
-    >
+    <div class="mt-8 flex flex-col gap-3 rounded-xl border border-[#D9DEE8] bg-white p-3 sm:flex-row sm:items-center">
+
+      <!-- Search -->
       <div class="relative flex-1">
         <label for="saved-search" class="sr-only">Search saved properties</label>
-        <svg
-          class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#667085]"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
+
+        <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#667085]"
+          viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
           <circle cx="11" cy="11" r="8" />
           <path d="m21 21-4.3-4.3" />
         </svg>
-        <input
-          id="saved-search"
-          type="search"
-          placeholder="Search saved properties..."
-          class="block h-11 w-full rounded-lg border border-[#D9DEE8] bg-[#F3F4F6] pl-10 pr-4 text-sm text-[#202124] placeholder:text-[#667085] focus:border-[#003D9B] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#003D9B]/20"
-        />
+
+        <input id="saved-search" type="search" placeholder="Search saved properties..." [value]="searchTerm()"
+          (input)="searchTerm.set($any($event.target).value)"
+          class="block h-11 w-full rounded-lg border border-[#D9DEE8] bg-[#F3F4F6] pl-10 pr-4 text-sm text-[#202124] placeholder:text-[#667085] focus:border-[#003D9B] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#003D9B]/20" />
       </div>
 
+      <!-- Property Type -->
       <div class="relative sm:w-44">
         <label for="saved-type" class="sr-only">Filter by property type</label>
-        <select
-          id="saved-type"
-          class="block h-11 w-full appearance-none rounded-lg border border-[#D9DEE8] bg-[#F3F4F6] pl-4 pr-10 text-sm text-[#202124] focus:border-[#003D9B] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#003D9B]/20"
-        >
+
+        <select id="saved-type" [value]="selectedType()" (change)="selectedType.set($any($event.target).value)"
+          class="block h-11 w-full appearance-none rounded-lg border border-[#D9DEE8] bg-[#F3F4F6] pl-4 pr-10 text-sm text-[#202124] focus:border-[#003D9B] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#003D9B]/20">
+
           <option value="">All Types</option>
-          <option value="apartment">Apartment</option>
-          <option value="condo">Condo</option>
-          <option value="house">House</option>
-          <option value="townhouse">Townhouse</option>
-          <option value="villa">Villa</option>
+          <option value="Apartment">Apartment</option>
+          <option value="Condo">Condo</option>
+          <option value="House">House</option>
+          <option value="Townhouse">Townhouse</option>
+          <option value="Villa">Villa</option>
         </select>
-        <svg
-          class="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#667085]"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
+
+        <svg class="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#667085]"
+          viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
           <path d="m6 9 6 6 6-6" />
         </svg>
       </div>
 
+      <!-- Sort -->
       <div class="relative sm:w-52">
         <label for="saved-sort" class="sr-only">Sort saved properties</label>
-        <select
-          id="saved-sort"
-          class="block h-11 w-full appearance-none rounded-lg border border-[#D9DEE8] bg-[#F3F4F6] pl-4 pr-10 text-sm text-[#202124] focus:border-[#003D9B] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#003D9B]/20"
-        >
+
+        <select id="saved-sort" [value]="sortBy()" (change)="sortBy.set($any($event.target).value)"
+          class="block h-11 w-full appearance-none rounded-lg border border-[#D9DEE8] bg-[#F3F4F6] pl-4 pr-10 text-sm text-[#202124] focus:border-[#003D9B] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#003D9B]/20">
+
           <option value="recent">Recently Saved</option>
           <option value="price-asc">Price: Low to High</option>
           <option value="price-desc">Price: High to Low</option>
         </select>
-        <svg
-          class="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#667085]"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
+
+        <svg class="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#667085]"
+          viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
           <path d="m6 9 6 6 6-6" />
         </svg>
       </div>
     </div>
 
+    <!-- Success Message -->
+    @if (successMessage()) {
+    <div class="mt-5 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-700" role="status">
+      {{ successMessage() }}
+    </div>
+    }
+
+    <!-- Error Message -->
+    @if (errorMessage()) {
+    <div
+      class="mt-5 flex items-center justify-between gap-3 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+      role="alert">
+      <span>{{ errorMessage() }}</span>
+
+      <button type="button" (click)="getSaved()" class="shrink-0 font-semibold underline">
+        Try Again
+      </button>
+    </div>
+    }
+
+    <!-- Loading -->
+    @if (isLoading()) {
+    <div class="flex min-h-[350px] flex-col items-center justify-center gap-4">
+      <div class="h-10 w-10 animate-spin rounded-full border-4 border-[#003D9B]/20 border-t-[#003D9B]"></div>
+
+      <p class="text-sm font-medium text-[#667085]">
+        Loading saved properties...
+      </p>
+    </div>
+    }
+
+    @else {
+
+    <!-- Results Count -->
     <p class="mt-6 text-sm text-[#667085]" aria-live="polite">
-      Showing <span class="font-semibold text-[#202124]">6</span> of 6 properties
+      Showing
+      <span class="font-semibold text-[#202124]">
+        {{ filteredSavedProperties().length }}
+      </span>
+      of
+      <span class="font-semibold text-[#202124]">
+        {{ savedProperties().length }}
+      </span>
+      properties
     </p>
 
-    <!-- Grid -->
+    <!-- Empty State -->
+    @if (savedProperties().length === 0 && !errorMessage()) {
+    <div
+      class="mt-6 flex min-h-[350px] flex-col items-center justify-center rounded-xl border border-[#D9DEE8] bg-white px-5 text-center">
+
+      <span class="flex h-16 w-16 items-center justify-center rounded-full bg-[#003D9B]/10 text-[#003D9B]">
+        <svg class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path
+            d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+        </svg>
+      </span>
+
+      <h2 class="mt-5 text-xl font-bold">
+        No saved properties yet
+      </h2>
+
+      <p class="mt-2 max-w-md text-sm leading-6 text-[#667085]">
+        Start saving properties you love and they will appear here.
+      </p>
+
+      <a routerLink="/favorites"
+        class="mt-6 inline-flex h-10 items-center justify-center rounded-lg bg-[#003D9B] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#002D73]">
+        Explore Properties
+      </a>
+    </div>
+    }
+
+    <!-- No Search Results -->
+    @else if (filteredSavedProperties().length === 0) {
+    <div class="mt-6 rounded-xl border border-[#D9DEE8] bg-white px-5 py-14 text-center">
+      <h2 class="text-lg font-bold">No properties found</h2>
+
+      <p class="mt-2 text-sm text-[#667085]">
+        Try changing your search or filters.
+      </p>
+
+      <button type="button" (click)="searchTerm.set(''); selectedType.set(''); sortBy.set('recent')"
+        class="mt-4 text-sm font-semibold text-[#003D9B] hover:underline">
+        Clear Filters
+      </button>
+    </div>
+    }
+
+    <!-- Properties Grid -->
+    @else {
     <ul role="list" class="mt-4 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-      <li>
-        <article
-          class="group flex h-full flex-col overflow-hidden rounded-xl border border-[#D9DEE8] bg-white transition-shadow duration-200 hover:shadow-md"
-        >
-          <div class="relative aspect-[4/3] overflow-hidden bg-[#F3F4F6]">
-            <img src="/assets/images/favourites-3.jpg" alt="condo" />
-            <span
-              class="absolute left-3 top-3 rounded-md bg-white/95 px-2.5 py-1 text-xs font-medium"
-              >Condo</span
-            >
-            <button
-              type="button"
-              aria-label="Remove Modern Loft in SoMa from saved properties"
-              class="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#003D9B] shadow-sm transition-colors hover:bg-[#F3F4F6] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#003D9B]"
-            >
-              <svg
-                class="h-[18px] w-[18px] fill-current"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path
-                  d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"
-                />
-              </svg>
-            </button>
-          </div>
-          <div class="flex flex-1 flex-col p-5">
-            <p class="text-2xl font-bold leading-8 tracking-tight">$1,250,000</p>
-            <h2 class="mt-1 truncate text-base font-semibold leading-6">Modern Loft in SoMa</h2>
-            <p class="mt-1 flex items-center gap-1.5 text-sm text-[#667085]">
-              <svg
-                class="h-4 w-4 shrink-0"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path
-                  d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"
-                />
-                <circle cx="12" cy="10" r="3" />
-              </svg>
-              <span class="truncate">San Francisco, CA</span>
-            </p>
-            <ul
-              class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[#D9DEE8] pt-4 text-sm text-[#667085]"
-            >
-              <li class="flex items-center gap-1.5">
-                <svg
-                  class="h-4 w-4"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M2 4v16" />
-                  <path d="M2 8h18a2 2 0 0 1 2 2v10" />
-                  <path d="M2 17h20" />
-                  <path d="M6 8v9" /></svg
-                ><span><span class="font-semibold text-[#202124]">2</span> Beds</span>
-              </li>
-              <li class="flex items-center gap-1.5">
-                <svg
-                  class="h-4 w-4"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M9 6 6.5 3.5a1.5 1.5 0 0 0-1-.5C4.683 3 4 3.683 4 4.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"
-                  />
-                  <line x1="10" x2="8" y1="5" y2="7" />
-                  <line x1="2" x2="22" y1="12" y2="12" />
-                  <line x1="7" x2="7" y1="19" y2="21" />
-                  <line x1="17" x2="17" y1="19" y2="21" /></svg
-                ><span><span class="font-semibold text-[#202124]">2</span> Baths</span>
-              </li>
-              <li class="flex items-center gap-1.5">
-                <svg
-                  class="h-4 w-4"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M8 3H5a2 2 0 0 0-2 2v3" />
-                  <path d="M21 8V5a2 2 0 0 0-2-2h-3" />
-                  <path d="M3 16v3a2 2 0 0 0 2 2h3" />
-                  <path d="M16 21h3a2 2 0 0 0 2-2v-3" /></svg
-                ><span><span class="font-semibold text-[#202124]">1,450</span> sqft</span>
-              </li>
-            </ul>
-            <a
-              href="/properties/1"
-              class="mt-5 inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-[#003D9B] text-sm font-semibold text-[#003D9B] transition-colors hover:bg-[#003D9B] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#003D9B] focus-visible:ring-offset-2"
-              >View Details</a
-            >
-          </div>
-        </article>
-      </li>
 
+      @for (item of filteredSavedProperties(); track item.id) {
       <li>
         <article
-          class="group flex h-full flex-col overflow-hidden rounded-xl border border-[#D9DEE8] bg-white transition-shadow duration-200 hover:shadow-md"
-        >
-          <div class="relative aspect-[4/3] overflow-hidden bg-[#F3F4F6]">
-            <img src="/assets/images/favourites-1.jpg" alt="house" />
-            <span
-              class="absolute left-3 top-3 rounded-md bg-white/95 px-2.5 py-1 text-xs font-medium"
-              >House</span
-            >
-            <button
-              type="button"
-              aria-label="Remove Victorian Family Home from saved properties"
-              class="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#003D9B] shadow-sm transition-colors hover:bg-[#F3F4F6] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#003D9B]"
-            >
-              <svg
-                class="h-[18px] w-[18px] fill-current"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path
-                  d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"
-                />
-              </svg>
-            </button>
-          </div>
-          <div class="flex flex-1 flex-col p-5">
-            <p class="text-2xl font-bold leading-8 tracking-tight">$985,000</p>
-            <h2 class="mt-1 truncate text-base font-semibold leading-6">Victorian Family Home</h2>
-            <p class="mt-1 flex items-center gap-1.5 text-sm text-[#667085]">
-              <svg
-                class="h-4 w-4 shrink-0"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path
-                  d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"
-                />
-                <circle cx="12" cy="10" r="3" />
-              </svg>
-              <span class="truncate">Oakland, CA</span>
-            </p>
-            <ul
-              class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[#D9DEE8] pt-4 text-sm text-[#667085]"
-            >
-              <li class="flex items-center gap-1.5">
-                <svg
-                  class="h-4 w-4"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M2 4v16" />
-                  <path d="M2 8h18a2 2 0 0 1 2 2v10" />
-                  <path d="M2 17h20" />
-                  <path d="M6 8v9" /></svg
-                ><span><span class="font-semibold text-[#202124]">4</span> Beds</span>
-              </li>
-              <li class="flex items-center gap-1.5">
-                <svg
-                  class="h-4 w-4"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M9 6 6.5 3.5a1.5 1.5 0 0 0-1-.5C4.683 3 4 3.683 4 4.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"
-                  />
-                  <line x1="10" x2="8" y1="5" y2="7" />
-                  <line x1="2" x2="22" y1="12" y2="12" />
-                  <line x1="7" x2="7" y1="19" y2="21" />
-                  <line x1="17" x2="17" y1="19" y2="21" /></svg
-                ><span><span class="font-semibold text-[#202124]">3</span> Baths</span>
-              </li>
-              <li class="flex items-center gap-1.5">
-                <svg
-                  class="h-4 w-4"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M8 3H5a2 2 0 0 0-2 2v3" />
-                  <path d="M21 8V5a2 2 0 0 0-2-2h-3" />
-                  <path d="M3 16v3a2 2 0 0 0 2 2h3" />
-                  <path d="M16 21h3a2 2 0 0 0 2-2v-3" /></svg
-                ><span><span class="font-semibold text-[#202124]">2,300</span> sqft</span>
-              </li>
-            </ul>
-            <a
-              href="/properties/2"
-              class="mt-5 inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-[#003D9B] text-sm font-semibold text-[#003D9B] transition-colors hover:bg-[#003D9B] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#003D9B] focus-visible:ring-offset-2"
-              >View Details</a
-            >
-          </div>
-        </article>
-      </li>
+          class="group flex h-full flex-col overflow-hidden rounded-xl border border-[#D9DEE8] bg-white transition-shadow duration-200 hover:shadow-md">
 
-      <li>
-        <article
-          class="group flex h-full flex-col overflow-hidden rounded-xl border border-[#D9DEE8] bg-white transition-shadow duration-200 hover:shadow-md"
-        >
-          <div class="relative aspect-[4/3] overflow-hidden bg-[#F3F4F6]">
-            <img src="/assets/images/favourites-2.jpg" alt="house" />
-            <span
-              class="absolute left-3 top-3 rounded-md bg-white/95 px-2.5 py-1 text-xs font-medium"
-              >House</span
-            >
-            <button
-              type="button"
-              aria-label="Remove Seaside Cottage from saved properties"
-              class="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#003D9B] shadow-sm transition-colors hover:bg-[#F3F4F6] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#003D9B]"
-            >
-              <svg
-                class="h-[18px] w-[18px] fill-current"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path
-                  d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"
-                />
-              </svg>
-            </button>
-          </div>
-          <div class="flex flex-1 flex-col p-5">
-            <p class="text-2xl font-bold leading-8 tracking-tight">$1,780,000</p>
-            <h2 class="mt-1 truncate text-base font-semibold leading-6">Seaside Cottage</h2>
-            <p class="mt-1 flex items-center gap-1.5 text-sm text-[#667085]">
-              <svg
-                class="h-4 w-4 shrink-0"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path
-                  d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"
-                />
-                <circle cx="12" cy="10" r="3" />
-              </svg>
-              <span class="truncate">Half Moon Bay, CA</span>
-            </p>
-            <ul
-              class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[#D9DEE8] pt-4 text-sm text-[#667085]"
-            >
-              <li class="flex items-center gap-1.5">
-                <svg
-                  class="h-4 w-4"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M2 4v16" />
-                  <path d="M2 8h18a2 2 0 0 1 2 2v10" />
-                  <path d="M2 17h20" />
-                  <path d="M6 8v9" /></svg
-                ><span><span class="font-semibold text-[#202124]">3</span> Beds</span>
-              </li>
-              <li class="flex items-center gap-1.5">
-                <svg
-                  class="h-4 w-4"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M9 6 6.5 3.5a1.5 1.5 0 0 0-1-.5C4.683 3 4 3.683 4 4.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"
-                  />
-                  <line x1="10" x2="8" y1="5" y2="7" />
-                  <line x1="2" x2="22" y1="12" y2="12" />
-                  <line x1="7" x2="7" y1="19" y2="21" />
-                  <line x1="17" x2="17" y1="19" y2="21" /></svg
-                ><span><span class="font-semibold text-[#202124]">2</span> Baths</span>
-              </li>
-              <li class="flex items-center gap-1.5">
-                <svg
-                  class="h-4 w-4"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M8 3H5a2 2 0 0 0-2 2v3" />
-                  <path d="M21 8V5a2 2 0 0 0-2-2h-3" />
-                  <path d="M3 16v3a2 2 0 0 0 2 2h3" />
-                  <path d="M16 21h3a2 2 0 0 0 2-2v-3" /></svg
-                ><span><span class="font-semibold text-[#202124]">1,900</span> sqft</span>
-              </li>
-            </ul>
-            <a
-              href="/properties/3"
-              class="mt-5 inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-[#003D9B] text-sm font-semibold text-[#003D9B] transition-colors hover:bg-[#003D9B] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#003D9B] focus-visible:ring-offset-2"
-              >View Details</a
-            >
-          </div>
-        </article>
-      </li>
+          <!-- Property Image Placeholder -->
+          <div class="relative flex aspect-[4/3] items-center justify-center overflow-hidden bg-[#F3F4F6]">
 
-      <li>
-        <article
-          class="group flex h-full flex-col overflow-hidden rounded-xl border border-[#D9DEE8] bg-white transition-shadow duration-200 hover:shadow-md"
-        >
-          <div class="relative aspect-[4/3] overflow-hidden bg-[#F3F4F6]">
-            <img src="/assets/images/favourites-4.jpg" alt="house" />
-            <span
-              class="absolute left-3 top-3 rounded-md bg-white/95 px-2.5 py-1 text-xs font-medium"
-              >Apartment</span
-            >
-            <button
-              type="button"
-              aria-label="Remove Downtown Studio from saved properties"
-              class="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#003D9B] shadow-sm transition-colors hover:bg-[#F3F4F6] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#003D9B]"
-            >
-              <svg
-                class="h-[18px] w-[18px] fill-current"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path
-                  d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"
-                />
-              </svg>
-            </button>
-          </div>
-          <div class="flex flex-1 flex-col p-5">
-            <p class="text-2xl font-bold leading-8 tracking-tight">$540,000</p>
-            <h2 class="mt-1 truncate text-base font-semibold leading-6">Downtown Studio</h2>
-            <p class="mt-1 flex items-center gap-1.5 text-sm text-[#667085]">
-              <svg
-                class="h-4 w-4 shrink-0"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path
-                  d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"
-                />
-                <circle cx="12" cy="10" r="3" />
-              </svg>
-              <span class="truncate">San Jose, CA</span>
-            </p>
-            <ul
-              class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[#D9DEE8] pt-4 text-sm text-[#667085]"
-            >
-              <li class="flex items-center gap-1.5">
-                <svg
-                  class="h-4 w-4"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M2 4v16" />
-                  <path d="M2 8h18a2 2 0 0 1 2 2v10" />
-                  <path d="M2 17h20" />
-                  <path d="M6 8v9" /></svg
-                ><span><span class="font-semibold text-[#202124]">1</span> Bed</span>
-              </li>
-              <li class="flex items-center gap-1.5">
-                <svg
-                  class="h-4 w-4"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M9 6 6.5 3.5a1.5 1.5 0 0 0-1-.5C4.683 3 4 3.683 4 4.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"
-                  />
-                  <line x1="10" x2="8" y1="5" y2="7" />
-                  <line x1="2" x2="22" y1="12" y2="12" />
-                  <line x1="7" x2="7" y1="19" y2="21" />
-                  <line x1="17" x2="17" y1="19" y2="21" /></svg
-                ><span><span class="font-semibold text-[#202124]">1</span> Bath</span>
-              </li>
-              <li class="flex items-center gap-1.5">
-                <svg
-                  class="h-4 w-4"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M8 3H5a2 2 0 0 0-2 2v3" />
-                  <path d="M21 8V5a2 2 0 0 0-2-2h-3" />
-                  <path d="M3 16v3a2 2 0 0 0 2 2h3" />
-                  <path d="M16 21h3a2 2 0 0 0 2-2v-3" /></svg
-                ><span><span class="font-semibold text-[#202124]">620</span> sqft</span>
-              </li>
-            </ul>
-            <a
-              href="/properties/4"
-              class="mt-5 inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-[#003D9B] text-sm font-semibold text-[#003D9B] transition-colors hover:bg-[#003D9B] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#003D9B] focus-visible:ring-offset-2"
-              >View Details</a
-            >
-          </div>
-        </article>
-      </li>
+            <svg class="h-16 w-16 text-[#98A2B3]" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m3 10 9-7 9 7" />
+              <path d="M5 9v12h14V9" />
+              <path d="M9 21v-8h6v8" />
+            </svg>
 
-      <li>
-        <article
-          class="group flex h-full flex-col overflow-hidden rounded-xl border border-[#D9DEE8] bg-white transition-shadow duration-200 hover:shadow-md"
-        >
-          <div class="relative aspect-[4/3] overflow-hidden bg-[#F3F4F6]">
-            <img src="/assets/images/favourites-1.jpg" alt="TownHouse" />
-            <span
-              class="absolute left-3 top-3 rounded-md bg-white/95 px-2.5 py-1 text-xs font-medium"
-              >Townhouse</span
-            >
-            <button
-              type="button"
-              aria-label="Remove Hillside Townhouse from saved properties"
-              class="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#003D9B] shadow-sm transition-colors hover:bg-[#F3F4F6] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#003D9B]"
-            >
-              <svg
-                class="h-[18px] w-[18px] fill-current"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path
-                  d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"
-                />
-              </svg>
-            </button>
-          </div>
-          <div class="flex flex-1 flex-col p-5">
-            <p class="text-2xl font-bold leading-8 tracking-tight">$1,120,000</p>
-            <h2 class="mt-1 truncate text-base font-semibold leading-6">Hillside Townhouse</h2>
-            <p class="mt-1 flex items-center gap-1.5 text-sm text-[#667085]">
-              <svg
-                class="h-4 w-4 shrink-0"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path
-                  d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"
-                />
-                <circle cx="12" cy="10" r="3" />
-              </svg>
-              <span class="truncate">Berkeley, CA</span>
-            </p>
-            <ul
-              class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[#D9DEE8] pt-4 text-sm text-[#667085]"
-            >
-              <li class="flex items-center gap-1.5">
-                <svg
-                  class="h-4 w-4"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M2 4v16" />
-                  <path d="M2 8h18a2 2 0 0 1 2 2v10" />
-                  <path d="M2 17h20" />
-                  <path d="M6 8v9" /></svg
-                ><span><span class="font-semibold text-[#202124]">3</span> Beds</span>
-              </li>
-              <li class="flex items-center gap-1.5">
-                <svg
-                  class="h-4 w-4"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M9 6 6.5 3.5a1.5 1.5 0 0 0-1-.5C4.683 3 4 3.683 4 4.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"
-                  />
-                  <line x1="10" x2="8" y1="5" y2="7" />
-                  <line x1="2" x2="22" y1="12" y2="12" />
-                  <line x1="7" x2="7" y1="19" y2="21" />
-                  <line x1="17" x2="17" y1="19" y2="21" /></svg
-                ><span><span class="font-semibold text-[#202124]">2.5</span> Baths</span>
-              </li>
-              <li class="flex items-center gap-1.5">
-                <svg
-                  class="h-4 w-4"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M8 3H5a2 2 0 0 0-2 2v3" />
-                  <path d="M21 8V5a2 2 0 0 0-2-2h-3" />
-                  <path d="M3 16v3a2 2 0 0 0 2 2h3" />
-                  <path d="M16 21h3a2 2 0 0 0 2-2v-3" /></svg
-                ><span><span class="font-semibold text-[#202124]">2,050</span> sqft</span>
-              </li>
-            </ul>
-            <a
-              href="/properties/5"
-              class="mt-5 inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-[#003D9B] text-sm font-semibold text-[#003D9B] transition-colors hover:bg-[#003D9B] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#003D9B] focus-visible:ring-offset-2"
-              >View Details</a
-            >
-          </div>
-        </article>
-      </li>
+            <span class="absolute left-3 top-3 rounded-md bg-white/95 px-2.5 py-1 text-xs font-medium">
+              {{ item.property.propertyType }}
+            </span>
 
-      <li>
-        <article
-          class="group flex h-full flex-col overflow-hidden rounded-xl border border-[#D9DEE8] bg-white transition-shadow duration-200 hover:shadow-md"
-        >
-          <div class="relative aspect-[4/3] overflow-hidden bg-[#F3F4F6]">
-            <img src="/assets/images/favourites-2.jpg" alt="condo" />
-            <span
-              class="absolute left-3 top-3 rounded-md bg-white/95 px-2.5 py-1 text-xs font-medium"
-              >Villa</span
-            >
-            <button
-              type="button"
-              aria-label="Remove Palm Court Villa from saved properties"
-              class="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#003D9B] shadow-sm transition-colors hover:bg-[#F3F4F6] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#003D9B]"
-            >
-              <svg
-                class="h-[18px] w-[18px] fill-current"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
+            <!-- Remove Button -->
+            <button type="button" [disabled]="isDeleting() === item.property.id" (click)="removeSaved(item.property.id)"
+              [attr.aria-label]="'Remove ' + item.property.title + ' from saved properties'"
+              class="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#003D9B] shadow-sm transition-colors hover:bg-[#F3F4F6] disabled:cursor-not-allowed disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#003D9B]">
+
+              @if (isDeleting() === item.property.id) {
+              <span class="h-4 w-4 animate-spin rounded-full border-2 border-[#003D9B]/30 border-t-[#003D9B]"></span>
+              } @else {
+              <svg class="h-[18px] w-[18px] fill-current" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path
-                  d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"
-                />
+                  d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
               </svg>
+              }
             </button>
           </div>
+
+          <!-- Property Details -->
           <div class="flex flex-1 flex-col p-5">
-            <p class="text-2xl font-bold leading-8 tracking-tight">$2,450,000</p>
-            <h2 class="mt-1 truncate text-base font-semibold leading-6">Palm Court Villa</h2>
+
+            <p class="text-2xl font-bold leading-8 tracking-tight">
+              {{ item.property.price | number:'1.0-0' }}
+            </p>
+
+            <h2 class="mt-1 truncate text-base font-semibold leading-6">
+              {{ item.property.title }}
+            </h2>
+
             <p class="mt-1 flex items-center gap-1.5 text-sm text-[#667085]">
-              <svg
-                class="h-4 w-4 shrink-0"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
+              <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path
-                  d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"
-                />
+                  d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
                 <circle cx="12" cy="10" r="3" />
               </svg>
-              <span class="truncate">Los Angeles, CA</span>
+
+              <span class="truncate">
+                {{ item.property.city }}
+                @if (item.property.address) {
+                , {{ item.property.address }}
+                }
+              </span>
             </p>
+
+            <!-- Property Features -->
             <ul
-              class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[#D9DEE8] pt-4 text-sm text-[#667085]"
-            >
+              class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[#D9DEE8] pt-4 text-sm text-[#667085]">
+
               <li class="flex items-center gap-1.5">
-                <svg
-                  class="h-4 w-4"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M2 4v16" />
                   <path d="M2 8h18a2 2 0 0 1 2 2v10" />
                   <path d="M2 17h20" />
-                  <path d="M6 8v9" /></svg
-                ><span><span class="font-semibold text-[#202124]">5</span> Beds</span>
+                  <path d="M6 8v9" />
+                </svg>
+
+                <span>
+                  <span class="font-semibold text-[#202124]">
+                    {{ item.property.bedrooms }}
+                  </span>
+                  Beds
+                </span>
               </li>
+
               <li class="flex items-center gap-1.5">
-                <svg
-                  class="h-4 w-4"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path
-                    d="M9 6 6.5 3.5a1.5 1.5 0 0 0-1-.5C4.683 3 4 3.683 4 4.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"
-                  />
+                    d="M9 6 6.5 3.5a1.5 1.5 0 0 0-1-.5C4.683 3 4 3.683 4 4.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5" />
                   <line x1="10" x2="8" y1="5" y2="7" />
                   <line x1="2" x2="22" y1="12" y2="12" />
                   <line x1="7" x2="7" y1="19" y2="21" />
-                  <line x1="17" x2="17" y1="19" y2="21" /></svg
-                ><span><span class="font-semibold text-[#202124]">4</span> Baths</span>
+                  <line x1="17" x2="17" y1="19" y2="21" />
+                </svg>
+
+                <span>
+                  <span class="font-semibold text-[#202124]">
+                    {{ item.property.bathrooms }}
+                  </span>
+                  Baths
+                </span>
               </li>
+
               <li class="flex items-center gap-1.5">
-                <svg
-                  class="h-4 w-4"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M8 3H5a2 2 0 0 0-2 2v3" />
                   <path d="M21 8V5a2 2 0 0 0-2-2h-3" />
                   <path d="M3 16v3a2 2 0 0 0 2 2h3" />
-                  <path d="M16 21h3a2 2 0 0 0 2-2v-3" /></svg
-                ><span><span class="font-semibold text-[#202124]">3,800</span> sqft</span>
+                  <path d="M16 21h3a2 2 0 0 0 2-2v-3" />
+                </svg>
+
+                <span>
+                  <span class="font-semibold text-[#202124]">
+                    {{ item.property.area | number:'1.0-0' }}
+                  </span>
+                  sqft
+                </span>
               </li>
             </ul>
-            <a
-              href="/properties/6"
-              class="mt-5 inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-[#003D9B] text-sm font-semibold text-[#003D9B] transition-colors hover:bg-[#003D9B] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#003D9B] focus-visible:ring-offset-2"
-              >View Details</a
-            >
+
+            <!-- View Details -->
+            <a [routerLink]="['/properties', item.property.id]"
+              class="mt-5 inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-[#003D9B] text-sm font-semibold text-[#003D9B] transition-colors hover:bg-[#003D9B] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#003D9B] focus-visible:ring-offset-2">
+              View Details
+            </a>
+
           </div>
         </article>
       </li>
+      }
+
     </ul>
+    }
+    }
   </div>
 </div>

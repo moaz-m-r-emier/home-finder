@@ -1,263 +1,311 @@
 <div class="min-h-screen bg-[#F8F9FA] text-[#202124]">
-  <div class="mx-auto w-full container px-4 pb-12 pt-8 sm:px-6 sm:pt-12">
+  <div class="container mx-auto pb-12 pt-8">
 
+    <!-- Header -->
     <header class="mb-8 sm:mb-10">
-      <h1 class="text-3xl font-bold leading-9 tracking-tight">List a Property</h1>
-      <p class="mt-2 text-sm leading-5 text-[#667085]">Complete the details below to publish your property to the Home Finder network.</p>
+      <h1 class="text-3xl font-bold leading-9 tracking-tight">
+        List a Property
+      </h1>
+      <p class="mt-2 text-sm text-gray-500">
+        Add your property details and reach potential buyers.
+      </p>
     </header>
 
-    <form novalidate class="space-y-0">
-      <div class="space-y-8 sm:space-y-12">
+    <!-- Messages -->
+    @if (errorMessage()) {
+    <div class="mb-6 flex items-center gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700"
+      role="alert">
+      <span>{{ errorMessage() }}</span>
+      <button type="button" class="ms-auto font-semibold" (click)="errorMessage.set('')" aria-label="Close error">
+        ✕
+      </button>
+    </div>
+    }
 
-        <!-- Media -->
-        <section aria-labelledby="media-title" class="rounded-xl border border-[#D9DEE8] bg-white p-5 shadow-[0_1px_2px_rgba(16,24,40,0.05)] sm:p-8">
-          <div class="flex items-center gap-2">
-            <svg class="h-5 w-5 shrink-0 text-[#003D9B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
-            <h2 id="media-title" class="text-[22px] font-semibold leading-7 tracking-tight">Media</h2>
-          </div>
-          <p class="mt-1.5 text-xs leading-4 text-[#667085]">Upload high-quality images of the property. The first image will be the cover.</p>
+    @if (successMessage()) {
+    <div class="mb-6 flex items-center gap-3 rounded-xl border border-green-200 bg-green-50 p-4 text-sm text-green-700"
+      role="status">
+      <span>{{ successMessage() }}</span>
+      <button type="button" class="ms-auto font-semibold" (click)="successMessage.set('')" aria-label="Close message">
+        ✕
+      </button>
+    </div>
+    }
 
-          <div class="relative mt-6 flex h-56 flex-col items-center justify-center rounded-xl border-2 border-dashed border-[#D9DEE8] bg-[#F8F9FA] px-4 text-center transition-colors hover:border-[#003D9B]/40 focus-within:border-[#003D9B]">
-            <span class="flex h-14 w-14 items-center justify-center rounded-full bg-[#003D9B]/10 text-[#003D9B]">
-              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 13v8"/><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="m8 17 4-4 4 4"/></svg>
-            </span>
-            <p class="mt-5 text-sm font-semibold leading-5">Drag and drop images here</p>
-            <p class="mt-0.5 text-xs leading-4 text-[#667085]">or click to browse from your device</p>
-            <p class="mt-4 text-[10px] font-medium uppercase leading-4 tracking-wider text-[#667085]">Supports JPG, PNG, WEBP (Max 10MB)</p>
-            <input id="images" name="images" type="file" multiple accept="image/jpeg,image/png,image/webp" aria-label="Upload property images" class="absolute inset-0 h-full w-full cursor-pointer opacity-0">
-          </div>
-        </section>
+    <form (ngSubmit)="publishProperty()" #propertyForm="ngForm">
 
-        <!-- Property details -->
-        <section aria-labelledby="details-title" class="rounded-xl border border-[#D9DEE8] bg-white p-5 shadow-[0_1px_2px_rgba(16,24,40,0.05)] sm:p-8">
-          <div class="flex items-start justify-between gap-4">
-            <div class="min-w-0">
-              <div class="flex items-center gap-2">
-                <svg class="h-5 w-5 shrink-0 text-[#003D9B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
-                <h2 id="details-title" class="text-[22px] font-semibold leading-7 tracking-tight">Property Details</h2>
-              </div>
-              <p class="mt-1.5 text-xs leading-4 text-[#667085]">Provide the essential information about this listing.</p>
-            </div>
-            <button type="button" class="inline-flex h-7 shrink-0 items-center gap-1.5 rounded-full border border-[#743BFF]/20 bg-[#743BFF]/10 px-3 text-xs font-medium text-[#743BFF] transition-colors hover:bg-[#743BFF]/15">
-              <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg>
-              AI Auto-Fill
+      <!-- Property Images -->
+      <section class="mb-7 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-7">
+        <div class="mb-5">
+          <h2 class="text-lg font-bold">Property Media</h2>
+          <p class="mt-1 text-sm text-gray-500">
+            Upload photos of your property.
+          </p>
+        </div>
+
+        <label for="propertyImages"
+          class="flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-gray-300 bg-gray-50 px-5 py-10 text-center transition hover:border-[#003d9b] hover:bg-blue-50/40">
+          <svg class="mb-4 h-10 w-10 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
+              d="M12 16V4m0 0L7 9m5-5 5 5M4 16.5v2A1.5 1.5 0 005.5 20h13a1.5 1.5 0 001.5-1.5v-2" />
+          </svg>
+
+          <span class="font-semibold text-gray-700">
+            Click to upload or drag and drop
+          </span>
+
+          <span class="mt-2 text-xs text-gray-500">
+            JPG, PNG or WEBP (MAX. 10MB)
+          </span>
+
+          <input id="propertyImages" type="file" accept="image/jpeg,image/png,image/webp" multiple class="hidden"
+            (change)="onImagesSelected($event)" />
+        </label>
+
+        @if (selectedImages().length > 0) {
+        <div class="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4">
+          @for (image of selectedImages(); track $index) {
+          <div class="relative overflow-hidden rounded-xl border border-gray-200">
+            <img [src]="
+                    image.name
+                      ? getImagePreview(image)
+                      : ''
+                  " [alt]="image.name" class="h-32 w-full object-cover" />
+
+            <button type="button"
+              class="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-white text-red-600 shadow"
+              (click)="removeImage($index)" aria-label="Remove image">
+              ✕
             </button>
+
+            <p class="truncate px-2 py-2 text-xs text-gray-600">
+              {{ image.name }}
+            </p>
+          </div>
+          }
+        </div>
+        }
+      </section>
+
+      <!-- Property Details -->
+      <section class="mb-7 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-7">
+        <div class="mb-6">
+          <h2 class="text-lg font-bold">Property Details</h2>
+          <p class="mt-1 text-sm text-gray-500">
+            Provide basic information about your property.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+
+          <!-- Title -->
+          <div class="md:col-span-2">
+            <label for="title" class="mb-2 block text-sm font-semibold">
+              Listing Title <span class="text-red-500">*</span>
+            </label>
+
+            <input id="title" name="title" type="text" [(ngModel)]="property.title" required
+              placeholder="e.g. Modern Apartment in New Cairo"
+              class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm outline-none transition focus:border-[#003d9b] focus:ring-2 focus:ring-blue-100" />
           </div>
 
-          <div class="mt-5 grid grid-cols-1 gap-x-5 gap-y-6 sm:grid-cols-2">
-            <div class="sm:col-span-2">
-              <label for="title" class="block text-xs font-semibold leading-4">Listing Title</label>
-              <input id="title" name="title" type="text" required placeholder="e.g. Modern Minimalist Condo in Downtown" class="mt-2 block h-11 w-full rounded-lg border border-[#D9DEE8] bg-[#F3F4F6] px-4 text-sm text-[#202124] placeholder:text-[#667085] focus:border-[#003D9B] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#003D9B]/20">
-            </div>
+          <!-- Property Type -->
+          <div>
+            <label for="propertyType" class="mb-2 block text-sm font-semibold">
+              Property Type <span class="text-red-500">*</span>
+            </label>
 
-            <div>
-              <label for="type" class="block text-xs font-semibold leading-4">Property Type</label>
-              <div class="relative mt-2">
-                <select id="type" name="type" required class="block h-11 w-full appearance-none rounded-lg border border-[#D9DEE8] bg-[#F3F4F6] pl-4 pr-10 text-sm text-[#202124] invalid:text-[#667085] focus:border-[#003D9B] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#003D9B]/20">
-                  <option value="" selected disabled hidden>Select type...</option>
-                  <option value="apartment">Apartment</option>
-                  <option value="condo">Condo</option>
-                  <option value="house">House</option>
-                  <option value="townhouse">Townhouse</option>
-                  <option value="villa">Villa</option>
-                  <option value="land">Land</option>
-                  <option value="commercial">Commercial</option>
-                </select>
-                <svg class="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#667085]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
-              </div>
-            </div>
-
-            <div>
-              <label for="price" class="block text-xs font-semibold leading-4">Price (USD)</label>
-              <input id="price" name="price" type="text" inputmode="decimal" required placeholder="$ 0.00" class="mt-2 block h-11 w-full rounded-lg border border-[#D9DEE8] bg-[#F3F4F6] px-4 text-sm text-[#202124] placeholder:text-[#667085] focus:border-[#003D9B] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#003D9B]/20">
-            </div>
-
-            <div class="grid grid-cols-1 gap-x-4 gap-y-6 sm:col-span-2 sm:grid-cols-3">
-              <div>
-                <label for="bedrooms" class="block text-xs font-semibold leading-4">Bedrooms</label>
-                <input id="bedrooms" name="bedrooms" type="number" min="0" step="1" value="0" class="mt-2 block h-11 w-full rounded-lg border border-[#D9DEE8] bg-[#F3F4F6] px-4 text-center text-sm text-[#667085] [appearance:textfield] focus:border-[#003D9B] focus:bg-white focus:text-[#202124] focus:outline-none focus:ring-2 focus:ring-[#003D9B]/20 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none">
-              </div>
-              <div>
-                <label for="bathrooms" class="block text-xs font-semibold leading-4">Bathrooms</label>
-                <input id="bathrooms" name="bathrooms" type="number" min="0" step="0.5" value="0" class="mt-2 block h-11 w-full rounded-lg border border-[#D9DEE8] bg-[#F3F4F6] px-4 text-center text-sm text-[#667085] [appearance:textfield] focus:border-[#003D9B] focus:bg-white focus:text-[#202124] focus:outline-none focus:ring-2 focus:ring-[#003D9B]/20 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none">
-              </div>
-              <div>
-                <label for="area" class="block text-xs font-semibold leading-4">Square Feet</label>
-                <input id="area" name="area" type="number" min="0" step="1" value="0" class="mt-2 block h-11 w-full rounded-lg border border-[#D9DEE8] bg-[#F3F4F6] px-4 text-center text-sm text-[#667085] [appearance:textfield] focus:border-[#003D9B] focus:bg-white focus:text-[#202124] focus:outline-none focus:ring-2 focus:ring-[#003D9B]/20 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none">
-              </div>
-            </div>
-
-            <div class="sm:col-span-2">
-              <div class="flex items-center justify-between gap-4">
-                <label for="description" class="block text-xs font-semibold leading-4">Description</label>
-                <button type="button" class="inline-flex items-center gap-1 text-xs font-medium leading-4 text-[#743BFF] hover:underline">
-                  <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg>
-                  Enhance with AI
-                </button>
-              </div>
-              <textarea id="description" name="description" rows="5" placeholder="Describe the key features, atmosphere, and selling points of the property..." class="mt-2 block h-[136px] w-full resize-none rounded-lg border border-[#D9DEE8] bg-[#F3F4F6] px-4 py-3.5 text-sm text-[#202124] placeholder:text-[#667085] focus:border-[#003D9B] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#003D9B]/20"></textarea>
-            </div>
+            <select id="propertyType" name="propertyType" [(ngModel)]="property.propertyType" required
+              class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm outline-none focus:border-[#003d9b]">
+              <option value="" disabled>Select property type</option>
+              <option value="Apartment">Apartment</option>
+              <option value="Condo">Condo</option>
+              <option value="House">House</option>
+              <option value="Townhouse">Townhouse</option>
+              <option value="Villa">Villa</option>
+              <option value="Land">Land</option>
+              <option value="Commercial">Commercial</option>
+            </select>
           </div>
-        </section>
 
-        <!-- Location -->
-        <section aria-labelledby="location-title" class="rounded-xl border border-[#D9DEE8] bg-white p-5 shadow-[0_1px_2px_rgba(16,24,40,0.05)] sm:p-8">
-          <div class="flex items-center gap-2">
-            <svg class="h-5 w-5 shrink-0 text-[#003D9B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
-            <h2 id="location-title" class="text-[22px] font-semibold leading-7 tracking-tight">Location</h2>
+          <!-- Listing Type -->
+          <div>
+            <label for="listingType" class="mb-2 block text-sm font-semibold">
+              Listing Type <span class="text-red-500">*</span>
+            </label>
+
+            <select id="listingType" name="listingType" [(ngModel)]="property.listingType" required
+              class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm outline-none focus:border-[#003d9b]">
+              <option value="" disabled>Select listing type</option>
+              <option value="Sale">For Sale</option>
+              <option value="Rent">For Rent</option>
+            </select>
           </div>
-          <p class="mt-1.5 text-xs leading-4 text-[#667085]">Pinpoint the property's exact address.</p>
 
-          <div class="mt-6 h-56 overflow-hidden rounded-xl border border-[#D9DEE8]">
-            <svg class="h-full w-full" viewBox="0 0 608 224" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map preview of the property location">
-              <defs>
-                <pattern id="map-blocks" width="14" height="12" patternUnits="userSpaceOnUse"><rect x="2" y="2" width="9" height="7" rx="1" fill="#D6DAE1"/></pattern>
-                <pattern id="map-trees" width="11" height="11" patternUnits="userSpaceOnUse"><circle cx="5.5" cy="5.5" r="2" fill="#9CC48E"/></pattern>
-              </defs>
-              <rect width="608" height="224" fill="#E9EBEE"/>
-              <rect width="608" height="224" fill="url(#map-blocks)"/>
+          <!-- Price -->
+          <div>
+            <label for="price" class="mb-2 block text-sm font-semibold">
+              Price <span class="text-red-500">*</span>
+            </label>
 
-              <!-- parks -->
-              <g fill="#CDE3C4">
-                <rect x="318" y="0" width="290" height="60"/>
-                <rect x="330" y="124" width="60" height="66"/>
-                <rect x="486" y="70" width="122" height="54"/>
-                <rect x="166" y="0" width="26" height="224"/>
-                <rect x="256" y="4" width="26" height="216"/>
-                <rect x="0" y="154" width="54" height="70"/>
-              </g>
-              <g fill="url(#map-trees)">
-                <rect x="318" y="0" width="290" height="60"/>
-                <rect x="330" y="124" width="60" height="66"/>
-                <rect x="166" y="0" width="26" height="224"/>
-                <rect x="256" y="4" width="26" height="216"/>
-              </g>
+            <input id="price" name="price" type="number" min="1" [(ngModel)]="property.price" required
+              placeholder="Enter price"
+              class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm outline-none focus:border-[#003d9b]" />
+          </div>
 
-              <!-- road casing -->
-              <g fill="none" stroke="#D3D7DE" stroke-linecap="round">
-                <path d="M0 44H608" stroke-width="9"/>
-                <path d="M0 112H608" stroke-width="13"/>
-                <path d="M0 178H608" stroke-width="9"/>
-                <path d="M50 0V224" stroke-width="9"/>
-                <path d="M120 0V224" stroke-width="9"/>
-                <path d="M304 0V224" stroke-width="13"/>
-                <path d="M400 0V224" stroke-width="9"/>
-                <path d="M470 0V224" stroke-width="9"/>
-                <path d="M530 0C530 70 560 110 608 130" stroke-width="9"/>
-              </g>
-              <!-- roads -->
-              <g fill="none" stroke="#FFFFFF" stroke-linecap="round">
-                <path d="M0 44H608" stroke-width="6"/>
-                <path d="M0 112H608" stroke-width="9"/>
-                <path d="M0 178H608" stroke-width="6"/>
-                <path d="M50 0V224" stroke-width="6"/>
-                <path d="M120 0V224" stroke-width="6"/>
-                <path d="M304 0V224" stroke-width="9"/>
-                <path d="M400 0V224" stroke-width="6"/>
-                <path d="M470 0V224" stroke-width="6"/>
-                <path d="M530 0C530 70 560 110 608 130" stroke-width="6"/>
-              </g>
+          <!-- Bedrooms -->
+          <div>
+            <label for="bedrooms" class="mb-2 block text-sm font-semibold">
+              Bedrooms
+            </label>
 
-              <!-- location pin -->
-              <g transform="translate(304 120)">
-                <ellipse cx="0" cy="2" rx="9" ry="3" fill="#000" opacity="0.15"/>
-                <path d="M0 0C-9-11-16-18-16-27a16 16 0 0 1 32 0c0 9-7 16-16 27z" fill="#003D9B" stroke="#fff" stroke-width="2"/>
-                <circle cx="0" cy="-27" r="6" fill="#fff"/>
-              </g>
+            <input id="bedrooms" name="bedrooms" type="number" min="0" [(ngModel)]="property.bedrooms"
+              class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm outline-none focus:border-[#003d9b]" />
+          </div>
+
+          <!-- Bathrooms -->
+          <div>
+            <label for="bathrooms" class="mb-2 block text-sm font-semibold">
+              Bathrooms
+            </label>
+
+            <input id="bathrooms" name="bathrooms" type="number" min="0" [(ngModel)]="property.bathrooms"
+              class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm outline-none focus:border-[#003d9b]" />
+          </div>
+
+          <!-- Area -->
+          <div>
+            <label for="area" class="mb-2 block text-sm font-semibold">
+              Square Feet
+            </label>
+
+            <input id="area" name="area" type="number" min="0" [(ngModel)]="property.area" placeholder="Enter area"
+              class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm outline-none focus:border-[#003d9b]" />
+          </div>
+
+          <!-- Description -->
+          <div class="md:col-span-2">
+            <label for="description" class="mb-2 block text-sm font-semibold">
+              Description
+            </label>
+
+            <textarea id="description" name="description" rows="5" [(ngModel)]="property.description"
+              placeholder="Describe your property..."
+              class="w-full resize-y rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm outline-none focus:border-[#003d9b]"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- Location -->
+      <section class="mb-7 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-7">
+        <div class="mb-6">
+          <h2 class="text-lg font-bold">Location</h2>
+          <p class="mt-1 text-sm text-gray-500">
+            Where is your property located?
+          </p>
+        </div>
+
+        <!-- Map Preview -->
+        <div
+          class="mb-6 flex h-48 items-center justify-center overflow-hidden rounded-xl border border-gray-200 bg-gray-100">
+          <div class="text-center text-gray-400">
+            <svg class="mx-auto mb-2 h-10 w-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"
+                d="M12 21s7-5.5 7-12a7 7 0 10-14 0c0 6.5 7 12 7 12z" />
+              <circle cx="12" cy="9" r="2.5" stroke-width="1.7" />
             </svg>
+            <p class="text-sm">Property location preview</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+
+          <!-- Address -->
+          <div class="md:col-span-2">
+            <label for="address" class="mb-2 block text-sm font-semibold">
+              Street Address <span class="text-red-500">*</span>
+            </label>
+
+            <input id="address" name="address" type="text" [(ngModel)]="property.address" required
+              placeholder="Enter street address"
+              class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm outline-none focus:border-[#003d9b]" />
           </div>
 
-          <div class="mt-5 grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-[2fr_1fr_1fr]">
-            <div class="sm:col-span-3">
-              <label for="street" class="block text-xs font-semibold leading-4">Street Address</label>
-              <input id="street" name="street" type="text" required autocomplete="street-address" placeholder="1234 Main St" class="mt-2 block h-11 w-full rounded-lg border border-[#D9DEE8] bg-[#F3F4F6] px-4 text-sm text-[#202124] placeholder:text-[#667085] focus:border-[#003D9B] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#003D9B]/20">
-            </div>
-            <div>
-              <label for="city" class="block text-xs font-semibold leading-4">City</label>
-              <input id="city" name="city" type="text" required autocomplete="address-level2" placeholder="City" class="mt-2 block h-11 w-full rounded-lg border border-[#D9DEE8] bg-[#F3F4F6] px-4 text-sm text-[#202124] placeholder:text-[#667085] focus:border-[#003D9B] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#003D9B]/20">
-            </div>
-            <div>
-              <label for="state" class="block text-xs font-semibold leading-4">State/Province</label>
-              <input id="state" name="state" type="text" required autocomplete="address-level1" placeholder="State" class="mt-2 block h-11 w-full rounded-lg border border-[#D9DEE8] bg-[#F3F4F6] px-4 text-sm text-[#202124] placeholder:text-[#667085] focus:border-[#003D9B] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#003D9B]/20">
-            </div>
-            <div>
-              <label for="zip" class="block text-xs font-semibold leading-4">ZIP Code</label>
-              <input id="zip" name="zip" type="text" required autocomplete="postal-code" placeholder="ZIP" class="mt-2 block h-11 w-full rounded-lg border border-[#D9DEE8] bg-[#F3F4F6] px-4 text-sm text-[#202124] placeholder:text-[#667085] focus:border-[#003D9B] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#003D9B]/20">
-            </div>
+          <!-- City -->
+          <div>
+            <label for="city" class="mb-2 block text-sm font-semibold">
+              City <span class="text-red-500">*</span>
+            </label>
+
+            <input id="city" name="city" type="text" [(ngModel)]="property.city" required placeholder="Enter city"
+              class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm outline-none focus:border-[#003d9b]" />
           </div>
-        </section>
 
-        <!-- Amenities -->
-        <section aria-labelledby="amenities-title" class="rounded-xl border border-[#D9DEE8] bg-white p-5 shadow-[0_1px_2px_rgba(16,24,40,0.05)] sm:p-8">
-          <div class="flex items-center gap-2">
-            <svg class="h-5 w-5 shrink-0 text-[#003D9B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3"/><path d="M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z"/><path d="M5 18v2"/><path d="M19 18v2"/></svg>
-            <h2 id="amenities-title" class="text-[22px] font-semibold leading-7 tracking-tight">Amenities &amp; Features</h2>
+          <!-- State -->
+          <div>
+            <label for="state" class="mb-2 block text-sm font-semibold">
+              State / Province
+            </label>
+
+            <input id="state" name="state" type="text" placeholder="Enter state or province"
+              class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm outline-none focus:border-[#003d9b]" />
           </div>
-          <p class="mt-1.5 text-xs leading-4 text-[#667085]">Select all that apply to this property.</p>
 
-          <fieldset class="mt-6">
-            <legend class="sr-only">Amenities and features</legend>
-            <div class="grid grid-cols-1 gap-x-6 gap-y-3 min-[480px]:grid-cols-2 md:grid-cols-3">
-              <label class="relative flex cursor-pointer items-center gap-2.5 text-sm leading-5">
-                <input type="checkbox" name="amenities" value="air-conditioning" class="peer sr-only">
-                <span class="flex h-4 w-4 shrink-0 items-center justify-center rounded border border-[#D9DEE8] bg-white text-white peer-checked:border-[#003D9B] peer-checked:bg-[#003D9B] peer-focus-visible:ring-2 peer-focus-visible:ring-[#003D9B]/30 [&>svg]:opacity-0 peer-checked:[&>svg]:opacity-100"><svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
-                Air Conditioning
-              </label>
-              <label class="relative flex cursor-pointer items-center gap-2.5 text-sm leading-5">
-                <input type="checkbox" name="amenities" value="hardwood-floors" class="peer sr-only">
-                <span class="flex h-4 w-4 shrink-0 items-center justify-center rounded border border-[#D9DEE8] bg-white text-white peer-checked:border-[#003D9B] peer-checked:bg-[#003D9B] peer-focus-visible:ring-2 peer-focus-visible:ring-[#003D9B]/30 [&>svg]:opacity-0 peer-checked:[&>svg]:opacity-100"><svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
-                Hardwood Floors
-              </label>
-              <label class="relative flex cursor-pointer items-center gap-2.5 text-sm leading-5">
-                <input type="checkbox" name="amenities" value="balcony-patio" class="peer sr-only">
-                <span class="flex h-4 w-4 shrink-0 items-center justify-center rounded border border-[#D9DEE8] bg-white text-white peer-checked:border-[#003D9B] peer-checked:bg-[#003D9B] peer-focus-visible:ring-2 peer-focus-visible:ring-[#003D9B]/30 [&>svg]:opacity-0 peer-checked:[&>svg]:opacity-100"><svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
-                Balcony/Patio
-              </label>
-              <label class="relative flex cursor-pointer items-center gap-2.5 text-sm leading-5">
-                <input type="checkbox" name="amenities" value="washer-dryer" class="peer sr-only">
-                <span class="flex h-4 w-4 shrink-0 items-center justify-center rounded border border-[#D9DEE8] bg-white text-white peer-checked:border-[#003D9B] peer-checked:bg-[#003D9B] peer-focus-visible:ring-2 peer-focus-visible:ring-[#003D9B]/30 [&>svg]:opacity-0 peer-checked:[&>svg]:opacity-100"><svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
-                In-Unit Washer/Dryer
-              </label>
-              <label class="relative flex cursor-pointer items-center gap-2.5 text-sm leading-5">
-                <input type="checkbox" name="amenities" value="dishwasher" class="peer sr-only">
-                <span class="flex h-4 w-4 shrink-0 items-center justify-center rounded border border-[#D9DEE8] bg-white text-white peer-checked:border-[#003D9B] peer-checked:bg-[#003D9B] peer-focus-visible:ring-2 peer-focus-visible:ring-[#003D9B]/30 [&>svg]:opacity-0 peer-checked:[&>svg]:opacity-100"><svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
-                Dishwasher
-              </label>
-              <label class="relative flex cursor-pointer items-center gap-2.5 text-sm leading-5">
-                <input type="checkbox" name="amenities" value="walk-in-closets" class="peer sr-only">
-                <span class="flex h-4 w-4 shrink-0 items-center justify-center rounded border border-[#D9DEE8] bg-white text-white peer-checked:border-[#003D9B] peer-checked:bg-[#003D9B] peer-focus-visible:ring-2 peer-focus-visible:ring-[#003D9B]/30 [&>svg]:opacity-0 peer-checked:[&>svg]:opacity-100"><svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
-                Walk-in Closets
-              </label>
-              <label class="relative flex cursor-pointer items-center gap-2.5 text-sm leading-5">
-                <input type="checkbox" name="amenities" value="garage-parking" class="peer sr-only">
-                <span class="flex h-4 w-4 shrink-0 items-center justify-center rounded border border-[#D9DEE8] bg-white text-white peer-checked:border-[#003D9B] peer-checked:bg-[#003D9B] peer-focus-visible:ring-2 peer-focus-visible:ring-[#003D9B]/30 [&>svg]:opacity-0 peer-checked:[&>svg]:opacity-100"><svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
-                Garage Parking
-              </label>
-              <label class="relative flex cursor-pointer items-center gap-2.5 text-sm leading-5">
-                <input type="checkbox" name="amenities" value="smart-home-tech" class="peer sr-only">
-                <span class="flex h-4 w-4 shrink-0 items-center justify-center rounded border border-[#D9DEE8] bg-white text-white peer-checked:border-[#003D9B] peer-checked:bg-[#003D9B] peer-focus-visible:ring-2 peer-focus-visible:ring-[#003D9B]/30 [&>svg]:opacity-0 peer-checked:[&>svg]:opacity-100"><svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
-                Smart Home Tech
-              </label>
-              <label class="relative flex cursor-pointer items-center gap-2.5 text-sm leading-5">
-                <input type="checkbox" name="amenities" value="swimming-pool" class="peer sr-only">
-                <span class="flex h-4 w-4 shrink-0 items-center justify-center rounded border border-[#D9DEE8] bg-white text-white peer-checked:border-[#003D9B] peer-checked:bg-[#003D9B] peer-focus-visible:ring-2 peer-focus-visible:ring-[#003D9B]/30 [&>svg]:opacity-0 peer-checked:[&>svg]:opacity-100"><svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
-                Swimming Pool
-              </label>
-            </div>
-          </fieldset>
-        </section>
+          <!-- ZIP -->
+          <div>
+            <label for="zipCode" class="mb-2 block text-sm font-semibold">
+              ZIP Code
+            </label>
 
-      </div>
+            <input id="zipCode" name="zipCode" type="text" placeholder="Enter ZIP code"
+              class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm outline-none focus:border-[#003d9b]" />
+          </div>
+        </div>
+      </section>
 
-      <!-- Bottom actions -->
-      <div class="mt-10 flex flex-col-reverse items-stretch gap-3 border-t border-[#D9DEE8] pt-6 sm:mt-12 sm:flex-row sm:items-center sm:justify-end">
-        <button type="button" class="cursor-pointer h-12 rounded-lg px-6 text-sm font-medium text-[#667085] transition-colors hover:text-[#202124]">Save as Draft</button>
-        <button type="submit" class="cursor-pointer inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-[#003D9B] px-7 text-sm font-semibold text-white transition-colors hover:bg-[#002F78] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#003D9B] focus-visible:ring-offset-2">
+      <!-- Amenities -->
+      <section class="mb-7 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-7">
+        <div class="mb-5">
+          <h2 class="text-lg font-bold">Amenities</h2>
+          <p class="mt-1 text-sm text-gray-500">
+            Select the available amenities.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4">
+          @for (amenity of ['Parking', 'Swimming Pool', 'Gym', 'Garden', 'Security', 'Elevator', 'Balcony', 'Air
+          Conditioning']; track amenity) {
+          <label class="flex cursor-pointer items-center gap-2 text-sm text-gray-700">
+            <input type="checkbox" [value]="amenity"
+              class="h-4 w-4 rounded border-gray-300 text-[#003d9b] focus:ring-[#003d9b]" />
+            {{ amenity }}
+          </label>
+          }
+        </div>
+      </section>
+
+      <!-- Actions -->
+      <div class="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+
+        <button type="button"
+          class="rounded-xl border border-gray-300 bg-white px-6 py-3 text-sm font-semibold text-gray-700 transition hover:bg-gray-50">
+          Save as Draft
+        </button>
+
+        <button type="submit" [disabled]="isLoading() || !propertyForm.valid"
+          class="flex items-center justify-center gap-2 rounded-xl bg-[#003d9b] px-7 py-3 text-sm font-semibold text-white transition hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-60">
+          @if (isLoading()) {
+          <svg class="h-5 w-5 animate-spin" viewBox="0 0 24 24" fill="none">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" />
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+          </svg>
+          Publishing...
+          } @else {
           Publish Property
-          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          }
         </button>
       </div>
-    </form>
 
+    </form>
   </div>
 </div>
