@@ -1,12 +1,24 @@
 import { Routes } from '@angular/router';
 
+// Guards
 import { guestGuard } from './core/auth/guard/guest-guard';
 import { authGuard } from './core/auth/guard/auth-guard-guard';
 
+// Layouts
 import { AuthLayoutComponent } from './layouts/layouts-components/auth-layout/auth-layout.component';
 import { MainLayoutComponent } from './layouts/layouts-components/main-layout/main-layout.component';
 
 export const routes: Routes = [
+  // ==========================================
+  // DEFAULT ROUTE
+  // ==========================================
+
+  {
+    path: '',
+    pathMatch: 'full',
+    redirectTo: 'home',
+  },
+
   // ==========================================
   // AUTH ROUTES
   // ==========================================
@@ -53,7 +65,11 @@ export const routes: Routes = [
   {
     path: 'admin',
 
-    // canActivate: [authGuard, adminGuard],
+    canActivate: [authGuard],
+    canActivateChild: [authGuard],
+
+    loadComponent: () =>
+      import('./features/admin-layout/admin-layout.component').then((m) => m.AdminLayoutComponent),
 
     children: [
       {
@@ -109,23 +125,17 @@ export const routes: Routes = [
   },
 
   // ==========================================
-  // MAIN ROUTES
+  // MAIN LAYOUT
   // ==========================================
 
   {
     path: '',
     component: MainLayoutComponent,
 
-    // Protect all main routes
-    canActivate: [authGuard],
-
     children: [
-      // Home
-      {
-        path: '',
-        pathMatch: 'full',
-        redirectTo: 'home',
-      },
+      // --------------------------------------
+      // PUBLIC ROUTES
+      // --------------------------------------
 
       {
         path: 'home',
@@ -133,7 +143,6 @@ export const routes: Routes = [
         loadComponent: () => import('./features/home/home.component').then((m) => m.HomeComponent),
       },
 
-      // Search
       {
         path: 'search',
         title: 'Search Properties',
@@ -141,7 +150,6 @@ export const routes: Routes = [
           import('./features/search/search.component').then((m) => m.SearchComponent),
       },
 
-      // Property Details
       {
         path: 'property/:id',
         title: 'Property Details',
@@ -151,77 +159,6 @@ export const routes: Routes = [
           ),
       },
 
-      // Favorites
-      {
-        path: 'favorites',
-        title: 'My Favorites',
-        loadComponent: () =>
-          import('./features/favorites/favorites.component').then((m) => m.FavoritesComponent),
-      },
-
-      // Messages
-      {
-        path: 'messages',
-        title: 'Messages',
-        loadComponent: () =>
-          import('./features/messages/messages.component').then((m) => m.MessagesComponent),
-      },
-
-      // Settings
-      {
-        path: 'settings',
-        title: 'Settings',
-        loadComponent: () =>
-          import('./features/settings/settings.component').then((m) => m.SettingsComponent),
-
-        children: [
-          {
-            path: '',
-            pathMatch: 'full',
-            redirectTo: 'profile',
-          },
-
-          {
-            path: 'profile',
-            title: 'My Profile',
-            loadComponent: () =>
-              import('./features/profile/profile.component').then((m) => m.ProfileComponent),
-          },
-
-          {
-            path: 'listings',
-            title: 'My Listings',
-            loadComponent: () =>
-              import('./features/listings/listings.component').then((m) => m.ListingsComponent),
-          },
-
-          {
-            path: 'saved',
-            title: 'Saved Properties',
-            loadComponent: () =>
-              import('./features/saved/saved.component').then((m) => m.SavedComponent),
-          },
-
-          {
-            path: 'payments',
-            title: 'Payments',
-            loadComponent: () =>
-              import('./features/payment/payment.component').then((m) => m.PaymentComponent),
-          },
-        ],
-      },
-
-      // Create Property
-      {
-        path: 'create-property',
-        title: 'Create Property',
-        loadComponent: () =>
-          import('./features/create-property/create-property.component').then(
-            (m) => m.CreatePropertyComponent,
-          ),
-      },
-
-      // AI Assistant
       {
         path: 'ai-assistant',
         title: 'AI Property Assistant',
@@ -231,7 +168,93 @@ export const routes: Routes = [
           ),
       },
 
-      // Not Found
+      // --------------------------------------
+      // PROTECTED USER ROUTES
+      // --------------------------------------
+
+      {
+        path: '',
+
+        canActivateChild: [authGuard],
+
+        children: [
+          {
+            path: 'favorites',
+            title: 'My Favorites',
+            loadComponent: () =>
+              import('./features/favorites/favorites.component').then((m) => m.FavoritesComponent),
+          },
+
+          {
+            path: 'messages',
+            title: 'Messages',
+            loadComponent: () =>
+              import('./features/messages/messages.component').then((m) => m.MessagesComponent),
+          },
+
+          {
+            path: 'create-property',
+            title: 'Create Property',
+            loadComponent: () =>
+              import('./features/create-property/create-property.component').then(
+                (m) => m.CreatePropertyComponent,
+              ),
+          },
+
+          // ----------------------------------
+          // SETTINGS
+          // ----------------------------------
+
+          {
+            path: 'settings',
+            title: 'Settings',
+
+            loadComponent: () =>
+              import('./features/settings/settings.component').then((m) => m.SettingsComponent),
+
+            children: [
+              {
+                path: '',
+                pathMatch: 'full',
+                redirectTo: 'profile',
+              },
+
+              {
+                path: 'profile',
+                title: 'My Profile',
+                loadComponent: () =>
+                  import('./features/profile/profile.component').then((m) => m.ProfileComponent),
+              },
+
+              {
+                path: 'listings',
+                title: 'My Listings',
+                loadComponent: () =>
+                  import('./features/listings/listings.component').then((m) => m.ListingsComponent),
+              },
+
+              {
+                path: 'saved',
+                title: 'Saved Properties',
+                loadComponent: () =>
+                  import('./features/saved/saved.component').then((m) => m.SavedComponent),
+              },
+
+              {
+                path: 'payments',
+                title: 'Payments',
+                loadComponent: () =>
+                  import('./features/payment/payment.component').then((m) => m.PaymentComponent),
+              },
+            ],
+          },
+        ],
+      },
+
+      // --------------------------------------
+      // NOT FOUND
+      // --------------------------------------
+
       {
         path: 'not-found',
         title: 'Page Not Found',
@@ -247,6 +270,6 @@ export const routes: Routes = [
 
   {
     path: '**',
-    redirectTo: 'not-found',
+    redirectTo: '/not-found',
   },
 ];
