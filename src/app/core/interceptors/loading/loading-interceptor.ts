@@ -4,6 +4,10 @@ import { NgxSpinnerService } from 'ngx-spinner';
 import { finalize } from 'rxjs';
 
 export const loadingInterceptor: HttpInterceptorFn = (req, next) => {
+  if (req.url.includes('/Notifications/unread-count')) {
+    return next(req);
+  }
+
   const ngxSpinnerService = inject(NgxSpinnerService);
 
   ngxSpinnerService.show();
