@@ -167,6 +167,32 @@
             }
           </div>
 
+          <!-- Account Type -->
+          <div>
+            <p class="mb-2 text-sm font-medium text-gray-700">I am a</p>
+
+            <div class="grid grid-cols-2 gap-3">
+              @for (option of roles; track option) {
+                <label
+                  class="flex cursor-pointer items-center gap-2 rounded-xl border px-4 py-3 text-sm font-medium transition"
+                  [class.border-blue-600]="role.value === option"
+                  [class.bg-blue-50]="role.value === option"
+                  [class.text-blue-700]="role.value === option"
+                  [class.border-gray-200]="role.value !== option"
+                  [class.text-gray-600]="role.value !== option"
+                >
+                  <input
+                    type="checkbox"
+                    class="h-4 w-4 cursor-pointer rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                    [checked]="role.value === option"
+                    (change)="selectRole(option)"
+                  />
+                  {{ option }}
+                </label>
+              }
+            </div>
+          </div>
+
           <!-- Create Account -->
           <app-app-button type="submit">
             Create Account

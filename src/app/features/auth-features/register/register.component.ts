@@ -94,7 +94,9 @@ export class RegisterComponent {
       [
         Validators.required
       ]
-    ]
+    ],
+
+    role: ['Buyer' as 'Buyer' | 'Owner', [Validators.required]]
   },
   {
     validators: passwordMatchValidator
@@ -133,7 +135,8 @@ const {
   email,
   phoneNumber,
   password,
-  confirmPassword
+  confirmPassword,
+  role
 } = this.registerForm.getRawValue();
 
 const registerData: RegisterRequest = {
@@ -141,7 +144,8 @@ const registerData: RegisterRequest = {
   email,
   phoneNumber,
   password,
-  confirmPassword
+  confirmPassword,
+  role
 };
 
   // 4. Send API Request
@@ -204,6 +208,17 @@ const registerData: RegisterRequest = {
 },
 });
 }
+  // Account type (checkbox UI, one choice only)
+  readonly roles: ('Buyer' | 'Owner')[] = ['Buyer', 'Owner'];
+
+  selectRole(value: 'Buyer' | 'Owner'): void {
+    this.registerForm.controls.role.setValue(value);
+  }
+
+  get role() {
+    return this.registerForm.controls.role;
+  }
+
   // Form Controls Getters
 
   get fullName() {
