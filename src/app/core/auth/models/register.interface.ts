@@ -14,4 +14,5 @@ export interface RegisterRequest {
   phoneNumber: string;
   password: string;
   confirmPassword: string;
+  role: 'Buyer' | 'Owner';
 }

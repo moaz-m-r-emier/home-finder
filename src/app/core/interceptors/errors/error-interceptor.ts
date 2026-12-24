@@ -1,14 +1,33 @@
 import { HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
 
-import { inject } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { inject, PLATFORM_ID } from '@angular/core';
+import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { catchError, throwError } from 'rxjs';
 
 export const errorInterceptor: HttpInterceptorFn = (req, next) => {
   const toastrService = inject(ToastrService);
+  const router = inject(Router);
+  const platformId = inject(PLATFORM_ID);
 
   return next(req).pipe(
     catchError((err: HttpErrorResponse) => {
+      // Session expired: clear the token and go to login
+      if (err.status === 401 && !req.url.includes('/api/Auth/')) {
+        if (isPlatformBrowser(platformId)) {
+          const hadToken = !!localStorage.getItem('token');
+          localStorage.removeItem('token');
+          localStorage.removeItem('user');
+
+          if (hadToken) {
+            toastrService.warning('Your session has expired. Please log in again.', 'Home Finder');
+          }
+          router.navigate(['/login'], { queryParams: { returnUrl: router.url } });
+        }
+        return throwError(() => err);
+      }
+
       let errorMessage = 'Something went wrong. Please try again.';
 
       const errorBody = err.error;

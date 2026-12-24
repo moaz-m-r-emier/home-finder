@@ -191,6 +191,15 @@ export const routes: Routes = [
           },
 
           {
+            path: 'notifications',
+            title: 'Notifications',
+            loadComponent: () =>
+              import('./features/notifications/notifications.component').then(
+                (m) => m.NotificationsComponent,
+              ),
+          },
+
+          {
             path: 'create-property',
             title: 'Create Property',
             loadComponent: () =>

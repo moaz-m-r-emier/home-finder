@@ -1,0 +1,114 @@
+<div class="bg-[#F8F9FA] text-[#202124]">
+  <div class="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-10">
+
+    <!-- Header -->
+    <header class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div class="flex items-start gap-4">
+        <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#003D9B]/10 text-[#003D9B]">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+            <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+          </svg>
+        </span>
+
+        <div>
+          <h1 class="text-2xl font-bold leading-8 tracking-tight sm:text-3xl sm:leading-9">Notifications</h1>
+          <p class="mt-1 text-sm text-[#667085] sm:text-base">
+            Stay up to date with your properties and messages.
+          </p>
+        </div>
+      </div>
+
+      <button type="button" (click)="markAllAsRead()" [disabled]="!unreadCount()"
+        class="inline-flex w-fit items-center gap-2 rounded-full border border-[#D9DEE8] bg-white px-4 py-2 text-sm font-semibold text-[#003D9B] transition hover:bg-[#003D9B]/5 disabled:cursor-not-allowed disabled:opacity-50">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 7 17l-5-5" />
+          <path d="m22 10-7.5 7.5L13 16" />
+        </svg>
+        Mark all as read
+      </button>
+    </header>
+
+    <!-- Tabs -->
+    <div class="mt-8 inline-flex rounded-xl border border-[#D9DEE8] bg-white p-1">
+      <button type="button" (click)="filter.set('all')"
+        class="rounded-lg px-4 py-1.5 text-sm font-semibold transition"
+        [class.bg-[#003D9B]]="filter() === 'all'" [class.text-white]="filter() === 'all'"
+        [class.text-[#667085]]="filter() !== 'all'">
+        All
+      </button>
+      <button type="button" (click)="filter.set('unread')"
+        class="rounded-lg px-4 py-1.5 text-sm font-semibold transition"
+        [class.bg-[#003D9B]]="filter() === 'unread'" [class.text-white]="filter() === 'unread'"
+        [class.text-[#667085]]="filter() !== 'unread'">
+        Unread
+        @if (unreadCount()) {
+        <span class="ml-1 rounded-full bg-red-500 px-1.5 py-0.5 text-[10px] font-bold text-white">{{ unreadCount() }}</span>
+        }
+      </button>
+    </div>
+
+    <!-- Error -->
+    @if (errorMessage()) {
+    <div class="mt-6 flex items-center justify-between rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+      {{ errorMessage() }}
+      <button type="button" (click)="load()" class="font-semibold underline">Retry</button>
+    </div>
+    }
+
+    <!-- List -->
+    <ul class="mt-6 flex flex-col gap-3">
+      @for (item of visibleNotifications(); track item.id) {
+      <li>
+        <button type="button" (click)="markAsRead(item)"
+          class="flex w-full items-start gap-4 rounded-xl border bg-white p-4 text-left transition hover:shadow-sm"
+          [class.border-[#003D9B]/30]="!item.isRead" [class.border-[#D9DEE8]]="item.isRead">
+
+          <span class="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
+            [class.bg-[#003D9B]/10]="!item.isRead" [class.text-[#003D9B]]="!item.isRead"
+            [class.bg-gray-100]="item.isRead" [class.text-gray-400]="item.isRead">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+              <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+            </svg>
+          </span>
+
+          <div class="min-w-0 flex-1">
+            @if (item.title) {
+            <p class="text-sm leading-5" [class.font-bold]="!item.isRead" [class.font-semibold]="item.isRead">
+              {{ item.title }}
+            </p>
+            }
+            <p class="text-sm leading-5 text-[#667085]">{{ item.message }}</p>
+            <p class="mt-1 text-xs text-[#98A2B3]">{{ timeAgo(item.createdAt) }}</p>
+          </div>
+
+          @if (!item.isRead) {
+          <span class="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-[#003D9B]" aria-label="Unread"></span>
+          }
+        </button>
+      </li>
+      }
+    </ul>
+
+    <!-- Empty -->
+    @if (!isLoading() && !errorMessage() && !visibleNotifications().length) {
+    <div class="mt-10 flex flex-col items-center rounded-xl border border-dashed border-[#D9DEE8] bg-white px-6 py-14 text-center">
+      <span class="flex h-14 w-14 items-center justify-center rounded-full bg-[#003D9B]/10 text-[#003D9B]">
+        <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+          <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+        </svg>
+      </span>
+      <h2 class="mt-4 text-lg font-semibold">
+        {{ filter() === 'unread' ? "You're all caught up" : 'No notifications yet' }}
+      </h2>
+      <p class="mt-1 text-sm text-[#667085]">New notifications will appear here.</p>
+    </div>
+    }
+  </div>
+</div>

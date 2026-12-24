@@ -3,7 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 
 import { FeaturedPropertiesComponent } from './featured-properties/featured-properties.component';
-import { AiAssistantComponent } from '../ai-assistant/ai-assistant.component';
+import { STARTER_QUESTIONS } from '../ai-assistant/ai-assistant.data';
 import { PropertySearchParams } from './property';
 import { MyHomeFeatureService } from '../../core/services/home/my-home-feature.service';
 
@@ -24,6 +24,15 @@ export class HomeComponent {
 
   minPrice: number | null = null;
   maxPrice: number | null = null;
+
+  // AI Assistant teaser
+  aiSuggestions = STARTER_QUESTIONS;
+  aiQuery = '';
+
+  askAi(question?: string): void {
+    const q = (question ?? this.aiQuery).trim();
+    this.router.navigate(['/ai-assistant'], { queryParams: q ? { q } : {} });
+  }
 
   // Search Properties
   searchProperties(): void {

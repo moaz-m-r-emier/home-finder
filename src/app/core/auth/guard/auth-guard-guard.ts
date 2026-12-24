@@ -1,6 +1,7 @@
 import { inject, PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { CanActivateFn, Router } from '@angular/router';
+import { isTokenExpired } from '../token.util';
 
 export const authGuard: CanActivateFn = (route, state) => {
   const router = inject(Router);
@@ -12,9 +13,12 @@ export const authGuard: CanActivateFn = (route, state) => {
 
   const token = localStorage.getItem('token');
 
-  if (token) {
+  if (token && !isTokenExpired(token)) {
     return true;
   }
+
+  localStorage.removeItem('token');
+  localStorage.removeItem('user');
 
   return router.createUrlTree(['/login'], {
     queryParams: {
