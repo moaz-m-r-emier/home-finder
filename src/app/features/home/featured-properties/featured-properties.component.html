@@ -13,10 +13,7 @@
         </p>
       </div>
 
-      <a routerLink="/properties"
-        class="shrink-0 whitespace-nowrap text-xs font-semibold text-blue-700 transition hover:text-blue-900 sm:text-sm">
-        View All →
-      </a>
+
     </div>
 
     <!-- LOADING -->
@@ -59,10 +56,13 @@
             class="h-52 w-full object-cover sm:h-56 lg:h-60" />
 
           <!-- FAVORITE ICON -->
-          <button type="button"
-            class="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-white shadow-sm"
-            aria-label="Add to favorites">
-            <svg class="h-4 w-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <button type="button" (click)="toggleFavorite($event, property.id)"
+            [disabled]="favoriteLoadingIds().includes(property.id)"
+            [attr.aria-label]="isSaved(property.id) ? 'Remove from favorites' : 'Add to favorites'"
+            class="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white shadow-sm transition hover:scale-110 disabled:cursor-wait disabled:opacity-60">
+            <svg class="h-5 w-5 transition-colors" [class.text-red-500]="isSaved(property.id)"
+              [class.text-gray-400]="!isSaved(property.id)" [attr.fill]="isSaved(property.id) ? 'currentColor' : 'none'"
+              stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
                 d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" />
             </svg>

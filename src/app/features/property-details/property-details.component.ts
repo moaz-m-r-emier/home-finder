@@ -1,11 +1,14 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { finalize } from 'rxjs';
 
 import { PropertyDetailsService } from '../../core/services/property-details/property-details.service';
+import { SavedService } from '../../core/services/saved/saved.service';
+
 import { Property } from './property-details';
+
 @Component({
   selector: 'app-property-details',
   standalone: true,
@@ -14,12 +17,26 @@ import { Property } from './property-details';
 })
 export class PropertyDetailsComponent {
   private readonly route = inject(ActivatedRoute);
+  private readonly destroyRef = inject(DestroyRef);
+
   private readonly propertyDetailsService = inject(PropertyDetailsService);
+  private readonly savedService = inject(SavedService);
 
   property = signal<Property | null>(null);
 
   isLoading = signal(true);
   errorMessage = signal('');
+
+  // Favorite states
+  savedIds = signal<number[]>([]);
+  favoriteLoading = signal(false);
+  favoriteError = signal('');
+
+  isSaved = computed(() => {
+    const propertyId = this.property()?.id;
+
+    return propertyId !== undefined && this.savedIds().includes(propertyId);
+  });
 
   formattedPrice = computed(() => {
     const price = this.property()?.price;
@@ -34,7 +51,9 @@ export class PropertyDetailsComponent {
   });
 
   constructor() {
-    this.route.paramMap.pipe(takeUntilDestroyed()).subscribe((params) => {
+    this.getSavedProperties();
+
+    this.route.paramMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((params) => {
       const id = Number(params.get('id'));
 
       if (!Number.isInteger(id) || id <= 0) {
@@ -48,6 +67,57 @@ export class PropertyDetailsComponent {
     });
   }
 
+  // Get saved properties
+  getSavedProperties(): void {
+    this.savedService
+      .getSaved()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (response) => {
+          this.savedIds.set(response.map((item) => item.property.id));
+        },
+        error: (error) => {
+          console.error('Get Favorites Error:', error);
+        },
+      });
+  }
+
+  // Add or remove favorite
+  toggleFavorite(event: Event, propertyId: number): void {
+    event.preventDefault();
+    event.stopPropagation();
+
+    if (this.favoriteLoading()) return;
+
+    const wasSaved = this.isSaved();
+
+    this.favoriteError.set('');
+    this.favoriteLoading.set(true);
+
+    const request = wasSaved
+      ? this.savedService.removeFromSaved(propertyId)
+      : this.savedService.addToSaved(propertyId);
+
+    request
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        finalize(() => this.favoriteLoading.set(false)),
+      )
+      .subscribe({
+        next: () => {
+          this.savedIds.update((ids) =>
+            wasSaved ? ids.filter((id) => id !== propertyId) : [...ids, propertyId],
+          );
+        },
+        error: (error) => {
+          console.error('Favorite API Error:', error);
+
+          this.favoriteError.set('Could not update favorites. Please try again.');
+        },
+      });
+  }
+
+  // Get property details
   getPropertyDetails(id: number): void {
     this.isLoading.set(true);
     this.errorMessage.set('');
@@ -55,14 +125,13 @@ export class PropertyDetailsComponent {
     this.propertyDetailsService
       .getPropertyById(id)
       .pipe(
-        takeUntilDestroyed(),
+        takeUntilDestroyed(this.destroyRef),
         finalize(() => this.isLoading.set(false)),
       )
       .subscribe({
         next: (response) => {
           this.property.set(response);
         },
-
         error: (error) => {
           console.error('Property Details API Error:', error);
 
