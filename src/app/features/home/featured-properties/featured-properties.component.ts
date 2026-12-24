@@ -4,16 +4,21 @@ import { RouterLink } from '@angular/router';
 
 import { Property } from '../property';
 import { MyHomeFeatureService } from '../../../core/services/home/my-home-feature.service';
+import { finalize } from 'rxjs';
+import { MessagesService } from '../../../core/services/messages/messages.service';
+import { SendMessageRequest, SendMessageResponse } from '../../../core/models/messages/messages.interface';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-featured-properties',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule, RouterLink, FormsModule,ReactiveFormsModule],
   templateUrl: './featured-properties.component.html',
   styleUrl: './featured-properties.component.css',
 })
 export class FeaturedPropertiesComponent implements OnInit {
   private readonly myHomeFeatureService = inject(MyHomeFeatureService);
+  private messageService = inject(MessagesService);
 
   // Properties
   properties = signal<Property[]>([]);
@@ -48,4 +53,104 @@ export class FeaturedPropertiesComponent implements OnInit {
       },
     });
   }
+  // Modal State
+isMessageModalOpen = signal(false);
+
+// Selected Property
+selectedProperty = signal<any | null>(null);
+
+// Message Content
+messageContent = signal('');
+
+// Loading State
+isSendingMessage = signal(false);
+
+// Error State
+messageError = signal('');
+
+// Success State
+messageSuccess = signal('');
+
+
+// Open Modal
+openMessageModal(property: any): void {
+
+  this.selectedProperty.set(property);
+
+  this.messageContent.set('');
+
+  this.messageError.set('');
+
+  this.messageSuccess.set('');
+
+  this.isMessageModalOpen.set(true);
+
+}
+
+
+// Close Modal
+closeMessageModal(): void {
+
+  if (this.isSendingMessage()) {
+    return;
+  }
+
+  this.isMessageModalOpen.set(false);
+
+  this.selectedProperty.set(null);
+
+  this.messageContent.set('');
+
+  this.messageError.set('');
+
+  this.messageSuccess.set('');
+
+}
+
+
+// Send Message
+sendMessage(): void {
+
+  const property = this.selectedProperty();
+
+  const content = this.messageContent().trim();
+
+  if (!property || !content || this.isSendingMessage()) {
+    return;
+  }
+
+  const payload: SendMessageRequest = {
+    propertyId: property.id,
+    receiverId: property.ownerId,
+    content
+  };
+
+  this.isSendingMessage.set(true);
+  this.messageError.set('');
+  this.messageSuccess.set('');
+
+  this.messageService.sendMessage(payload)
+    .pipe(
+      finalize(() => {
+        this.isSendingMessage.set(false);
+      })
+    )
+  .subscribe({
+ next: (response: SendMessageResponse) => {
+  this.messageSuccess.set(response.message);
+  this.messageContent.set('');
+
+  this.isSendingMessage.set(false);
+  this.closeMessageModal();
+},
+  error: (error) => {
+    console.error('Send Message Error:', error);
+    this.messageError.set(
+      error?.error?.message ||
+      'Failed to send your message. Please try again.'
+    );
+  }
+});
+
+}
 }
