@@ -39,6 +39,27 @@
 
         </div>
 
+        <!-- RIGHT SIDE: NOTIFICATIONS + PROFILE + MOBILE MENU -->
+        <div class="flex items-center gap-3">
+
+        <!-- NOTIFICATIONS BELL -->
+        @if (isLoggedIn()) {
+        <a routerLink="/notifications" routerLinkActive="text-blue-700" aria-label="Notifications"
+            class="relative rounded-full p-2 text-gray-600 transition hover:bg-gray-100 hover:text-blue-700">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+                <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+            </svg>
+            @if (unreadCount() > 0) {
+            <span
+                class="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold leading-none text-white">
+                {{ unreadCount() > 99 ? '99+' : unreadCount() }}
+            </span>
+            }
+        </a>
+        }
+
         <!-- DESKTOP PROFILE -->
         <a routerLink="/settings/profile" routerLinkActive="text-blue-700"
             class="hidden items-center gap-2 text-xs font-semibold text-gray-700 transition hover:text-blue-700 sm:flex">
@@ -70,6 +91,8 @@
             }
 
         </button>
+
+        </div>
 
     </div>
 
