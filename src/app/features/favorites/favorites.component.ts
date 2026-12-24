@@ -3,11 +3,12 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 
 import { SavedService } from '../../core/services/saved/saved.service';
 import { Saved } from '../saved/saved';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-favorites',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, RouterLink],
   templateUrl: './favorites.component.html',
   styleUrl: './favorites.component.css',
 })

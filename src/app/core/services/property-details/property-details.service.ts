@@ -11,9 +11,9 @@ import { Property } from '../../../features/property-details/property-details';
 export class PropertyDetailsService {
   private readonly http = inject(HttpClient);
 
-  private readonly apiUrl = environment.base_url;
+  private readonly apiUrl = `${environment.base_url}/api/Properties`;
 
   getPropertyById(id: number): Observable<Property> {
-    return this.http.get<Property>(`${this.apiUrl}/api/Properties/${id}`);
+    return this.http.get<Property>(`${this.apiUrl}/${id}`);
   }
 }
