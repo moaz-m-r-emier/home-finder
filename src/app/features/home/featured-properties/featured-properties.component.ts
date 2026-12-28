@@ -148,7 +148,9 @@ sendMessage(): void {
     )
   .subscribe({
  next: (response: SendMessageResponse) => {
-  this.messageSuccess.set(response.message);
+  this.messageSuccess.set(
+  response.message ?? 'Message sent successfully'
+);
   this.messageContent.set('');
 
   this.isSendingMessage.set(false);
