@@ -1,3 +1,10 @@
+export interface PropertyImage {
+  id: number;
+  imageUrl: string;
+  propertyId: number;
+  createdAt: string;
+}
+
 export interface Property {
   id: number;
   title: string;
@@ -13,6 +20,8 @@ export interface Property {
   isAvailable: boolean;
   createdAt: string;
   ownerId: number;
+
+  images: PropertyImage[];
 
   owner?: {
     id: number;
