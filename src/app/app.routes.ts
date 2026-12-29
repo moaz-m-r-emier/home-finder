@@ -7,6 +7,7 @@ import { authGuard } from './core/auth/guard/auth-guard-guard';
 // Layouts
 import { AuthLayoutComponent } from './layouts/layouts-components/auth-layout/auth-layout.component';
 import { MainLayoutComponent } from './layouts/layouts-components/main-layout/main-layout.component';
+import { buyerGuard } from './core/auth/guard/buyer-guard';
 
 export const routes: Routes = [
   // ==========================================
@@ -176,6 +177,15 @@ export const routes: Routes = [
         canActivateChild: [authGuard],
 
         children: [
+          {
+            path: 'my-bookings',
+            title: 'My Bookings',
+            canActivate: [buyerGuard],
+            loadComponent: () =>
+              import('./features/my-bookings/my-bookings.component').then(
+                (m) => m.MyBookingsComponent,
+              ),
+          },
           {
             path: 'favorites',
             title: 'My Favorites',

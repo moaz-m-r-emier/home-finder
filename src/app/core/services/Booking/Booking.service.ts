@@ -3,6 +3,7 @@ import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { environment } from '../../../../environments/environment';
+import { Booking } from '../../models/myBooking/my-bookings.interface';
 
 export interface CreateBooking {
   propertyId: number;
@@ -20,5 +21,9 @@ export class BookingService {
 
   createBooking(data: CreateBooking): Observable<unknown> {
     return this.http.post<unknown>(this.baseUrl, data);
+  }
+
+  getMyBookings(): Observable<Booking[]> {
+    return this.http.get<Booking[]>(`${this.baseUrl}/my`);
   }
 }
