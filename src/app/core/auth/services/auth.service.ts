@@ -11,10 +11,7 @@ export class AuthService {
   private readonly httpClient = inject(HttpClient);
 
   register(data: RegisterRequest): Observable<RegisterResponse> {
-    return this.httpClient.post<RegisterResponse>(`${environment.base_url}/api/Auth/register`, {
-      ...data,
-      role: 'Buyer',
-    });
+    return this.httpClient.post<RegisterResponse>(`${environment.base_url}/api/Auth/register`, data);
   }
 
   login(data: LoginRequest): Observable<LoginResponse> {

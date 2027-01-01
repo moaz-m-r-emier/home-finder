@@ -13,10 +13,15 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
 
   return next(req).pipe(
     catchError((err: HttpErrorResponse) => {
-      // Session expired: clear the token and go to login
-      if (err.status === 401 && !req.url.includes('/api/Auth/')) {
+      // Session expired: clear the token and go to login.
+      // The server is the source of truth (no client-side exp check, which breaks
+      // with clock / timezone differences). Notification polling is ignored.
+      const token = isPlatformBrowser(platformId) ? localStorage.getItem('token') : null;
+
+      if (err.status === 401 && !req.url.includes('/api/Auth/') && token &&
+        !req.url.includes('/api/Notifications')) {
         if (isPlatformBrowser(platformId)) {
-          const hadToken = !!localStorage.getItem('token');
+          const hadToken = !!token;
           localStorage.removeItem('token');
           localStorage.removeItem('user');
 

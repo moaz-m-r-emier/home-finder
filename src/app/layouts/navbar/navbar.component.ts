@@ -2,6 +2,7 @@ import { isPlatformBrowser } from '@angular/common';
 import { Component, inject, OnInit, PLATFORM_ID, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 
+import { getCurrentRole } from '../../core/auth/role.util';
 import { NotificationsService } from '../../core/services/notifications/notifications.service';
 
 @Component({
@@ -18,6 +19,7 @@ export class NavbarComponent implements OnInit {
   isMenuOpen = signal(false);
   isLoggedIn = signal(false);
   isBuyer = signal(false);
+  isAdmin = signal(false);
 
   unreadCount = this.notificationsService.unreadCount;
 
@@ -28,7 +30,7 @@ export class NavbarComponent implements OnInit {
 
     if (token) {
       this.isLoggedIn.set(true);
-      this.checkUserRole(token);
+      this.checkUserRole();
 
       this.notificationsService.getUnreadCount().subscribe({
         error: () => {},
@@ -36,35 +38,11 @@ export class NavbarComponent implements OnInit {
     }
   }
 
- private checkUserRole(token: string): void {
-  try {
-    const payload = token.split('.')[1];
-
-    if (!payload) return;
-
-    const decodedPayload = JSON.parse(
-      atob(payload.replace(/-/g, '+').replace(/_/g, '/')),
-    );
-
-    const role =
-      decodedPayload.role ||
-      decodedPayload.roles ||
-      decodedPayload[
-        'http://schemas.microsoft.com/ws/2008/06/identity/claims/role'
-      ];
-
-    const normalizedRole = Array.isArray(role)
-      ? role.map((r: string) => r.toLowerCase())
-      : typeof role === 'string'
-        ? [role.toLowerCase()]
-        : [];
-
-    this.isBuyer.set(normalizedRole.includes('buyer'));
-
-  } catch {
-    this.isBuyer.set(false);
+  private checkUserRole(): void {
+    const role = getCurrentRole();
+    this.isBuyer.set(role === 'buyer');
+    this.isAdmin.set(role === 'admin');
   }
-}
 
   toggleMenu(): void {
     this.isMenuOpen.update((open) => !open);

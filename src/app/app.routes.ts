@@ -8,6 +8,7 @@ import { authGuard } from './core/auth/guard/auth-guard-guard';
 import { AuthLayoutComponent } from './layouts/layouts-components/auth-layout/auth-layout.component';
 import { MainLayoutComponent } from './layouts/layouts-components/main-layout/main-layout.component';
 import { buyerGuard } from './core/auth/guard/buyer-guard';
+import { adminGuard, notBuyerGuard, userOnlyGuard } from './core/auth/guard/role-guards';
 
 export const routes: Routes = [
   // ==========================================
@@ -66,7 +67,7 @@ export const routes: Routes = [
   {
     path: 'admin',
 
-    canActivate: [authGuard],
+    canActivate: [authGuard, adminGuard],
     canActivateChild: [authGuard],
 
     loadComponent: () =>
@@ -90,7 +91,9 @@ export const routes: Routes = [
         path: 'listings',
         title: 'Manage Listings',
         loadComponent: () =>
-          import('./features/listings/listings.component').then((m) => m.ListingsComponent),
+          import('./features/admin-properties/admin-properties.component').then(
+            (m) => m.AdminPropertiesComponent,
+          ),
       },
 
       {
@@ -98,6 +101,15 @@ export const routes: Routes = [
         title: 'Manage Users',
         loadComponent: () =>
           import('./features/users/users.component').then((m) => m.UsersComponent),
+      },
+
+      {
+        path: 'bookings',
+        title: 'Manage Bookings',
+        loadComponent: () =>
+          import('./features/admin-bookings/admin-bookings.component').then(
+            (m) => m.AdminBookingsComponent,
+          ),
       },
 
       {
@@ -180,7 +192,7 @@ export const routes: Routes = [
           {
             path: 'my-bookings',
             title: 'My Bookings',
-            canActivate: [buyerGuard],
+            canActivate: [userOnlyGuard, buyerGuard],
             loadComponent: () =>
               import('./features/my-bookings/my-bookings.component').then(
                 (m) => m.MyBookingsComponent,
@@ -189,6 +201,7 @@ export const routes: Routes = [
           {
             path: 'favorites',
             title: 'My Favorites',
+            canActivate: [userOnlyGuard],
             loadComponent: () =>
               import('./features/favorites/favorites.component').then((m) => m.FavoritesComponent),
           },
@@ -196,6 +209,7 @@ export const routes: Routes = [
           {
             path: 'messages',
             title: 'Messages',
+            canActivate: [userOnlyGuard],
             loadComponent: () =>
               import('./features/messages/messages.component').then((m) => m.MessagesComponent),
           },
@@ -212,6 +226,7 @@ export const routes: Routes = [
           {
             path: 'create-property',
             title: 'Create Property',
+            canActivate: [userOnlyGuard],
             loadComponent: () =>
               import('./features/create-property/create-property.component').then(
                 (m) => m.CreatePropertyComponent,
@@ -246,6 +261,7 @@ export const routes: Routes = [
               {
                 path: 'listings',
                 title: 'My Listings',
+                canActivate: [userOnlyGuard, notBuyerGuard],
                 loadComponent: () =>
                   import('./features/listings/listings.component').then((m) => m.ListingsComponent),
               },
@@ -253,6 +269,7 @@ export const routes: Routes = [
               {
                 path: 'saved',
                 title: 'Saved Properties',
+                canActivate: [userOnlyGuard],
                 loadComponent: () =>
                   import('./features/saved/saved.component').then((m) => m.SavedComponent),
               },
@@ -260,6 +277,7 @@ export const routes: Routes = [
               {
                 path: 'payments',
                 title: 'Payments',
+                canActivate: [userOnlyGuard],
                 loadComponent: () =>
                   import('./features/payment/payment.component').then((m) => m.PaymentComponent),
               },
