@@ -9,6 +9,7 @@ import { AuthLayoutComponent } from './layouts/layouts-components/auth-layout/au
 import { MainLayoutComponent } from './layouts/layouts-components/main-layout/main-layout.component';
 import { buyerGuard } from './core/auth/guard/buyer-guard';
 import { adminGuard, notBuyerGuard, userOnlyGuard } from './core/auth/guard/role-guards';
+import { ownerGuard } from './core/auth/guard/owner-guard';
 
 export const routes: Routes = [
   // ==========================================
@@ -196,6 +197,15 @@ export const routes: Routes = [
             loadComponent: () =>
               import('./features/my-bookings/my-bookings.component').then(
                 (m) => m.MyBookingsComponent,
+              ),
+          },
+          {
+            path: 'booking-requests',
+            title: 'Booking Requests',
+            canActivate: [ownerGuard],
+            loadComponent: () =>
+              import('./features/owner-booking-requests/owner-booking-requests.component').then(
+                (m) => m.OwnerBookingRequestsComponent,
               ),
           },
           {
