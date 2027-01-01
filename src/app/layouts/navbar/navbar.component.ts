@@ -1,8 +1,9 @@
 import { isPlatformBrowser } from '@angular/common';
-import { Component, inject, OnInit, PLATFORM_ID, signal } from '@angular/core';
+import { Component, HostListener, inject, OnInit, PLATFORM_ID, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 
 import { NotificationsService } from '../../core/services/notifications/notifications.service';
+import { getRoleFromToken } from '../../core/auth/role.util';
 
 @Component({
   selector: 'app-navbar',
@@ -18,53 +19,33 @@ export class NavbarComponent implements OnInit {
   isMenuOpen = signal(false);
   isLoggedIn = signal(false);
   isBuyer = signal(false);
+  isOwner = signal(false);
 
   unreadCount = this.notificationsService.unreadCount;
 
   ngOnInit(): void {
     if (!isPlatformBrowser(this.platformId)) return;
 
-    const token = localStorage.getItem('token');
+    this.refreshAuthenticationState();
 
-    if (token) {
-      this.isLoggedIn.set(true);
-      this.checkUserRole(token);
-
+    if (this.isLoggedIn()) {
       this.notificationsService.getUnreadCount().subscribe({
         error: () => {},
       });
     }
   }
 
- private checkUserRole(token: string): void {
-  try {
-    const payload = token.split('.')[1];
+  @HostListener('window:storage')
+  @HostListener('window:focus')
+  refreshAuthenticationState(): void {
+    if (!isPlatformBrowser(this.platformId)) return;
 
-    if (!payload) return;
-
-    const decodedPayload = JSON.parse(
-      atob(payload.replace(/-/g, '+').replace(/_/g, '/')),
-    );
-
-    const role =
-      decodedPayload.role ||
-      decodedPayload.roles ||
-      decodedPayload[
-        'http://schemas.microsoft.com/ws/2008/06/identity/claims/role'
-      ];
-
-    const normalizedRole = Array.isArray(role)
-      ? role.map((r: string) => r.toLowerCase())
-      : typeof role === 'string'
-        ? [role.toLowerCase()]
-        : [];
-
-    this.isBuyer.set(normalizedRole.includes('buyer'));
-
-  } catch {
-    this.isBuyer.set(false);
+    const token = localStorage.getItem('token');
+    const role = getRoleFromToken(token);
+    this.isLoggedIn.set(!!token);
+    this.isBuyer.set(role === 'buyer');
+    this.isOwner.set(role === 'owner');
   }
-}
 
   toggleMenu(): void {
     this.isMenuOpen.update((open) => !open);

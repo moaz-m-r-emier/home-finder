@@ -45,7 +45,7 @@
       >
         Messages
       </a>
-      <!-- My Bookings - Buyer Only -->
+      <!-- Role-specific booking navigation is mutually exclusive. -->
       @if (isBuyer()) {
         <a
           routerLink="/my-bookings"
@@ -53,6 +53,15 @@
           class="text-xs font-medium text-gray-600 transition hover:text-blue-700"
         >
           My Bookings
+        </a>
+      }
+      @if (isOwner()) {
+        <a
+          routerLink="/booking-requests"
+          routerLinkActive="text-blue-700"
+          class="text-xs font-medium text-gray-600 transition hover:text-blue-700"
+        >
+          Booking Requests
         </a>
       }
     </div>
@@ -178,7 +187,7 @@
         >
           Messages
         </a>
-        <!-- My Bookings - Buyer Only -->
+        <!-- Role-specific booking navigation is mutually exclusive. -->
         @if (isBuyer()) {
           <a
             routerLink="/my-bookings"
@@ -187,6 +196,16 @@
             class="rounded-lg px-3 py-3 text-sm font-medium text-gray-600 transition hover:bg-gray-50 hover:text-blue-700"
           >
             My Bookings
+          </a>
+        }
+        @if (isOwner()) {
+          <a
+            routerLink="/booking-requests"
+            routerLinkActive="bg-blue-50 text-blue-700"
+            (click)="closeMenu()"
+            class="rounded-lg px-3 py-3 text-sm font-medium text-gray-600 transition hover:bg-gray-50 hover:text-blue-700"
+          >
+            Booking Requests
           </a>
         }
 
