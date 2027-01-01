@@ -1,0 +1,172 @@
+<main class="min-h-screen bg-slate-50">
+  <section class="mx-auto max-w-7xl px-4 py-9 sm:px-6 lg:px-8 lg:py-11">
+    <header class="mb-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <p class="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-blue-700">Owner Space</p>
+        <h1 class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Booking Requests</h1>
+        <p class="mt-2 max-w-2xl text-sm leading-6 text-slate-500 sm:text-base">
+          Review viewing requests for your properties and keep track of each appointment.
+        </p>
+      </div>
+      <div class="flex w-fit items-center gap-3 rounded-2xl border border-blue-100 bg-white px-4 py-3 shadow-sm">
+        <span class="grid h-10 w-10 place-items-center rounded-xl bg-blue-50 text-blue-700">
+          <i class="fa-regular fa-calendar-check text-lg" aria-hidden="true"></i>
+        </span>
+        <span>
+          <span class="block text-xs font-medium text-slate-500">Waiting for review</span>
+          <span class="block text-xl font-bold leading-6 text-slate-900">{{ pendingCount() }} <span class="text-sm font-semibold text-slate-500">requests</span></span>
+        </span>
+      </div>
+    </header>
+
+    <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <div class="flex flex-col gap-4 border-b border-slate-100 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">Requests for your properties</h2>
+          <p class="mt-1 text-sm text-slate-500">Accept or decline pending appointment requests.</p>
+        </div>
+        <div class="flex gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:pb-0" aria-label="Filter booking requests">
+          @for (filter of filters; track filter) {
+            <button
+              type="button"
+              (click)="setFilter(filter)"
+              [attr.aria-pressed]="activeFilter() === filter"
+              class="shrink-0 rounded-full px-4 py-2 text-xs font-semibold transition"
+              [ngClass]="activeFilter() === filter ? 'bg-blue-700 text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'"
+            >
+              {{ filter }}
+            </button>
+          }
+        </div>
+      </div>
+
+      @if (isLoading()) {
+        <div class="space-y-5 p-5 sm:p-6" aria-label="Loading booking requests" aria-busy="true">
+          @for (placeholder of [1, 2]; track placeholder) {
+            <div class="flex animate-pulse flex-col gap-5 lg:flex-row">
+              <div class="h-48 w-full shrink-0 rounded-xl bg-slate-200 lg:h-44 lg:w-64"></div>
+              <div class="flex-1 space-y-4 py-1">
+                <div class="h-4 w-28 rounded bg-slate-200"></div>
+                <div class="h-6 w-3/4 rounded bg-slate-200"></div>
+                <div class="h-4 w-1/2 rounded bg-slate-100"></div>
+                <div class="mt-8 h-16 rounded-xl bg-slate-100"></div>
+              </div>
+            </div>
+          }
+        </div>
+      } @else if (errorMessage()) {
+        <div class="px-6 py-16 text-center" role="alert">
+          <div class="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-red-50 text-red-600">
+            <i class="fa-solid fa-triangle-exclamation text-2xl" aria-hidden="true"></i>
+          </div>
+          <h3 class="mt-5 text-lg font-bold text-slate-900">Requests couldn’t be loaded</h3>
+          <p class="mt-2 text-sm text-slate-500">{{ errorMessage() }}</p>
+          <button type="button" (click)="retry()" class="mt-5 rounded-xl bg-blue-700 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-800">Try again</button>
+        </div>
+      } @else {
+        <div class="divide-y divide-slate-100">
+          @for (request of filteredRequests(); track request.id) {
+            <article class="p-5 transition hover:bg-slate-50/60 sm:p-6">
+              <div class="flex flex-col gap-5 lg:flex-row">
+                <div class="relative h-48 w-full shrink-0 overflow-hidden rounded-xl bg-gradient-to-br from-blue-100 to-slate-200 lg:h-44 lg:w-64">
+                  <img [src]="request.property.imageUrl" [alt]="request.property.title" class="h-full w-full object-cover transition duration-500 hover:scale-105" />
+                  <span class="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1 text-[10px] font-bold uppercase tracking-wide text-slate-700 shadow-sm">{{ request.property.listingType }}</span>
+                </div>
+
+                <div class="min-w-0 flex-1">
+                  <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                    <div class="min-w-0">
+                      <p class="text-xs font-semibold uppercase tracking-wider text-blue-700">Request #{{ request.id }}</p>
+                      <h3 class="mt-1 text-xl font-bold text-slate-900">{{ request.property.title }}</h3>
+                      <p class="mt-2 flex items-center gap-1.5 text-sm text-slate-500">
+                        <i class="fa-solid fa-location-dot w-4 shrink-0 text-center" aria-hidden="true"></i>
+                        {{ request.property.location }}
+                      </p>
+                    </div>
+                    <span class="inline-flex w-fit shrink-0 items-center gap-2 rounded-full px-3 py-1.5 text-xs font-bold"
+                      [ngClass]="{
+                        'bg-amber-50 text-amber-700': request.status === 'Pending',
+                        'bg-emerald-50 text-emerald-700': request.status === 'Confirmed',
+                        'bg-rose-50 text-rose-700': request.status === 'Rejected'
+                      }">
+                      <span class="h-1.5 w-1.5 rounded-full bg-current"></span>{{ request.status }}
+                    </span>
+                  </div>
+
+                  <div class="mt-5 grid grid-cols-1 gap-3 rounded-xl bg-slate-50 p-4 sm:grid-cols-3 sm:gap-4">
+                    <div class="flex min-w-0 items-center gap-3">
+                      @if (request.buyer.imageUrl) {
+                        <img [src]="request.buyer.imageUrl" [alt]="request.buyer.name" class="h-10 w-10 rounded-full object-cover" />
+                      } @else {
+                        <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-blue-100 text-xs font-bold text-blue-800">{{ request.buyer.initials }}</span>
+                      }
+                      <span class="min-w-0"><span class="block text-xs text-slate-400">Requested by</span><span class="mt-0.5 block truncate text-sm font-semibold text-slate-800">{{ request.buyer.name }}</span></span>
+                    </div>
+                    <div>
+                      <p class="text-xs text-slate-400">Requested appointment</p>
+                      <p class="mt-1 text-sm font-semibold text-slate-800">{{ request.appointmentDate | date:'mediumDate' }}</p>
+                      <p class="text-xs text-slate-500">{{ request.appointmentTime }}</p>
+                    </div>
+                    <div>
+                      <p class="text-xs text-slate-400">Request received</p>
+                      <p class="mt-1 text-sm font-semibold text-slate-800">{{ request.bookingDate | date:'mediumDate' }}</p>
+                      <p class="text-xs text-slate-500">{{ request.bookingDate | date:'shortTime' }}</p>
+                    </div>
+                  </div>
+
+                  <div class="mt-5 flex flex-col gap-3 border-t border-slate-100 pt-4 sm:flex-row sm:items-center sm:justify-between">
+                    <p class="text-xs text-slate-400">Appointment time is part of this temporary UI example.</p>
+                    @if (request.status === 'Pending') {
+                      <div class="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+                        <button type="button" (click)="askForDecision(request, 'Rejected')" [disabled]="pendingAction() === request.id" class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700 disabled:opacity-60">
+                          Reject
+                        </button>
+                        <button type="button" (click)="askForDecision(request, 'Confirmed')" [disabled]="pendingAction() === request.id" class="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-800 disabled:opacity-60">
+                          Accept
+                        </button>
+                      </div>
+                    } @else {
+                      <span class="text-sm font-medium text-slate-500">This request has been {{ request.status === 'Confirmed' ? 'accepted' : 'declined' }}.</span>
+                    }
+                  </div>
+                  @if (pendingAction() === request.id) {
+                    <p class="mt-2 text-right text-xs font-medium text-blue-700" role="status"><i class="fa-solid fa-spinner fa-spin mr-1" aria-hidden="true"></i>Updating this demo request…</p>
+                  }
+                </div>
+              </div>
+            </article>
+          } @empty {
+            <div class="px-6 py-16 text-center">
+              <div class="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-blue-50 text-blue-700"><i class="fa-regular fa-calendar-xmark text-2xl" aria-hidden="true"></i></div>
+              <h3 class="mt-5 text-lg font-bold text-slate-900">No {{ activeFilter() === 'All' ? '' : activeFilter().toLowerCase() + ' ' }}requests found</h3>
+              <p class="mx-auto mt-2 max-w-sm text-sm leading-6 text-slate-500">There are no booking requests in this view right now.</p>
+              @if (activeFilter() !== 'All') {
+                <button type="button" (click)="setFilter('All')" class="mt-6 rounded-xl bg-blue-700 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-800">View all requests</button>
+              }
+            </div>
+          }
+        </div>
+      }
+    </section>
+
+    <p class="mt-4 text-xs text-slate-400">Demo data only. Accept and Reject update this page locally and do not contact the server.</p>
+  </section>
+
+  @if (confirmation(); as decision) {
+    <div class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/40 px-4 py-6" (click)="closeConfirmation()">
+      <section role="dialog" aria-modal="true" aria-labelledby="decision-title" class="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl" (click)="$event.stopPropagation()">
+        <div class="grid h-12 w-12 place-items-center rounded-xl" [ngClass]="decision.status === 'Confirmed' ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'">
+          <i [class]="decision.status === 'Confirmed' ? 'fa-solid fa-check text-lg' : 'fa-solid fa-xmark text-lg'" aria-hidden="true"></i>
+        </div>
+        <h2 id="decision-title" class="mt-4 text-xl font-bold text-slate-900">{{ decision.status === 'Confirmed' ? 'Accept this request?' : 'Reject this request?' }}</h2>
+        <p class="mt-2 text-sm leading-6 text-slate-500">This is a local demo action. It only changes the status shown on this page.</p>
+        <div class="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+          <button type="button" (click)="closeConfirmation()" [disabled]="pendingAction() !== null" class="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 disabled:opacity-60">Go back</button>
+          <button type="button" (click)="confirmDecision()" [disabled]="pendingAction() !== null" class="rounded-xl px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-70" [ngClass]="decision.status === 'Confirmed' ? 'bg-blue-700 hover:bg-blue-800' : 'bg-rose-600 hover:bg-rose-700'">
+            @if (pendingAction() === decision.id) { <i class="fa-solid fa-spinner fa-spin mr-2" aria-hidden="true"></i>Updating… } @else { Confirm {{ decision.status === 'Confirmed' ? 'accept' : 'reject' }} }
+          </button>
+        </div>
+      </section>
+    </div>
+  }
+</main>

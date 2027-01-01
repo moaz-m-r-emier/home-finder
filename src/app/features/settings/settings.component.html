@@ -1,91 +1,89 @@
-<div class="min-h-screen bg-[#F8F9FA] text-[#20242B]">
-  <div class="mx-auto w-full max-w-[1280px] px-4 py-8 sm:px-6 lg:px-10 lg:py-12">
+<main class="min-h-screen bg-[#F8F9FA] text-[#20242B]">
+
+  <div class="container py-8 sm:py-12 lg:py-14 xl:py-16">
+
     <div class="flex flex-col gap-6 lg:flex-row">
 
       <!-- Sidebar -->
-   <!-- Sidebar -->
-<aside class="shrink-0 lg:w-56 xl:w-64">
-  <h1 class="text-2xl font-semibold leading-8 tracking-tight">
-    Settings
-  </h1>
+      <aside class="shrink-0 lg:w-56 xl:w-64">
 
-  <nav aria-label="Settings" class="mt-6">
-    <ul class="grid grid-cols-2 gap-1 md:grid-cols-4 lg:grid-cols-1">
+        <h1 class="text-2xl font-semibold leading-8 tracking-tight">
+          Settings
+        </h1>
 
-      <!-- Account -->
-      <li>
-        <a
-          routerLink="profile"
-          routerLinkActive="!bg-[#1b55d9] !text-white"
-          [routerLinkActiveOptions]="{ exact: true }"
-          class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium text-[#20242B]/80 transition-colors"
-        >
-          <!-- User Icon -->
-          <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24"
-            fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
-            <circle cx="12" cy="7" r="4"/>
-          </svg>
-          Account
-        </a>
-      </li>
+        <nav aria-label="Settings" class="mt-6">
+          <ul class="grid grid-cols-2 gap-1 md:grid-cols-4 lg:grid-cols-1">
 
-      <!-- My Listings -->
-      <li>
-        <a
-          routerLink="listings"
-          routerLinkActive="!bg-[#1b55d9] !text-white"
-          class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium text-[#20242B]/80 transition-colors"
-        >
-          <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24"
-            fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/>
-            <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-          </svg>
-          My Listings
-        </a>
-      </li>
+            <!-- Account -->
+            <li>
+              <a routerLink="profile" routerLinkActive="!bg-[#1b55d9] !text-white"
+                [routerLinkActiveOptions]="{ exact: true }"
+                class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium text-[#20242B]/80 transition-colors">
 
-      <!-- Saved -->
-      <li>
-        <a
-          routerLink="saved"
-          routerLinkActive="!bg-[#1b55d9] !text-white"
-          class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium text-[#20242B]/80 transition-colors"
-        >
-          <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24"
-            fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
-          </svg>
-          Saved
-        </a>
-      </li>
+                <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" />
+                </svg>
 
-      <!-- Payments -->
-      <li>
-        <a
-          routerLink="payments"
-          routerLinkActive="!bg-[#1b55d9] !text-white"
-          class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium text-[#20242B]/80 transition-colors"
-        >
-          <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24"
-            fill="none" stroke="currentColor" stroke-width="2">
-            <rect width="20" height="12" x="2" y="6" rx="2"/>
-            <circle cx="12" cy="12" r="2"/>
-          </svg>
-          Payments
-        </a>
-      </li>
+                Account
+              </a>
+            </li>
 
-    </ul>
-  </nav>
-</aside>
+            <!-- My Listings -->
+            <li>
+              <a routerLink="listings" routerLinkActive="!bg-[#1b55d9] !text-white"
+                class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium text-[#20242B]/80 transition-colors">
+
+                <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+                  <path
+                    d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                </svg>
+
+                My Listings
+              </a>
+            </li>
+
+            <!-- Saved -->
+            <li>
+              <a routerLink="saved" routerLinkActive="!bg-[#1b55d9] !text-white"
+                class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium text-[#20242B]/80 transition-colors">
+
+                <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path
+                    d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+                </svg>
+
+                Saved
+              </a>
+            </li>
+
+            <!-- Payments -->
+            <li>
+              <a routerLink="payments" routerLinkActive="!bg-[#1b55d9] !text-white"
+                class="flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium text-[#20242B]/80 transition-colors">
+
+                <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect width="20" height="12" x="2" y="6" rx="2" />
+                  <circle cx="12" cy="12" r="2" />
+                </svg>
+
+                Payments
+              </a>
+            </li>
+
+          </ul>
+        </nav>
+
+      </aside>
 
       <!-- Content -->
       <main class="min-w-0 flex-1">
-       <router-outlet></router-outlet>
+        <router-outlet></router-outlet>
       </main>
 
     </div>
+
   </div>
-</div>
+
+</main>

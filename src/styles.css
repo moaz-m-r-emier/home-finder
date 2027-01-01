@@ -18,11 +18,11 @@
   padding-inline: var(--container-padding);
 }
 
+
 @theme {
   --color-main-color: #003d9b;
 }
 
 body {
   font-family: "Inter", sans-serif;
-  background-color: #F8F9FA;
 }
