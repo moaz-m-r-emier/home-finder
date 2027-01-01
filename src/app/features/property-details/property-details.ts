@@ -21,5 +21,5 @@ export interface Property {
   isAvailable: boolean;
   createdAt: string;
   ownerId: number;
-  owner: PropertyOwner;
+  owner?: PropertyOwner | null;
 }

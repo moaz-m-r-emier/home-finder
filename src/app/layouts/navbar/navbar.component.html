@@ -29,6 +29,7 @@
       </a>
 
       <!-- Favorites -->
+      @if (!isAdmin()) {
       <a
         routerLink="/favorites"
         routerLinkActive="text-blue-700"
@@ -36,8 +37,10 @@
       >
         Favorites
       </a>
+      }
 
       <!-- Messages -->
+      @if (!isAdmin()) {
       <a
         routerLink="/messages"
         routerLinkActive="text-blue-700"
@@ -45,6 +48,17 @@
       >
         Messages
       </a>
+      }
+      <!-- Admin Dashboard -->
+      @if (isAdmin()) {
+        <a
+          routerLink="/admin/dashboard"
+          class="inline-flex items-center gap-1.5 rounded-lg bg-blue-700 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-blue-800"
+        >
+          <i class="fa-solid fa-gauge-high text-[11px]"></i>
+          Dashboard
+        </a>
+      }
       <!-- Role-specific booking navigation is mutually exclusive. -->
       @if (isBuyer()) {
         <a
@@ -169,6 +183,7 @@
         </a>
 
         <!-- Favorites -->
+        @if (!isAdmin()) {
         <a
           routerLink="/favorites"
           routerLinkActive="bg-blue-50 text-blue-700"
@@ -177,8 +192,10 @@
         >
           Favorites
         </a>
+        }
 
         <!-- Messages -->
+        @if (!isAdmin()) {
         <a
           routerLink="/messages"
           routerLinkActive="bg-blue-50 text-blue-700"
@@ -187,6 +204,17 @@
         >
           Messages
         </a>
+        }
+        <!-- Admin Dashboard -->
+        @if (isAdmin()) {
+          <a
+            routerLink="/admin/dashboard"
+            (click)="closeMenu()"
+            class="rounded-lg bg-blue-700 px-3 py-3 text-sm font-semibold text-white transition hover:bg-blue-800"
+          >
+            Dashboard
+          </a>
+        }
         <!-- Role-specific booking navigation is mutually exclusive. -->
         @if (isBuyer()) {
           <a

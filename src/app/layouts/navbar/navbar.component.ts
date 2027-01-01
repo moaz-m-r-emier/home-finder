@@ -2,8 +2,8 @@ import { isPlatformBrowser } from '@angular/common';
 import { Component, HostListener, inject, OnInit, PLATFORM_ID, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 
+import { getCurrentRole } from '../../core/auth/role.util';
 import { NotificationsService } from '../../core/services/notifications/notifications.service';
-import { getRoleFromToken } from '../../core/auth/role.util';
 
 @Component({
   selector: 'app-navbar',
@@ -19,6 +19,7 @@ export class NavbarComponent implements OnInit {
   isMenuOpen = signal(false);
   isLoggedIn = signal(false);
   isBuyer = signal(false);
+  isAdmin = signal(false);
   isOwner = signal(false);
 
   unreadCount = this.notificationsService.unreadCount;
@@ -41,10 +42,11 @@ export class NavbarComponent implements OnInit {
     if (!isPlatformBrowser(this.platformId)) return;
 
     const token = localStorage.getItem('token');
-    const role = getRoleFromToken(token);
+    const role = token ? getCurrentRole() : null;
     this.isLoggedIn.set(!!token);
     this.isBuyer.set(role === 'buyer');
     this.isOwner.set(role === 'owner');
+    this.isAdmin.set(role === 'admin');
   }
 
   toggleMenu(): void {

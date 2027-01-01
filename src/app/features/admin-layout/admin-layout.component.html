@@ -20,6 +20,10 @@
       Admin Panel
     </span>
 
+    <a routerLink="/home" class="ml-auto rounded-md border border-[#D9DEE8] px-3 py-1.5 text-xs font-semibold text-[#003D9B] hover:bg-[#EEF2FF]">
+      Home
+    </a>
+
   </header>
 
   <!-- Mobile Overlay -->
@@ -103,6 +107,16 @@
       </a>
 
       <a
+        routerLink="bookings"
+        routerLinkActive="!bg-[#1A4FD6] !text-white"
+        (click)="closeSidebar()"
+        class="flex h-[35px] items-center gap-[9px] rounded-md px-3 text-[#3F4350] hover:bg-gray-200 transition-colors"
+      >
+        <span class="grid w-[22px] place-items-center"><i class="fa-regular fa-calendar-check text-[15px]"></i></span>
+        Bookings
+      </a>
+
+      <a
         routerLink="system-health"
         routerLinkActive="!bg-[#1A4FD6] !text-white"
         (click)="closeSidebar()"
@@ -113,6 +127,19 @@
 </svg>
 </span>
         System Health
+      </a>
+
+      <!-- Back to website -->
+      <a
+        routerLink="/home"
+        (click)="closeSidebar()"
+        class="mt-4 flex h-[35px] items-center gap-[9px] rounded-md border border-[#D9DEE8] bg-white px-3 text-[#003D9B] hover:bg-[#EEF2FF] transition-colors"
+      >
+        <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" />
+          <path d="M9 22V12h6v10" />
+        </svg>
+        Go to Home
       </a>
 
     </nav>

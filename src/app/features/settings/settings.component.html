@@ -29,6 +29,7 @@
               </a>
             </li>
 
+            @if (!isBuyer) {
             <!-- My Listings -->
             <li>
               <a routerLink="listings" routerLinkActive="!bg-[#1b55d9] !text-white"
@@ -43,6 +44,7 @@
                 My Listings
               </a>
             </li>
+            }
 
             <!-- Saved -->
             <li>

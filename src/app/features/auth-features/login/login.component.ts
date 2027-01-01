@@ -134,7 +134,9 @@ export class LoginComponent {
 
           // Navigate to Home
 
-          this.router.navigateByUrl('/home');
+          this.router.navigateByUrl(
+            String(response.role).toLowerCase() === 'admin' ? '/admin/dashboard' : '/home',
+          );
         },
 
         error: (err) => {

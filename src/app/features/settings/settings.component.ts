@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { getCurrentRole } from '../../core/auth/role.util';
 import {
   RouterLink,
   RouterLinkActive,
@@ -12,4 +13,7 @@ import {
   templateUrl: './settings.component.html',
   styleUrl: './settings.component.css',
 })
-export class SettingsComponent {}
+export class SettingsComponent {
+  // Buyers don't have listings
+  readonly isBuyer = getCurrentRole() === 'buyer';
+}

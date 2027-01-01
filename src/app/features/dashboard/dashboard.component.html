@@ -1,4 +1,3 @@
-
 <!-- Dashboard Header -->
 <div class="flex flex-wrap items-end justify-between gap-3">
 
@@ -15,285 +14,83 @@
   <button
     type="button"
     (click)="exportDashboard()"
-    class="flex h-9 items-center gap-2 rounded-md border border-[#C5C9D6] bg-white px-4 text-xs font-semibold hover:bg-[#F3F4F6]"
+    [disabled]="!report()"
+    class="flex h-9 items-center gap-2 rounded-md border border-[#C5C9D6] bg-white px-4 text-xs font-semibold hover:bg-[#F3F4F6] disabled:cursor-not-allowed disabled:opacity-50"
   >
-    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M6.66667 10L2.5 5.83333L3.66667 4.625L5.83333 6.79167V0H7.5V6.79167L9.66667 4.625L10.8333 5.83333L6.66667 10V10M1.66667 13.3333C1.20833 13.3333 0.815972 13.1701 0.489583 12.8438C0.163194 12.5174 0 12.125 0 11.6667V9.16667H1.66667V11.6667V11.6667V11.6667H11.6667V11.6667V11.6667V9.16667H13.3333V11.6667C13.3333 12.125 13.1701 12.5174 12.8438 12.8438C12.5174 13.1701 12.125 13.3333 11.6667 13.3333H1.66667V13.3333" fill="#191C1D"/>
-</svg>
- Export
+    <i class="fa-solid fa-download text-[11px]"></i>
+    Export
   </button>
 
 </div>
 
-<!-- Statistics -->
-<section class="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-
-  <!-- Total Listings -->
-  <article class="h-[136px] rounded-lg border border-[#D9DEE8] bg-white p-5 shadow-sm">
-
-    <div class="flex items-start justify-between">
-      <h2 class="text-xs font-medium text-[#3F4350]">
-        Total Listings
-      </h2>
-
-      <span class="grid h-8 w-8 place-items-center rounded-full bg-[#DBE1FF] text-[#003D9B]">
-        <svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M18 12.5V6L13 2.5L8 6V7.5H6V5L13 0L20 5V12.5H18V12.5M13 2.5V2.5V2.5V2.5V2.5V2.5V2.5V2.5V2.5V2.5M13.5 6.5H14.5V5.5H13.5V6.5V6.5M11.5 6.5H12.5V5.5H11.5V6.5V6.5M13.5 8.5H14.5V7.5H13.5V8.5V8.5M11.5 8.5H12.5V7.5H11.5V8.5V8.5M6 17L12.95 18.9L18.9 17.05C18.8167 16.9 18.6958 16.7708 18.5375 16.6625C18.3792 16.5542 18.2 16.5 18 16.5H12.95C12.5 16.5 12.1417 16.4833 11.875 16.45C11.6083 16.4167 11.3333 16.35 11.05 16.25L8.725 15.475L9.275 13.525L11.3 14.2C11.5833 14.2833 11.9167 14.35 12.3 14.4C12.6833 14.45 13.25 14.4833 14 14.5V14.5V14.5V14.5C14 14.3167 13.9458 14.1417 13.8375 13.975C13.7292 13.8083 13.6 13.7 13.45 13.65L7.6 11.5V11.5V11.5H6V17V17M0 20.5V9.5H7.6C7.71667 9.5 7.83333 9.5125 7.95 9.5375C8.06667 9.5625 8.175 9.59167 8.275 9.625L14.15 11.8C14.7 12 15.1458 12.35 15.4875 12.85C15.8292 13.35 16 13.9 16 14.5H18C18.8333 14.5 19.5417 14.775 20.125 15.325C20.7083 15.875 21 16.6 21 17.5V18.5L13 21L6 19.05V19.05V20.5H0V20.5M2 18.5H4V11.5H2V18.5V18.5" fill="#00174D"/>
-</svg>
-
-      </span>
-    </div>
-
-    <p class="mt-3 text-[26px] font-bold leading-8">
-      {{ totalListings }}
-    </p>
-
-    <p class="mt-1.5 text-[10px] font-medium text-[#059669]">
-      ↗ +12.5% this month
-    </p>
-
-  </article>
-
-  <!-- Active Users -->
-  <article class="h-[136px] rounded-lg border border-[#D9DEE8] bg-white p-5 shadow-sm">
-
-    <div class="flex items-start justify-between">
-      <h2 class="text-xs font-medium text-[#3F4350]">
-        Active Users
-      </h2>
-
-      <span class="grid h-8 w-8 place-items-center rounded-full bg-[#EADDFF] text-[#4B1E9E]">
-        <svg width="24" height="12" viewBox="0 0 24 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M0 12V10.425C0 9.70833 0.366667 9.125 1.1 8.675C1.83333 8.225 2.8 8 4 8C4.21667 8 4.425 8.00417 4.625 8.0125C4.825 8.02083 5.01667 8.04167 5.2 8.075C4.96667 8.425 4.79167 8.79167 4.675 9.175C4.55833 9.55833 4.5 9.95833 4.5 10.375V12H0V12M6 12V10.375C6 9.84167 6.14583 9.35417 6.4375 8.9125C6.72917 8.47083 7.14167 8.08333 7.675 7.75C8.20833 7.41667 8.84583 7.16667 9.5875 7C10.3292 6.83333 11.1333 6.75 12 6.75C12.8833 6.75 13.6958 6.83333 14.4375 7C15.1792 7.16667 15.8167 7.41667 16.35 7.75C16.8833 8.08333 17.2917 8.47083 17.575 8.9125C17.8583 9.35417 18 9.84167 18 10.375V12H6V12M19.5 12V10.375C19.5 9.94167 19.4458 9.53333 19.3375 9.15C19.2292 8.76667 19.0667 8.40833 18.85 8.075C19.0333 8.04167 19.2208 8.02083 19.4125 8.0125C19.6042 8.00417 19.8 8 20 8C21.2 8 22.1667 8.22083 22.9 8.6625C23.6333 9.10417 24 9.69167 24 10.425V12H19.5V12M8.125 10H15.9V10C15.7333 9.66667 15.2708 9.375 14.5125 9.125C13.7542 8.875 12.9167 8.75 12 8.75C11.0833 8.75 10.2458 8.875 9.4875 9.125C8.72917 9.375 8.275 9.66667 8.125 10V10V10M4 7C3.45 7 2.97917 6.80417 2.5875 6.4125C2.19583 6.02083 2 5.55 2 5C2 4.43333 2.19583 3.95833 2.5875 3.575C2.97917 3.19167 3.45 3 4 3C4.56667 3 5.04167 3.19167 5.425 3.575C5.80833 3.95833 6 4.43333 6 5C6 5.55 5.80833 6.02083 5.425 6.4125C5.04167 6.80417 4.56667 7 4 7V7M20 7C19.45 7 18.9792 6.80417 18.5875 6.4125C18.1958 6.02083 18 5.55 18 5C18 4.43333 18.1958 3.95833 18.5875 3.575C18.9792 3.19167 19.45 3 20 3C20.5667 3 21.0417 3.19167 21.425 3.575C21.8083 3.95833 22 4.43333 22 5C22 5.55 21.8083 6.02083 21.425 6.4125C21.0417 6.80417 20.5667 7 20 7V7M12 6C11.1667 6 10.4583 5.70833 9.875 5.125C9.29167 4.54167 9 3.83333 9 3C9 2.15 9.29167 1.4375 9.875 0.8625C10.4583 0.2875 11.1667 0 12 0C12.85 0 13.5625 0.2875 14.1375 0.8625C14.7125 1.4375 15 2.15 15 3C15 3.83333 14.7125 4.54167 14.1375 5.125C13.5625 5.70833 12.85 6 12 6V6M12 4C12.2833 4 12.5208 3.90417 12.7125 3.7125C12.9042 3.52083 13 3.28333 13 3C13 2.71667 12.9042 2.47917 12.7125 2.2875C12.5208 2.09583 12.2833 2 12 2C11.7167 2 11.4792 2.09583 11.2875 2.2875C11.0958 2.47917 11 2.71667 11 3C11 3.28333 11.0958 3.52083 11.2875 3.7125C11.4792 3.90417 11.7167 4 12 4V4M12.025 10V10V10V10V10V10V10V10V10M12 3V3V3V3V3V3V3V3V3V3" fill="#25005A"/>
-</svg>
-
-      </span>
-    </div>
-
-    <p class="mt-3 text-[26px] font-bold leading-8">
-      {{ activeUsers }}
-    </p>
-
-    <p class="mt-1.5 text-[10px] font-medium text-[#059669]">
-      ↗ +5.2% this week
-    </p>
-
-  </article>
-
-  <!-- AI Health -->
-  <article class="relative h-[136px] overflow-hidden rounded-lg border border-dashed border-[#C4B5E8] bg-[#F3F2F8] p-5 sm:col-span-2 lg:col-span-1">
-
-    <h2 class="text-xs font-semibold text-[#5B14C5]">
-      ✨ AI System Health
-    </h2>
-
-    <div class="relative mt-4 space-y-3 text-xs">
-
-      <div class="flex justify-between">
-        <span>Recommendation Engine</span>
-        <span class="text-[#059669]">● Optimal</span>
-      </div>
-
-      <div class="flex justify-between">
-        <span>Image Analysis API</span>
-        <span class="text-[#059669]">● Optimal</span>
-      </div>
-
-    </div>
-
-  </article>
-
-</section>
-
-<!-- Main Dashboard Grid -->
-<div class="mt-5 grid grid-cols-1 items-start gap-5 lg:grid-cols-3">
-
-  <!-- Pending Approvals -->
-  <section class="min-w-0 overflow-hidden rounded-lg border border-[#D9DEE8] bg-white shadow-sm lg:col-span-2">
-
-    <div class="flex h-16 items-center justify-between border-b border-[#D9DEE8] px-5">
-
-      <h2 class="text-base font-semibold sm:text-xl">
-        Pending Property Approvals
-      </h2>
-
-      <a
-        routerLink="../listings"
-        class="text-[11px] font-semibold text-[#003D9B] hover:underline"
-      >
-        View All
-      </a>
-
-    </div>
-
-    <div class="overflow-x-auto">
-
-      <table class="w-full min-w-[520px] table-fixed text-left">
-
-        <thead class="border-b border-[#D9DEE8] bg-[#F3F4F6] text-[10px] text-[#4B4F5C]">
-
-          <tr class="h-10">
-            <th class="w-[32%] px-3 font-medium">Property</th>
-            <th class="w-[19%] px-3 font-medium">Agent</th>
-            <th class="w-[20%] px-3 font-medium">AI Confidence</th>
-            <th class="px-3 text-right font-medium">Actions</th>
-          </tr>
-
-        </thead>
-
-        <tbody class="divide-y divide-[#D9DEE8] text-xs">
-
-          @for (property of properties; track property.id) {
-
-            <tr class="h-[71px]">
-
-              <td class="px-3">
-
-                <div class="flex items-center gap-2">
-
-                  <img
-                    src="/assets/images/favourites-2.jpg"
-                    [alt]="property.property"
-                    class="h-[38px] w-9 rounded-md object-cover"
-                  >
-
-                  <div>
-                    <p class="max-w-[110px] font-medium leading-4">
-                      {{ property.property }}
-                    </p>
-
-                    <p class="text-[10px] text-[#667085]">
-                      {{ property.location }}
-                    </p>
-                  </div>
-
-                </div>
-
-              </td>
-
-              <td class="px-3 text-xs">
-                {{ property.agent }}
-              </td>
-
-              <td class="px-3">
-
-                <div class="flex items-center gap-2">
-
-                  <div class="h-[7px] w-[51px] overflow-hidden rounded-full bg-[#E1E2E6]">
-
-                    <div
-                      class="h-full rounded-full"
-                      [style.width.%]="property.confidence"
-                      [style.background-color]="getConfidenceColor(property.confidence)"
-                    ></div>
-
-                  </div>
-
-                  <span class="text-[10px] text-[#667085]">
-                    {{ property.confidence }}%
-                  </span>
-
-                </div>
-
-              </td>
-
-              <td class="px-3">
-
-                <div class="flex justify-end gap-2">
-
-                  <button
-                    type="button"
-                    (click)="approveProperty(property)"
-                    class="rounded bg-[#DDEBFF] px-2 py-1.5 text-[10px] font-semibold text-[#003D9B] hover:bg-[#C9DEFF]"
-                  >
-                    Approve
-                  </button>
-
-                  <button
-                    type="button"
-                    (click)="rejectProperty(property)"
-                    class="rounded border border-[#C5C9D6] bg-white px-2 py-1.5 text-[10px] font-semibold hover:bg-[#F3F4F6]"
-                  >
-                    Reject
-                  </button>
-
-                </div>
-
-              </td>
-
-            </tr>
-
-          }
-
-        </tbody>
-
-      </table>
-
-    </div>
-
-    @if (properties.length === 0) {
-      <p class="py-10 text-center text-xs text-[#667085]">
-        No pending properties.
-      </p>
+@if (errorMessage()) {
+  <div class="mt-6 flex items-center justify-between rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+    {{ errorMessage() }}
+    <button type="button" (click)="load()" class="font-semibold underline">Retry</button>
+  </div>
+}
+
+@if (report()) {
+
+  <!-- Statistics -->
+  <section class="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+
+    @for (card of stats(); track card.label) {
+      <article class="h-[136px] rounded-lg border border-[#D9DEE8] bg-white p-5 shadow-sm">
+
+        <div class="flex items-start justify-between">
+          <h2 class="text-xs font-medium text-[#3F4350]">{{ card.label }}</h2>
+
+          <span
+            class="grid h-8 w-8 place-items-center rounded-full"
+            [style.background-color]="card.iconBg"
+            [style.color]="card.iconColor"
+          >
+            <i class="fa-solid {{ card.icon }} text-sm"></i>
+          </span>
+        </div>
+
+        <p class="mt-4 text-[26px] font-bold leading-8">{{ card.value }}</p>
+
+      </article>
     }
 
   </section>
 
-  <!-- Listing Growth -->
-  <section class="rounded-lg border border-[#D9DEE8] bg-white p-5 shadow-sm">
+  <!-- Bookings Breakdown -->
+  <section class="mt-5 rounded-lg border border-[#D9DEE8] bg-white p-5 shadow-sm">
 
-    <h2 class="text-xl font-semibold">
-      Listing Growth
-    </h2>
-
-    <div class="relative mt-5 h-[170px] border-b border-l border-[#D9DEE8]">
-
-      <div class="flex h-full items-end gap-2 px-2 text-center text-[10px]">
-
-        @for (item of listingGrowth; track item.month) {
-
-          <div class="flex flex-1 flex-col justify-end">
-
-            <div
-              class="w-full rounded-t-sm"
-              [style.height.px]="item.height"
-              [class.bg-[#003D9B]]="item.month === 'Jun'"
-              [class.bg-[#DBE1FF]]="item.month !== 'Jun'"
-            ></div>
-
-            <span class="h-5 leading-5 text-[#4B4F5C]">
-              {{ item.month }}
-            </span>
-
-          </div>
-
-        }
-
-      </div>
-
+    <div class="flex items-center justify-between">
+      <h2 class="text-xl font-semibold">Bookings Overview</h2>
+      <span class="text-xs text-[#667085]">{{ report()!.totalBookings }} total</span>
     </div>
 
-    <div class="mt-4 flex items-end justify-between border-t border-[#D9DEE8] pt-3">
-
-      <div>
-        <p class="text-[10px] text-[#667085]">
-          Total Volume
-        </p>
-
-        <p class="text-xl font-bold">
-          {{ totalVolume }}
-        </p>
+    <!-- Stacked bar -->
+    @if (report()!.totalBookings > 0) {
+      <div class="mt-5 flex h-3 w-full overflow-hidden rounded-full bg-[#E1E2E6]">
+        @for (s of bookingStatuses(); track s.label) {
+          @if (s.count > 0) {
+            <div [style.width.%]="s.percent" [style.background-color]="s.color" [title]="s.label + ': ' + s.count"></div>
+          }
+        }
       </div>
+    }
 
-      <a
-        routerLink="../system-health"
-        class="text-[11px] font-semibold text-[#003D9B] hover:underline"
-      >
-        View Report →
-      </a>
-
+    <div class="mt-5 grid grid-cols-2 gap-4 lg:grid-cols-4">
+      @for (s of bookingStatuses(); track s.label) {
+        <div class="rounded-lg border border-[#EAECF0] p-4">
+          <p class="flex items-center gap-2 text-xs font-medium text-[#3F4350]">
+            <span class="h-2.5 w-2.5 rounded-full" [style.background-color]="s.color"></span>
+            {{ s.label }}
+          </p>
+          <p class="mt-2 text-2xl font-bold">{{ s.count }}</p>
+          <p class="text-[10px] text-[#667085]">{{ s.percent }}%</p>
+        </div>
+      }
     </div>
 
   </section>
 
-</div>
+} @else if (isLoading()) {
+  <p class="mt-10 text-center text-sm text-[#667085]">Loading dashboard...</p>
+}

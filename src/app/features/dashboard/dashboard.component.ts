@@ -1,145 +1,115 @@
+import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { Component, computed, inject, OnInit, PLATFORM_ID, signal } from '@angular/core';
 
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { DashboardReport, ReportsService } from '../../core/services/reports/reports.service';
 
-interface PendingProperty {
-  id: number;
-  property: string;
-  location: string;
-  agent: string;
-  confidence: number;
-  image: string;
+interface StatCard {
+  label: string;
+  value: string;
+  icon: string;
+  iconBg: string;
+  iconColor: string;
+}
+
+interface BookingStatus {
+  label: string;
+  count: number;
+  color: string;
+  percent: number;
 }
 
 @Component({
   selector: 'app-dashboard',
   standalone: true,
   imports: [CommonModule],
-  templateUrl: './dashboard.component.html'
+  templateUrl: './dashboard.component.html',
 })
-export class DashboardComponent {
+export class DashboardComponent implements OnInit {
+  private readonly reportsService = inject(ReportsService);
+  private readonly platformId = inject(PLATFORM_ID);
 
-  totalListings = '24,592';
-  activeUsers = '148.2k';
-  totalVolume = '42.3k';
+  report = signal<DashboardReport | null>(null);
+  isLoading = signal(false);
+  errorMessage = signal('');
 
-  properties: PendingProperty[] = [
-    {
-      id: 1,
-      property: '1042 Malibu Point',
-      location: 'Los Angeles, CA',
-      agent: 'Sarah Jenkins',
-      confidence: 95,
-      image: 'assets/images/property-1.jpg'
-    },
-    {
-      id: 2,
-      property: '45 Maple Street',
-      location: 'Austin, TX',
-      agent: 'Mike Ross',
-      confidence: 82,
-      image: 'assets/images/property-2.jpg'
-    },
-    {
-      id: 3,
-      property: 'Unit 4B, The Foundry',
-      location: 'Brooklyn, NY',
-      agent: 'Jessica Pearson',
-      confidence: 45,
-      image: 'assets/images/property-3.jpg'
-    }
-  ];
+  stats = computed<StatCard[]>(() => {
+    const r = this.report();
+    if (!r) return [];
 
-  listingGrowth = [
-    { month: 'Jan', value: '4.2k', height: 53 },
-    { month: 'Feb', value: '5.4k', height: 68 },
-    { month: 'Mar', value: '4.7k', height: 59 },
-    { month: 'Apr', value: '6.6k', height: 83 },
-    { month: 'May', value: '6.1k', height: 76 },
-    { month: 'Jun', value: '8.4k', height: 105 }
-  ];
+    return [
+      { label: 'Total Users', value: r.totalUsers.toLocaleString(), icon: 'fa-users', iconBg: '#EADDFF', iconColor: '#4B1E9E' },
+      { label: 'Total Properties', value: r.totalProperties.toLocaleString(), icon: 'fa-building', iconBg: '#DBE1FF', iconColor: '#003D9B' },
+      { label: 'Total Bookings', value: r.totalBookings.toLocaleString(), icon: 'fa-calendar-check', iconBg: '#D1FAE5', iconColor: '#047857' },
+      {
+        label: 'Total Revenue',
+        value: r.totalRevenue.toLocaleString(undefined, { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }),
+        icon: 'fa-sack-dollar',
+        iconBg: '#FEF3C7',
+        iconColor: '#B45309',
+      },
+    ];
+  });
 
-  getConfidenceColor(confidence: number): string {
-    if (confidence >= 90) return '#10B981';
-    if (confidence >= 70) return '#003D9B';
-    return '#F59E0B';
+  bookingStatuses = computed<BookingStatus[]>(() => {
+    const r = this.report();
+    if (!r) return [];
+
+    const total = r.totalBookings || 1;
+    const items = [
+      { label: 'Pending', count: r.pendingBookings, color: '#F59E0B' },
+      { label: 'Approved', count: r.approvedBookings, color: '#10B981' },
+      { label: 'Rejected', count: r.rejectedBookings, color: '#EF4444' },
+      { label: 'Cancelled', count: r.cancelledBookings, color: '#98A2B3' },
+    ];
+
+    return items.map((i) => ({ ...i, percent: Math.round((i.count / total) * 100) }));
+  });
+
+  ngOnInit(): void {
+    this.load();
   }
 
-  approveProperty(property: PendingProperty): void {
-    this.handlePropertyAction(property, 'approved');
-  }
+  load(): void {
+    this.isLoading.set(true);
+    this.errorMessage.set('');
 
-  rejectProperty(property: PendingProperty): void {
-    this.handlePropertyAction(property, 'rejected');
-  }
-
-  private handlePropertyAction(
-    property: PendingProperty,
-    action: 'approved' | 'rejected'
-  ): void {
-
-    const confirmed = window.confirm(
-      `${action === 'approved' ? 'Approve' : 'Reject'} "${property.property}"?`
-    );
-
-    if (!confirmed) return;
-
-    // Demo behavior only.
-    // Replace with the actual Admin Listings service.
-    this.properties = this.properties.filter(
-      item => item.id !== property.id
-    );
-
-    alert(`${property.property} ${action} (demo only).`);
+    this.reportsService.getDashboard().subscribe({
+      next: (report) => {
+        this.report.set(report);
+        this.isLoading.set(false);
+      },
+      error: () => {
+        this.errorMessage.set('Failed to load dashboard data.');
+        this.isLoading.set(false);
+      },
+    });
   }
 
   exportDashboard(): void {
+    const r = this.report();
+    if (!r || !isPlatformBrowser(this.platformId)) return;
 
     const rows = [
-      ['Section', 'Name', 'Value', 'Location', 'Agent'],
-
-      ['Statistic', 'Total Listings', this.totalListings, '', ''],
-      ['Statistic', 'Active Users', this.activeUsers, '', ''],
-      ['Statistic', 'Total Volume', this.totalVolume, '', ''],
-
-      ...this.listingGrowth.map(item => [
-        'Listing Growth',
-        item.month,
-        item.value,
-        '',
-        ''
-      ]),
-
-      ...this.properties.map(item => [
-        'Pending Approval',
-        item.property,
-        `${item.confidence}%`,
-        item.location,
-        item.agent
-      ])
+      ['Metric', 'Value'],
+      ['Total Users', r.totalUsers],
+      ['Total Properties', r.totalProperties],
+      ['Total Bookings', r.totalBookings],
+      ['Pending Bookings', r.pendingBookings],
+      ['Approved Bookings', r.approvedBookings],
+      ['Rejected Bookings', r.rejectedBookings],
+      ['Cancelled Bookings', r.cancelledBookings],
+      ['Total Revenue', r.totalRevenue],
     ];
 
     const csv = rows
-      .map(row =>
-        row.map(value =>
-          `"${String(value).replace(/"/g, '""')}"`
-        ).join(',')
-      )
+      .map((row) => row.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(','))
       .join('\r\n');
 
-    const blob = new Blob(
-      ['\uFEFF' + csv],
-      { type: 'text/csv;charset=utf-8' }
-    );
-
-    const url = URL.createObjectURL(blob);
-
+    const url = URL.createObjectURL(new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8' }));
     const link = document.createElement('a');
     link.href = url;
     link.download = 'home-finder-dashboard.csv';
     link.click();
-
     URL.revokeObjectURL(url);
   }
-
 }
